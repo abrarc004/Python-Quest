@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Quest v0.8.2 — A World Saved by Code</title>
+<script src="https://unpkg.com/blockly@11.2.2/blockly.min.js"></script>
+<style>
+:root{--bg:#101b19;--panel:#192a26;--line:#355548;--cream:#f5edcf;--muted:#a5bcae;--mint:#86e0a3;--gold:#ffd47e;--red:#ff958b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#244639 0%,var(--bg) 50%);color:var(--cream);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.app{max-width:1540px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.eyebrow{font-size:11px;color:var(--mint);letter-spacing:3px;font-weight:900}.brand{font-size:clamp(24px,3vw,38px);font-weight:950;letter-spacing:-1px;line-height:1.1}.brand span{color:var(--gold)}.world{font-size:12px;color:var(--muted);margin-top:5px}.pill{background:#263b31;border:1px solid #5c8068;border-radius:99px;padding:8px 12px;font-weight:800;white-space:nowrap}.layout{display:grid;grid-template-columns:242px minmax(0,1.3fr) minmax(360px,1fr);gap:12px;align-items:stretch}.panel{background:linear-gradient(165deg,#1c302a,#15241f);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}.panelhead{padding:16px 17px;border-bottom:1px solid var(--line)}.panelhead h2{font-size:14px;margin:0;font-weight:900;letter-spacing:.3px}.panelhead small{color:var(--muted)}.sidebar{display:flex;flex-direction:column;min-height:690px}.questlist{padding:10px;overflow:auto;max-height:710px}.quest{display:flex;text-align:left;width:100%;align-items:center;gap:9px;color:var(--cream);background:transparent;border:1px solid transparent;padding:10px;border-radius:9px;margin-bottom:3px;font-size:12px}.quest:hover{background:#284038}.quest.active{background:#304f3e;border-color:#6db286}.num{background:#263b32;color:#b7d2bb;border-radius:7px;min-width:28px;padding:6px 2px;text-align:center;font-weight:900}.quest.active .num{background:var(--mint);color:#163024}.quest.completed .num{background:#466f4c;color:#f5ffd8}.qname{font-weight:750}.qlabel{font-size:10px;color:#9caea1}.workspacePanel{display:flex;flex-direction:column;min-height:690px}.story{padding:14px 17px;border-bottom:1px solid var(--line);min-height:174px}.missionflag{color:var(--gold);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px}.story h1{font-size:20px;margin:3px 0 6px}.story p{color:#c4d2c5;font-size:13px;margin:3px 0 8px}.objective{font-size:12px;color:#dcedb5;background:#2a422f;border:1px solid #466b46;border-radius:8px;padding:8px 10px}.codeheader{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:12px;font-weight:800;gap:8px}.hint{background:#304936;border:1px solid #577a59;color:#eff9ce;border-radius:8px;padding:5px 9px;font-size:11px}.blockwrap{position:relative;flex:1;min-height:370px;background:#eff1e9}#blocklyDiv{position:absolute;inset:0}.actions{display:flex;flex-wrap:wrap;gap:7px;padding:11px 12px}.btn{border:0;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:900}.primary{background:var(--mint);color:#10251a}.secondary{background:#304a3b;color:#e0f8d9;border:1px solid #50725b}.accent{background:#f8d281;color:#322914}.gamepanel{display:flex;flex-direction:column}.gamearea{padding:15px;display:flex;flex-direction:column;gap:12px}.stats{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#d3e2d2}.mapframe{padding:8px;background:#0e1816;border:2px solid #45634e;border-radius:12px}#game{display:block;width:100%;max-width:460px;aspect-ratio:1;image-rendering:pixelated;margin:auto;border-radius:4px;background:#1c3c2b}.callout{background:#243b32;padding:11px 12px;border-radius:10px;border:1px solid #3d5d4b;font-size:12px;min-height:90px}.callout strong{color:var(--gold)}.log{font-family:ui-monospace,monospace;font-size:11px;white-space:pre-wrap;color:#bdd9bc;max-height:110px;overflow:auto}.progresswrap{padding:0 15px 14px}.progresslabel{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px}.progress{height:9px;border-radius:9px;background:#304637;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#67b47e,#d9d970);transition:width .2s}.codepreview{background:#101c19;border:1px solid #355548;border-radius:10px;padding:12px;color:#b2e5bf;font:11px/1.6 ui-monospace,monospace;white-space:pre-wrap;max-height:155px;overflow:auto}.status{font-size:11px;color:#bad6c2;padding:0 13px 12px}.notice{font-size:12px;color:var(--muted);max-width:650px;margin:15px auto;text-align:center}.footer{margin-top:14px;font-size:11px;color:#8caa9b;text-align:center}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:11px 18px;border-radius:12px;background:#f8d281;color:#252516;font-weight:850;box-shadow:0 10px 30px #0008;max-width:90vw;z-index:20;display:none}.toast.show{display:block}.blocklyToolboxDiv{background:#dae2d4!important}.blocklyFlyoutBackground{fill:#e5eae2!important}@media(max-width:1120px){.layout{grid-template-columns:210px minmax(0,1fr)}.gamepanel{grid-column:1 / -1}.gamearea{display:grid;grid-template-columns:minmax(250px,460px) 1fr;align-items:start}.gamearea .stats{grid-column:1/-1}.sidebar,.workspacePanel{min-height:650px}}@media(max-width:670px){.app{padding:10px}.layout{grid-template-columns:minmax(0,1fr)}.sidebar,.workspacePanel{min-height:0}.questlist{display:flex;overflow-x:auto;max-height:none;padding:8px}.quest{min-width:160px}.gamepanel{grid-column:auto}.gamearea{display:flex}.blockwrap{height:410px;flex:none}.brand{font-size:25px}.top{align-items:flex-start}.story{min-height:0}}
+
+.offlineEditor{position:absolute;inset:0;overflow:auto;padding:16px;background:#eaf0e5;color:#173326;font-size:13px}.offlineHeading{font-weight:950;font-size:14px}.offlineDesc{color:#486b54;font-size:11px;line-height:1.5;margin:4px 0 14px}.offlineRow{padding:7px;background:#b5d5ad;border:1px solid #80ad76;border-radius:9px;margin:7px 0;box-shadow:2px 3px 0 #395b3833}.offlineControl{background:#99bfd3;border-color:#6d96ac}.offlineRowHead{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.offlineRowHead strong{flex:1;min-width:100px;font-size:12px}.offlineRowHead input,.offlineRowHead select{flex:1;min-width:90px;max-width:180px;border:1px solid #88a48c;border-radius:5px;padding:5px;color:#173326;background:white;font:12px system-ui}.offlineRowHead input[type=number]{max-width:75px;min-width:55px}.offlineRowHead button{border:0;background:#f1f6f1;padding:3px 8px;font-size:15px;border-radius:5px;color:#29492d}.offlineRowHead button:disabled{opacity:.3;cursor:default}.offlineNested{margin:8px 0 4px 14px;padding:5px 7px;border-left:4px solid #4b7a97;background:#fff8;border-radius:5px}.offlineNestLabel{font-size:10px;font-weight:950;letter-spacing:1px}.offlineAdd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.offlineAdd select{flex:1;min-width:135px;padding:7px;border:1px solid #8da99a;border-radius:7px;background:#fff;color:#173326}.offlineAdd button{border:0;border-radius:7px;background:#2b6950;color:#fff;font-weight:800;padding:7px 9px;font-size:11px}.offlineEditor button:focus-visible,.offlineEditor select:focus-visible,.offlineEditor input:focus-visible{outline:2px solid #d0942d;outline-offset:2px}.offlineEditor .offlineRowHead button:hover{background:#d4efdc}
+.mathtools{padding:12px 13px;border-top:1px solid var(--line);background:#273b30;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.9fr) minmax(0,1fr);gap:8px;align-items:end}.mathtools[hidden]{display:none}.mathtools .mathheading{grid-column:1/-1;color:#f6e9c8;font-size:12px;font-weight:900}.mathtools label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:750;color:#d5e7d2;min-width:0}.mathtools input,.mathtools select{width:100%;min-width:0;font:16px system-ui;background:#fff;color:#183427;padding:10px 8px;border:2px solid #91c3a3;border-radius:8px}.mathtools .mathresult{grid-column:1/-1;color:#dbf4db;font-size:12px;min-height:19px}.mathtools button{grid-column:1/-1}.mathtools small{grid-column:1/-1;font-size:11px;color:#c4d9c7}.mathinline{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.mathinline input{max-width:76px!important;flex:1;min-width:63px!important}.mathinline select{flex:1;min-width:74px;max-width:100px!important}.mathinline output{font:700 12px system-ui;min-width:40px}.texttools{padding:11px 13px;border-top:1px solid var(--line);background:#203a31;display:flex;flex-wrap:wrap;align-items:center;gap:7px}.texttools[hidden]{display:none}.texttools label{font-size:12px;font-weight:850;color:#e5f4d3;min-width:100%}.texttools input{font:16px system-ui;flex:1;min-width:135px;background:white;color:#183427;border:2px solid #91c3a3;border-radius:8px;padding:9px 11px;max-width:100%}.texttools small{font-size:11px;color:#c4d9c7;min-width:100%}.answerModal{border:1px solid #83b88f;border-radius:16px;background:#20362c;color:#fff3d4;padding:24px;width:min(420px,92vw);box-shadow:0 30px 80px #000b}.answerModal::backdrop{background:#06150cbb}.answerModal h2{margin:0 0 7px;font-size:20px}.answerModal p{margin:0 0 14px;color:#d9e8d4}.answerModal input{font:18px system-ui;padding:12px;border-radius:9px;border:2px solid #9ac5a2;width:100%;background:white;color:#183427}.answerModal .answerActions{display:flex;gap:10px;margin-top:15px}.answerModal .answerActions button{flex:1}
+
+/* v0.5 — interactive RPG characters */
+.characterCard{background:linear-gradient(130deg,#2d4737,#1b332c);border:1px solid #6d9267;border-radius:12px;padding:12px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:11px;align-items:center}
+.portraitFrame{height:76px;width:76px;border:2px solid #8eaf7f;background:#18392d;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#npcPortrait{display:block;width:72px;height:72px;image-rendering:pixelated}
+.characterTop{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}.characterTop strong{font-size:14px;color:#ffdf96}.charTitle{font-size:10px;color:#aed8b4;letter-spacing:1px;font-weight:750}.dialogueLine{font-size:12px;line-height:1.45;color:#f6ecd8;min-height:36px;margin:6px 0}.talkBtn{border:1px solid #cba963;background:#5b4930;color:#fff0b7;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:850;white-space:nowrap}.npcHelper{font-size:10px;color:#b0cdb5;margin:5px 2px 0;line-height:1.35}.spriteLegend{font-size:11px;color:#d5e7d2;background:#22392f;border-radius:7px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mapframe{position:relative}.mapframe:after{content:'● NPC  ✦ Companion';position:absolute;bottom:12px;left:15px;background:#122c21df;border:1px solid #507d55;color:#e4f3d6;border-radius:5px;padding:3px 6px;font-size:10px;pointer-events:none}
+@media(max-width:420px){.characterCard{grid-template-columns:64px minmax(0,1fr);gap:9px;padding:9px}.portraitFrame{height:64px;width:64px}#npcPortrait{width:60px;height:60px}.talkBtn{padding:5px 7px;font-size:10px}}
+
+/* v0.6 — coding-first IDE, illustrated narrative */
+:root{--bg:#0c1819;--panel:#152b29;--line:#32524b;--cream:#f6f3df;--muted:#b5c7bb;--mint:#a1f0ae;--gold:#ffca78}
+body{background:radial-gradient(ellipse at 15% -12%,#1d4a44 0,transparent 48%),#0b1719}
+.app{max-width:1720px;padding:15px 18px}
+.top{padding:7px 2px 14px;border-bottom:1px solid #294942;margin-bottom:13px}
+.brand{font-weight:900;letter-spacing:-1.2px}
+.top .world{font-size:11px;letter-spacing:1.2px}
+.layout{grid-template-columns:205px minmax(0,1.82fr) minmax(320px,.92fr);gap:11px;align-items:start}
+.panel{background:linear-gradient(165deg,#182f2b,#122420);box-shadow:0 8px 24px #0002}
+.panelhead{padding:13px 15px}
+.sidebar{min-height:780px;max-height:calc(100vh - 115px);position:sticky;top:10px}
+.questlist{max-height:calc(100vh - 188px)}
+.quest{padding:10px 8px;gap:8px}
+.quest:focus-visible{outline:2px solid #ffcc78;outline-offset:0}
+.workspacePanel{min-height:780px}
+.story{min-height:0;padding:15px 16px 12px}
+.story h1{font-size:clamp(20px,2.1vw,26px);line-height:1.15;margin:3px 0 6px}
+.story p{font-size:13px;line-height:1.55;color:#dfebdf;margin:0 0 10px}
+.story .objective{margin-top:9px}
+.act-label{display:inline-flex;padding:4px 9px;background:#35504a;color:#c8f0d3;font-size:10px;font-weight:900;border:1px solid #577467;border-radius:20px;letter-spacing:1px}
+.story-bubble{margin:11px 0 7px;padding:11px 13px;background:#294439;border-radius:10px;border:1px solid #527862;border-left:4px solid var(--gold)}
+.story-bubble small{font-size:10px;letter-spacing:1px;font-weight:800;color:var(--gold)}
+.story-bubble div{font-size:13px;line-height:1.45;margin-top:3px;color:#f4efce}
+.learning-ribbon{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.learning-ribbon span{font-size:10px;color:#cee0d2;background:#213b34;border:1px solid #42634f;padding:5px 7px;border-radius:5px}
+.editor-head{display:flex;justify-content:space-between;gap:9px;align-items:center;background:#20362f;padding:8px 12px;border-bottom:1px solid #3f5b50}
+.editor-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.editor-tab{border:1px solid transparent;border-radius:7px;padding:7px 10px;color:#c6d6ca;background:none;font-size:12px;font-weight:850}
+.editor-tab[aria-selected=true]{background:#bdf4b8;color:#163c29}
+.editor-status{font-size:10px;color:#d1e8c9}
+.blockwrap{min-height:495px;background:#e9eee6}
+#blocklyDiv{min-height:495px}
+#pythonEditorView{position:absolute;inset:0;overflow:auto;background:#111f22;padding:22px;color:#d7efdd}
+#pythonEditorView[hidden]{display:none}
+#pythonEditorView pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace}
+#pythonEditorView p{font-size:12px;color:#8eab9d}
+body.python-open #blocklyDiv{display:none}
+body.python-open #pythonEditorView{display:block}
+.actions{position:relative;background:#22372f;border-top:1px solid #385a47;padding:13px}
+.btn{min-height:39px}.btn:disabled{opacity:.56;cursor:wait}
+.gamearea{padding:11px;gap:10px}
+.gamearea .mapframe{padding:6px}
+#game{width:100%;max-width:465px}
+.gamepanel .panelhead{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.gamepanel .panelhead small{font-size:10px}
+.console-heading{font-size:11px;font-weight:900;color:#dbefdb;letter-spacing:.4px}
+.codepreview{border:1px solid #3f6657;background:#0d1d1e;white-space:pre-wrap;overflow-wrap:anywhere}
+.callout{min-height:0}
+.mentor-note{color:#a7bfaa;font-size:11px;margin:6px 0 0;line-height:1.4}
+.sidebar-summary{padding:12px 13px 4px;border-bottom:1px solid #38564a;font-size:11px;color:#b4cdb6}
+.sidebar-summary strong{display:block;color:#f5ebc4;font-size:12px}
+.sceneBtn{padding:6px 10px;border:1px solid #648669;color:#e8fbdc;background:#2f503b;border-radius:8px;font-size:11px;font-weight:900}
+.narrativeModal{border:2px solid #a8c18a;background:linear-gradient(160deg,#203d33,#15251f);color:#f8f1d6;border-radius:18px;padding:26px;width:min(510px,94vw);box-shadow:0 25px 80px #0009}
+.narrativeModal::backdrop{background:#07140dd9;backdrop-filter:blur(4px)}
+.narrativeModal .eyebrow{color:#fbd180}
+.narrativeModal h2{font-size:25px;line-height:1.2;margin:12px 0}
+.narrativeModal p{color:#dae7d7;line-height:1.7;font-size:14px}
+.narrativeModal .largeEmoji{font-size:50px;line-height:1.2}
+.narrativeModal .modalButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.narrativeModal .modalButtons button{flex:1}
+.gamepanel{min-height:760px}
+.footer{font-size:11px;margin-top:16px}
+/* Friendly empty-state shown only by the offline fallback */
+.offlineEmpty{margin:28px auto 8px;max-width:335px;border:1px dashed #acc4ac;background:#f1f5ef;padding:20px;border-radius:14px;color:#3b6454}
+.exampleBlock{background:#3c9878;border:1px solid #327b62;border-radius:8px;color:white;font-size:12px;font-weight:850;padding:10px;margin-bottom:5px;box-shadow:2px 3px 0 #5d896c33}
+.exampleBlock.one{background:#60a15b;width:79%;margin-left:14px}.exampleBlock.two{background:#597caf;width:75%;margin-left:14px}.exampleBlock em{font-style:normal;background:#f6ecb5;color:#365643;border-radius:4px;padding:3px 5px}
+.offlineEmpty p{font-size:12px;line-height:1.65;margin:17px 0 0}
+@media(max-width:500px){.editor-head{flex-direction:column;align-items:stretch}.editor-tabs{justify-content:space-between}.editor-head>div:last-child{display:flex;gap:6px}.editor-head>div:last-child button{flex:1}.offlineEmpty{margin:18px auto}}
+/* Mobile-friendly text assistant. It edits a real Blockly text socket, rather than
+   creating a separate answer that never reaches the learner's program. */
+.texttools[hidden],.mathtools[hidden]{display:none!important}
+.texttools:not([hidden]){display:flex!important;position:relative;z-index:2}
+.texttools input{font-size:16px;min-height:46px;touch-action:manipulation}
+.texttools button{min-height:46px}
+.texttools .text-success{width:100%;min-height:17px;font-size:12px;font-weight:750;color:#bdf1be}
+body.python-open .texttools{display:none!important}
+@media(max-width:770px){
+  .texttools{padding:14px 15px;gap:10px}
+  .texttools input{flex:1 1 100%;width:100%;min-width:0}
+  .texttools button{width:100%;font-size:14px;min-height:48px}
+  .texttools label{font-size:13px}
+  .texttools small{line-height:1.5}
+}
+.blocklyToolboxDiv{background:#dde8dd!important}
+.blocklyFlyoutBackground{fill:#e8eee6!important}
+.offlineEditor{font-size:13px}
+@media (max-width:1250px){.layout{grid-template-columns:195px minmax(0,1fr)}.gamepanel{grid-column:2;min-height:0}.sidebar{grid-row:1/span 2}.gamearea{display:flex}.workspacePanel{min-height:670px}.blockwrap{min-height:450px}#blocklyDiv{min-height:450px}}
+@media (max-width:770px){.app{padding:10px}.layout{grid-template-columns:minmax(0,1fr)}.sidebar{grid-row:auto;position:static;min-height:0;max-height:none}.sidebar .panelhead{padding:9px 13px}.sidebar-summary{display:none}.questlist{display:flex;max-height:none;overflow-x:auto}.quest{min-width:155px}.workspacePanel{min-height:0}.gamepanel{grid-column:1}.blockwrap{height:420px;min-height:420px;flex:none}#blocklyDiv{min-height:420px}.brand{font-size:26px}.gamearea{display:flex}.learning-ribbon{display:none}}
+@media (max-width:410px){.actions .btn{flex:1}.editor-status{display:none}.blockwrap{height:445px;min-height:445px}}
+
+/* v0.6.2 — Mobile Math Editor: native keyboard fields that update the Blockly workspace. */
+.math-jump[hidden]{display:none!important}
+.math-jump{background:#b5dbaa;color:#173326;border:1px solid #7ab789;font-weight:900}
+.mathtools{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:15px;background:linear-gradient(140deg,#284d37,#18382f);border-top:2px solid #79b58c}
+.mathtools .mathheading{font-size:14px;color:#fff1bb}
+.mathtools label{font-size:12px;gap:6px}
+.mathtools label[for=mathOp]{grid-column:1/-1}
+.mathtools input,.mathtools select{font-size:17px;min-height:49px;padding:12px;border-radius:10px;touch-action:manipulation}
+.mathtools #mathResult{font-size:16px;font-weight:900;background:#112b23;padding:12px;border-radius:9px;text-align:center;min-height:48px}
+.mathtools #applyMathBtn{font-size:14px;padding:13px 15px;min-height:48px}
+.mathtools #applyMathBtn:disabled{opacity:.5;cursor:not-allowed}
+.mathtools .math-apply-status{grid-column:1/-1;font-size:12px;font-weight:750;color:#b9f3bd;min-height:0}
+.mathtools small{line-height:1.5;color:#d5e9d1}
+@media (max-width:770px){
+ .editor-head .math-jump{font-size:12px;min-height:40px}
+ .mathtools{scroll-margin-top:10px;gap:11px}
+ .mathtools label{grid-column:1/-1}
+ .mathtools input,.mathtools select{font-size:18px;min-width:0}
+ .mathinline input{font-size:16px!important;min-height:38px;min-width:66px!important}
+ .mathinline select{font-size:16px!important;min-height:38px}
+}
+@media (max-width:350px){.mathtools{grid-template-columns:minmax(0,1fr)}.mathtools label{grid-column:1/-1}}
+/* V0.7 — game-first overworld & spellbook */
+:root{--bg:#0f1d1b;--panel:#172b28;--line:#3a5445;--cream:#f6ebce;--muted:#a9b9aa;--mint:#94dfa0;--gold:#f5c578}
+body{background:radial-gradient(ellipse at 47% 0%,#243e36 0,#101c1b 62%);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:1480px;padding:18px 22px}.top{margin:0 0 16px;align-items:center;text-align:left}.brand{font-size:31px;letter-spacing:1px;line-height:1}.eyebrow{letter-spacing:2px;font-size:10px}.world{letter-spacing:.5px}.topstat{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pill{border-radius:9px;color:#f4e6bf;background:#1c3128;border:1px solid #476750;font-size:12px}.pill b{color:var(--gold)}.topstat button,.gameButton{background:#283f35;border:1px solid #557361;color:#ebf1d9;border-radius:9px;padding:9px 13px;font-weight:800}
+.hubShell{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:16px;align-items:start}.worldFrame,.hubSide,.questInfo{border:1px solid #47604d;border-radius:15px;overflow:hidden;background:#192e27;box-shadow:0 8px 35px #0003}
+.mapHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:#223a2f;border-bottom:1px solid #42634d}.mapHeader h1{margin:0;font-size:18px;line-height:1.2;color:#f6e4b6}.mapHeader p{font-size:11px;color:#b9d3b6;margin:4px 0 0}.mapTag{color:#f3d58f;background:#2e4939;border:1px solid #5e7860;padding:5px 9px;border-radius:5px;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.6px}.worldCanvasWrap{padding:9px;background:#0e1a18;position:relative}.worldCanvas{display:block;width:100%;aspect-ratio:20/13;image-rendering:pixelated;touch-action:manipulation;border:1px solid #3d6148;cursor:crosshair;background:#284a37}.worldControls{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;gap:12px;background:#20392e;border-top:1px solid #42634d}.controlHint{font-size:12px;color:#bfd3bc;max-width:320px;line-height:1.5}.controlHint strong{color:#fff0c7;display:block}.dPad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,38px);gap:3px;flex:none;align-items:center}.dPad button{height:38px;border-radius:7px;border:1px solid #779078;background:#385744;color:#fff4d6;font-size:19px;line-height:1;font-weight:900;touch-action:manipulation}.dPad button:active{background:#789b62;color:#15291a}.dPad .up{grid-column:2}.dPad .left{grid-row:2;grid-column:1}.dPad .down{grid-row:2;grid-column:2}.dPad .right{grid-row:2;grid-column:3}.interactButton{color:#292818;background:#efc676;border:1px solid #ffe3a6;border-radius:8px;padding:12px 15px;font-weight:900;min-height:44px;white-space:nowrap}.interactButton:disabled{opacity:.5}.hubSide{display:flex;flex-direction:column;gap:0}.hubSection{padding:16px;border-bottom:1px solid #3b5845}.hubSection:last-child{border-bottom:0}.smalllabel{font-weight:850;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#a9d4a8;margin-bottom:7px}.hubSection h2{font-size:19px;line-height:1.25;margin:3px 0 8px;color:#f7e6b8}.hubSection p{font-size:13px;color:#c4d4bb;margin:0 0 12px;line-height:1.5}.npcHub{display:flex;gap:11px;align-items:center;margin:5px 0 12px}.hubPortrait{background:#274d37;border:1px solid #688965;border-radius:9px;width:68px;height:68px;image-rendering:pixelated;flex:none}.npcHub .personName{font-size:15px;font-weight:850;color:#f4e1ad}.npcHub .personRole{color:#aacaad;font-size:11px}.hubButton{width:100%;padding:11px 12px;border:none;border-radius:8px;background:#f1c77d;color:#30271a;font-weight:900;font-size:13px;cursor:pointer}.hubButton.secondaryHub{background:#2d4c3a;color:#e0efd0;border:1px solid #62826b}.hubButton:disabled{opacity:.5;cursor:default}.hubProgress{height:8px;background:#344a3e;border:1px solid #47604d;border-radius:8px;overflow:hidden;margin:9px 0}.hubProgress div{height:100%;background:linear-gradient(90deg,#69ab79,#f1cb76);transition:width .25s}.hstat{display:flex;justify-content:space-between;font-size:11px;color:#b7c4ad}.inventory{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0}.rune{aspect-ratio:1;display:grid;place-items:center;background:#12251e;border-radius:7px;border:1px solid #516852;font-size:21px;color:#738d79;opacity:.6}.rune.on{background:#354e37;border-color:#dac080;opacity:1;box-shadow:0 0 8px #e7c97f20}.hubBottom{font-size:11px;margin:8px 2px 0;color:#9fb69d}.legendHub{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#c5d7bf;padding:8px 0 0}.legendHub span{white-space:nowrap}.marker{display:inline-block;width:8px;height:8px;border-radius:2px;background:#f1c77d;margin-right:4px}.marker.cleared{background:#8fd1a1}.marker.locked{background:#9ea59b}
+.hubDialog{border:1px solid #a6b98a;border-radius:16px;background:linear-gradient(145deg,#294738,#182b25);color:#f7e9c8;padding:22px;width:min(480px,92vw);box-shadow:0 20px 60px #000a;max-height:88dvh;overflow:auto}.hubDialog::backdrop{background:#08150fd4}.hubDialog h2{margin:7px 0 10px;font-size:24px;color:#f9dfab}.hubDialog p{color:#dae4d2;font-size:14px;line-height:1.55}.questDialogue{display:flex;align-items:center;gap:13px}.questDialogue canvas{width:62px;height:62px;background:#1d3b2f;border:1px solid #839b6e;border-radius:10px;image-rendering:pixelated}.dialogActions{display:flex;gap:10px;margin-top:17px}.dialogActions button{flex:1;min-height:45px}.journalEntries{display:grid;gap:7px}.journalEntry{display:grid;grid-template-columns:31px minmax(0,1fr) auto;align-items:center;gap:9px;background:#1a3229;border:1px solid #486750;border-radius:8px;padding:9px;font-size:12px;color:#e0e8d6}.journalEntry strong{display:block;font-size:13px;color:#f5e0b2}.journalEntry small{color:#a9c2ab}.journalEntry button{font-size:11px;padding:8px 9px}.journalEntry.locked{opacity:.6}.questInfo{margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;padding:11px 15px;gap:10px}.questInfo b{display:block;color:#f5d191;font-size:16px}.questInfo small{color:#a9c4a7;font-size:11px}.questInfo .gameButton{white-space:nowrap}.trialTitle{display:flex;align-items:center;gap:8px}
+body:not(.trial-open) #trialLayer{display:none}body.trial-open #hubLayer{display:none}
+.trial-open .layout{grid-template-columns:minmax(280px,.92fr) minmax(0,1.4fr);gap:14px;align-items:start}.trial-open .sidebar{display:none}.trial-open .gamepanel{grid-column:1;grid-row:1;min-height:0}.trial-open .workspacePanel{grid-column:2;grid-row:1;min-height:0}.trial-open .gamearea{display:flex}.trial-open .story{padding:13px 15px}.trial-open .story-bubble,.trial-open .learning-ribbon,.trial-open .story p{display:none}.trial-open .story h1{font-size:22px}.trial-open .blockwrap{min-height:450px}.trial-open #blocklyDiv{min-height:450px}.trial-open .editor-head{flex-wrap:wrap}.trial-open .gamepanel .panelhead h2{color:#e9d6a4}.trial-open .mapframe:after{display:none}.trial-open .status{padding-top:8px}.trial-open .npcHelper{display:none}.trial-open .codepreview{max-height:120px}.trial-open #nextBtn{display:none}.trial-open .progresswrap{padding-top:5px}.trial-open .gamearea .console-heading{color:#e8dcb9}.trial-open .gamearea{padding:12px}.trial-open .missionflag{font-size:10px}.trial-open .actions{position:relative;bottom:0}.trial-open .panel{border-color:#486652}.trial-open .editor-head{background:#293d32}.trial-open .story .objective{font-size:13px}.trial-open .footer{display:none}
+@media(max-width:950px){.hubShell{grid-template-columns:minmax(0,1fr) 265px;gap:10px}.hubSection{padding:13px}.worldControls{padding:9px;gap:8px}.controlHint{font-size:11px}.trial-open .layout{grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr)}}
+@media(max-width:700px){.app{padding:10px 9px}.top{margin-bottom:10px;align-items:flex-start;gap:9px}.brand{font-size:26px}.topstat{gap:5px;width:100%;justify-content:flex-start}.topstat .pill,.topstat button{padding:7px 9px;font-size:11px}.hubShell{display:flex;flex-direction:column;gap:10px}.worldFrame,.hubSide{width:100%}.worldCanvasWrap{padding:5px}.mapHeader{padding:10px 11px}.mapHeader h1{font-size:16px}.mapHeader p{font-size:11px}.mapTag{font-size:9px;padding:5px 6px}.worldControls{padding:10px;flex-wrap:wrap;justify-content:space-between}.controlHint{flex:1 1 100%;font-size:12px}.dPad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,40px)}.dPad button{height:40px}.interactButton{flex:1;max-width:175px}.hubSection{padding:13px 14px}.hubSide{display:grid;grid-template-columns:minmax(0,1fr)}.hubSection h2{font-size:18px}.inventory{max-width:350px}.trial-open .layout{display:flex;flex-direction:column;gap:10px}.trial-open .gamepanel,.trial-open .workspacePanel{width:100%}.trial-open .gamepanel{order:0}.trial-open .workspacePanel{order:1}.trial-open .gamearea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.trial-open .mapframe{grid-column:1/-1}.trial-open #game{max-width:360px}.trial-open .stats,.trial-open .characterCard,.trial-open .spriteLegend,.trial-open .callout{grid-column:1/-1}.trial-open .gamearea .spriteLegend{font-size:10px}.trial-open .gamearea .console-heading,.trial-open .gamearea .mentor-note,.trial-open .gamearea .codepreview,.trial-open .gamearea .log,.trial-open .gamearea>div[style]{display:none}.trial-open .gamepanel .progresswrap{display:none}.trial-open .gamepanel .panelhead{padding:9px 12px}.trial-open .characterCard{padding:7px 8px;grid-template-columns:47px minmax(0,1fr)}.trial-open .portraitFrame{width:47px;height:47px}.trial-open #npcPortrait{width:45px;height:45px}.trial-open .dialogueLine{min-height:0;margin:3px 0}.trial-open .callout{padding:8px}.trial-open .workspacePanel .story{padding:10px 12px}.trial-open .workspacePanel .blockwrap{min-height:390px;height:390px}.trial-open #blocklyDiv{min-height:390px}.questInfo{padding:9px 10px}.questInfo b{font-size:14px}.questInfo small{font-size:10px}.questInfo .gameButton{font-size:12px;padding:8px 9px}.trial-open .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.trial-open #runBtn{grid-column:1/-1;font-size:14px;min-height:45px}.trial-open #nextBtn{display:none}.trial-open .editor-tabs{justify-content:flex-start}.trial-open .workspacePanel{padding-bottom:0}.trialJump{display:block!important}}
+.trialJump{display:none}.worldFrame .hubBottom{margin:0;padding:9px 12px;color:#c3d9bb;background:#172b23;border-top:1px solid #39513e}
+/* v0.8 — spell sites, guidance and evolving world */
+.learnPanel{padding:11px 13px 12px;border-top:1px solid #48634c;border-bottom:1px solid #48634c;background:#162d27}
+.learnTabs{display:flex;gap:5px;margin:0 0 10px}.learnTab{flex:1;min-width:0;border:1px solid #496752;border-radius:7px;padding:8px 5px;color:#c7d8bf;font-size:12px;font-weight:850;background:#253d31}.learnTab[aria-selected=true]{background:#f1cb81;color:#292819;border-color:#f1cb81}
+.learnContent{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 13px}.learnContent h3{font-size:13px;margin:0 0 4px;color:#f2dba4}.learnContent p{font-size:12px;margin:0;color:#d0e0cd;line-height:1.45}.learnCode{margin:0;grid-column:1/-1;background:#0e201b;border:1px solid #365747;padding:8px 10px;color:#afe4b1;font:11px/1.5 ui-monospace,monospace;white-space:pre-wrap;border-radius:7px}.learnCode[hidden]{display:none}.learnAction{font-size:11px;background:#487454;color:#f6f3d7;border:1px solid #78a47b;white-space:normal;border-radius:8px;padding:9px 11px;min-height:38px;max-width:140px;font-weight:850}.learnAction:disabled{opacity:.5}.learnAction[hidden]{display:none}.learnProgress{font-size:11px;color:#a5bda4;margin-top:8px}.learnContent .learnTitle{font-weight:850}.questInfo .siteNote{color:#e4c486}.siteEffects{padding:8px 11px;margin:0 12px 11px;background:#284538;border:1px solid #567353;border-radius:9px;color:#e3e9bf;font-size:12px}.siteEffects strong{color:#f6d78e;display:block;font-size:10px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:3px}
+.masteryMark{font-size:12px;color:#edcb81;margin:7px 0 0;display:flex;justify-content:space-between;gap:5px}.gamePanelCaption{color:#bed0b1;font-size:11px}
+.worldChange{border:1px solid #77916b;background:#132c22;padding:8px;border-radius:10px;margin-top:12px}.worldChange canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;image-rendering:pixelated;border:1px solid #466a4f;background:#2d614a;border-radius:4px}.worldChange small{color:#b7d6b8;font-size:11px;display:block;margin-top:7px}.trial-open .gamepanel .mapframe{background:#12281f;border-color:#557656}.trial-open .gamepanel .panelhead{background:#253d30}.bossHud{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px 10px;background:#182b28;border:1px solid #557057;border-radius:8px}.bossHud[hidden]{display:none}.bossHud span{font-size:11px;font-weight:800;color:#e6dcc0}.bossHpTrack{height:10px;border-radius:20px;background:#152520;margin-top:3px;overflow:hidden;border:1px solid #4c6150}.bossHpTrack div{height:100%;background:#d87e74;transition:width .2s}.bossHpTrack.heroHp div{background:#8cd097}.bossState{grid-column:1/-1;background:#2b4836;border-radius:7px;padding:7px 8px;color:#efdcad;font-size:12px;line-height:1.35}.bossState.danger{background:#653f37;color:#ffe2ba}.bossState b{display:block}.bossState span{color:inherit;font-weight:500}.trial-open.boss-active .characterCard{display:none}.trial-open .story-bubble{display:none}.editor-head .modeEditor{cursor:pointer;color:#d5e8cc;border:1px solid #6b8c6a;background:#314e39;border-radius:7px;padding:6px 8px;font-size:11px;font-weight:800}.editor-head .modeEditor:disabled{opacity:.5}
+@media(max-width:700px){.learnPanel{padding:11px 10px}.learnContent{grid-template-columns:minmax(0,1fr)}.learnAction{grid-column:1/-1;max-width:none}.learnTabs{gap:5px}.learnTab{font-size:13px;min-height:39px}.bossHud{grid-column:1/-1}.siteEffects{margin:0 10px 10px}.trial-open.boss-active .gamearea .spriteLegend{display:none}.trial-open .gamearea .characterCard{grid-column:1/-1}.worldChange canvas{max-height:180px;object-fit:contain}}
+
+/* v0.8.1 — inline runtime input works with mobile keyboards; no native dialog dependency */
+.texttools.gate-setup #textEntry{display:none!important}
+.texttools.gate-setup #applyTextBtn{width:100%;min-height:46px}
+.texttools.gate-setup label{font-size:13px;color:#f5dfac}
+.gateAnswerPanel{grid-column:1/-1;background:#243f32;border:2px solid #d1b679;border-radius:12px;padding:13px;box-shadow:0 3px 20px #101f1680;scroll-margin:15px 0}
+.gateAnswerPanel[hidden],.questCompleteActions[hidden]{display:none!important}
+.gateAnswerPanel h3{color:#ffdf9b;font-size:17px;margin:0 0 6px}
+.gateAnswerPanel p{font-size:12px;color:#ddedcf;line-height:1.5;margin:0 0 8px}
+.gateAnswerPanel .gateQuestion{font-size:15px;color:#f5eed6;font-weight:800}
+.gateAnswerPanel label{display:block;font-size:12px;font-weight:800;color:#e2ebd4;margin:4px 0}
+.gateAnswerPanel input{font:18px system-ui;width:100%;min-width:0;padding:12px 10px;background:#fff;color:#183427;border:2px solid #bcdbb7;border-radius:8px;touch-action:manipulation}
+.gateAnswerPanel input:focus{outline:3px solid #f3d282;outline-offset:2px}
+.gateAnswerPanel .gateActions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.gateAnswerPanel .gateActions button{min-height:46px;flex:1;font-size:14px}
+.gateAnswerPanel .gateStatus{display:block;font-size:12px;color:#ffdb9b;min-height:20px;margin-top:7px;font-weight:750}
+.gateAnswerPanel .gateStatus.error{color:#ffb2a3}
+.questCompleteActions{grid-column:1/-1;background:#2f5237;border:1px solid #a7c174;border-radius:9px;padding:12px;scroll-margin:14px 0}
+.questCompleteActions strong{font-size:16px;color:#f4e2ab;display:block;margin-bottom:5px}
+.questCompleteActions p{font-size:12px;color:#e2efd3;margin:3px 0 10px}
+.questCompleteActions button{min-height:44px;flex:1;white-space:normal}
+.questCompleteActions .gateActions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){.gateAnswerPanel{padding:11px}.gateAnswerPanel input{font-size:18px}.gateAnswerPanel .gateActions button{min-height:48px}.questCompleteActions{padding:10px}}
+
+/* v0.8.2 — fixed-shape If/Else and a touch-friendly decision builder */
+.decisionTools{padding:13px;border-top:1px solid #496851;background:#1d362d;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.decisionTools[hidden],.sensorPanel[hidden]{display:none!important}
+.decisionTools h3{grid-column:1/-1;color:#f2ddb0;font-size:14px;margin:0;display:flex;align-items:center;gap:6px}
+.decisionTools .decisionIntro{grid-column:1/-1;color:#b9d4bb;margin:0;font-size:12px;line-height:1.45}
+.decisionTools label{display:flex;flex-direction:column;font-size:11px;font-weight:850;gap:4px;color:#deecd3;min-width:0}
+.decisionTools label.conditionField{grid-column:1/-1}.decisionTools label.trueField{background:#2b4f3a;border:1px solid #629568;border-radius:8px;padding:8px}.decisionTools label.falseField{background:#473c31;border:1px solid #a28657;border-radius:8px;padding:8px}
+.decisionTools select{width:100%;min-width:0;padding:10px 6px;border-radius:7px;font:16px system-ui;background:#f6faf1;color:#263b2d;border:1px solid #9fbb9f;min-height:43px}
+.decisionTools .decisionBtn{grid-column:1/-1;font-size:13px;min-height:44px}.quickMoveRow{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quickMoveRow button{padding:9px 5px;min-height:42px;line-height:1.2;font-weight:850}.quickMoveRow .undoMove{grid-column:1/-1;background:#253d33;color:#e4ebd2;border:1px solid #74907a;font-size:12px;min-height:37px}.quickMoveTitle{grid-column:1/-1;margin:4px 0 0;color:#d6e9ca;font:11px/1.3 system-ui;font-weight:850}
+.decisionTools output{grid-column:1/-1;color:#d9edc9;font:12px/1.5 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;min-height:18px}
+.sensorPanel{grid-column:1/-1;background:#223d32;border:1px solid #628968;border-radius:8px;padding:9px 10px;color:#d4e9cc;font-size:12px}
+.sensorPanel .sensorLine{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.sensorPanel .blocked{color:#ffca9e}.sensorPanel .clear{color:#a5efb4}.sensorPanel output{display:block;font-size:11px;color:#f2da99;margin-top:5px}
+.offlineNested.branchTrue{border-left-color:#44805c;background:#e5f3dfbb}
+.offlineNested.branchFalse{border-left-color:#b78d53;background:#f7eedcbf}
+.offlineNestLabel{letter-spacing:.2px;font-size:11px}.branchTrue>.offlineNestLabel{color:#225439}.branchFalse>.offlineNestLabel{color:#785226}
+.offlineBranchButtons{display:flex;flex-wrap:wrap;gap:5px;padding:6px 0 2px}.offlineBranchButtons button{color:#243a2f;background:#f9fff5;border:1px solid #98b59b;font-weight:850;font-size:11px;min-height:36px;border-radius:7px;padding:6px 9px;touch-action:manipulation}
+.offlineBranchButtons button:active{background:#cceac5}.offlineRow .offlineAdd select{font-size:14px}.offlineRow.offlineDecision .offlineRowHead select{max-width:none;flex:1 1 100%;min-height:40px;font-size:15px}
+@media(max-width:700px){.decisionTools{padding:10px;gap:7px}.decisionTools select{font-size:16px}.decisionTools .decisionBtn{min-height:48px}.offlineNested{margin-left:7px;padding-left:5px}.offlineBranchButtons button{min-height:38px}.offlineRowHead button{min-width:28px;min-height:32px}}
+</style></head>
+<body class="trial-open"><div class="app"><header class="top"><div><div class="eyebrow">PYTHERIA • WORLD 01</div><div class="brand">PYTHON <span>QUEST</span></div><div class="world">A world saved by code</div></div><div class="topstat"><div class="pill">✦ <b id="xp">0</b> XP &nbsp;·&nbsp; <span id="done">0</span>/13 quests</div><button id="topJournal" type="button">Journal</button></div></header><section id="hubLayer" aria-label="Explore Pytheria">
+  <div class="hubShell">
+    <div class="worldFrame">
+      <div class="mapHeader"><div><h1>The Whispering Forest</h1><p id="zoneText">Explore the village and meet Lumi.</p></div><div class="mapTag" id="areaTag">GREENWOOD VILLAGE</div></div>
+      <div class="worldCanvasWrap"><canvas class="worldCanvas" id="overworld" width="640" height="416" aria-label="Explorable forest map. Tap a location to walk or use the direction buttons." tabindex="0"></canvas></div>
+      <div class="worldControls">
+        <div class="controlHint"><strong id="nearText">Your adventure begins here.</strong>Tap a destination or use the arrow keys and controls. Find the glowing quest marker.</div>
+        <div class="dPad" aria-label="Move your adventurer"><button class="up" data-dir="0" aria-label="Move up">↑</button><button class="left" data-dir="3" aria-label="Move left">←</button><button class="down" data-dir="2" aria-label="Move down">↓</button><button class="right" data-dir="1" aria-label="Move right">→</button></div>
+        <button class="interactButton" id="interact" disabled>Talk / interact</button>
+      </div>
+      <div class="hubBottom"><div class="legendHub"><span><i class="marker"></i> Available quest</span><span><i class="marker cleared"></i> Restored</span><span><i class="marker locked"></i> Locked until earlier quests</span></div></div>
+    </div>
+    <aside class="hubSide">
+      <div class="hubSection"><div class="smalllabel">Current quest</div><h2 id="hubQuestTitle">The Awakening</h2><div class="npcHub"><canvas class="hubPortrait" id="hubPortrait" width="72" height="72"></canvas><div><div class="personName" id="hubNPC">Lumi the Fox</div><div class="personRole" id="hubLocation">Greenwood Village</div></div></div><p id="hubQuestDesc">Find Lumi to begin your quest.</p><button id="findQuest" class="hubButton">Walk to quest →</button></div>
+      <div class="hubSection"><div class="smalllabel">Adventurer</div><h2 id="hubRank">Novice</h2><div class="hstat"><span>Forest restoration</span><span id="hubProgressLabel">0/13</span></div><div class="hubProgress"><div id="hubProgressBar" style="width:0%"></div></div><div class="hstat"><span id="hubXP">0 XP</span><span id="hubNextRank">Next rank: 300 XP</span></div><div class="masteryMark"><span>★ Independent mastery</span><b id="hubMastery">0/13</b></div></div>
+      <div class="hubSection"><div class="smalllabel">Inventory</div><div id="inventory" class="inventory" aria-label="Earned runes"></div><p id="inventoryText">Restore the forest to earn a collection of magical runes.</p><button id="journalBtn" class="hubButton secondaryHub">Open adventure journal</button></div>
+    </aside>
+  </div>
+</section>
+<dialog class="hubDialog" id="npcDialog"><div class="questDialogue"><canvas id="dialogPortrait" width="72" height="72"></canvas><div><div class="smalllabel" id="questDialogLocation"></div><strong id="questDialogPerson"></strong></div></div><h2 id="questDialogTitle"></h2><p id="questDialogStory"></p><p id="questDialogObjective"></p><div class="dialogActions"><button id="closeNPC" class="gameButton" type="button">Not yet</button><button id="acceptQuest" class="hubButton" type="button">Accept quest →</button></div></dialog>
+<dialog class="hubDialog" id="journalDialog"><div class="smalllabel">Adventure journal</div><h2>Forest quests</h2><div id="journalEntries" class="journalEntries"></div><div class="dialogActions"><button type="button" id="closeJournal" class="gameButton">Close journal</button></div></dialog>
+<div id="trialLayer"><div class="questInfo"><div><small id="activeSite">QUEST ACTIVE · SPELLBOOK</small><b id="arenaName">The Awakening</b></div><div style="display:flex;gap:7px"><button class="gameButton trialJump" id="jumpEditor">Spellbook ↓</button><button type="button" class="gameButton" id="returnHub">← Forest map</button></div></div>
+<div class="layout">
+<aside class="panel sidebar"><div class="panelhead"><h2>🗺️ ADVENTURE JOURNAL</h2><small>12 lessons · 1 final assessment</small></div><div class="sidebar-summary"><strong>CHAPTER I · THE LOST VOICE</strong>Discover, build, run, and debug.</div><nav class="questlist" id="questList" aria-label="Quest selection"></nav></aside>
+<section class="panel workspacePanel" id="editorAnchor"><div class="story"><div class="missionflag" id="missionflag">QUEST 01 · SEQUENCE</div> <span class="act-label" id="actLabel">ACT I · THE CALL</span><h1 id="title">The Awakening</h1><p id="storytext"></p><div class="story-bubble"><small id="storySpeaker">LUMI · YOUR GUIDE</small><div id="storyQuote">The forest has forgotten how to speak.</div></div><div class="objective" id="objective"></div><div class="learning-ribbon"><span>① Drag blocks</span><span>② Connect the commands</span><span>③ Run your program</span></div></div><div class="learnPanel" id="learnPanel">
+ <div class="learnTabs" role="tablist" aria-label="Learning mode"><button type="button" class="learnTab" id="learnMode" role="tab" aria-selected="true">Learn</button><button type="button" class="learnTab" id="practiceMode" role="tab" aria-selected="false">Practice</button><button type="button" class="learnTab" id="challengeMode" role="tab" aria-selected="false">Challenge</button></div>
+ <div class="learnContent"><div><h3 id="learnTitle">One command at a time</h3><p id="learnInstruction"></p></div><button type="button" id="learnAction" class="learnAction">▶ Watch demo</button><pre class="learnCode" id="learnCode"></pre></div>
+ <div class="learnProgress" id="learnProgress" role="status">Choose a mode. Practice can help you finish the quest.</div>
+</div>
+<div class="editor-head"><div class="editor-tabs" role="tablist"><button class="editor-tab" id="blocksTab" role="tab" aria-selected="true" type="button">▤ BLOCKLY</button><button class="editor-tab" id="pythonTab" role="tab" aria-selected="false" type="button">🐍 VIEW PYTHON</button></div><div><button class="sceneBtn" id="sceneBtn" type="button">📖 Story</button> <button class="sceneBtn math-jump" id="mathJump" type="button" hidden>🔢 Edit math</button> <button class="hint" id="hintBtn" type="button">💡 Hint</button> <button class="modeEditor" id="editorSwitch" type="button" title="Switch editor; your progress and each editor’s program stay saved">Tap editor</button></div></div><section class="decisionTools" id="decisionTools" hidden aria-label="Build an If Else block"><h3>◇ Build an IF / ELSE block</h3><p class="decisionIntro">Choose a condition and an action for each result. This adds a real block to your spell; no dragging is needed.</p><label class="conditionField" for="decisionCondition">IF — condition to check<select id="decisionCondition"></select></label><label class="trueField" for="decisionThen">THEN — if true<select id="decisionThen"><option value="">Choose action</option></select></label><label class="falseField" for="decisionElse">ELSE — if false<select id="decisionElse"><option value="">Choose action</option></select></label><button class="btn accent decisionBtn" id="addDecisionBtn" type="button" disabled>＋ Add IF / ELSE block</button><output id="decisionStatus" role="status" aria-live="polite">Select actions for both branches.</output><div class="quickMoveTitle">Add more commands to the program</div><div class="quickMoveRow"><button type="button" class="btn secondary" id="quickMoveForward">↑ Move forward</button><button type="button" class="btn secondary" id="quickTurnLeft">↶ Turn left</button><button type="button" class="btn secondary" id="quickTurnRight">↷ Turn right</button><button type="button" class="btn undoMove" id="undoDecisionCommand">↶ Remove last command</button></div></section><div class="blockwrap"><div id="blocklyDiv" aria-label="Blockly programming workspace"></div><div id="pythonEditorView" hidden><div class="console-heading">PYTHON · TRANSLATION</div><p>Read-only Python translation. print(), input(), variables and loops use Python syntax; movement, sensors and battle spells are functions provided by the game.</p><pre id="pythonFull"># Your Python appears here…</pre></div></div><div class="texttools" id="textTools" hidden>
+<label for="textEntry" id="textInputLabel">✍️ TYPE YOUR MESSAGE FOR THE BLOCK</label>
+<input id="textEntry" type="text" value="hello" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Text to write inside your Blockly action">
+<button class="btn accent" id="applyTextBtn" type="button">Apply to Say block</button>
+<small id="textHelp">Type your message, tap Apply, and the text will be placed into a real Blockly block. Then run the program.</small>
+<output id="textApplyStatus" class="text-success" role="status" aria-live="polite"></output>
+</div><div class="mathtools" id="mathTools" hidden><div class="mathheading">🔢 MATH INPUT — build a calculation</div><label for="mathA">First number<input type="text" inputmode="decimal" pattern="[-+]?[0-9]*[.,]?[0-9]+" autocomplete="off" id="mathA" value="3" aria-describedby="mathResult"></label><label for="mathOp">Operator<select id="mathOp" aria-label="Math operator"><option value="ADD">+ Add</option><option value="MINUS">− Subtract</option><option value="MULTIPLY" selected>× Multiply</option><option value="DIVIDE">÷ Divide</option></select></label><label for="mathB">Second number<input type="text" inputmode="decimal" pattern="[-+]?[0-9]*[.,]?[0-9]+" autocomplete="off" id="mathB" value="4"></label><output class="mathresult" id="mathResult" aria-live="polite">3 × 4 = 12</output><button type="button" class="btn accent" id="applyMathBtn">✓ Apply to Blockly</button><output id="mathApplyStatus" class="math-apply-status" role="status" aria-live="polite"></output><small>Quest 3: enter <b>3</b>, choose <b>× Multiply</b>, and enter <b>4</b>. Tap Apply, then press RUN CODE. Numbers are saved inside real Blockly blocks.</small></div><div class="actions"><button class="btn primary" id="runBtn">▶ RUN CODE</button><button class="btn secondary" id="resetBtn">↺ Reset world</button><button class="btn secondary" id="clearBtn">⌫ Clear blocks</button><button class="btn accent" id="nextBtn">Next quest →</button></div><div class="status" id="status">Connect blocks, then RUN CODE. On mobile, use Edit math or text helper to edit your blocks.</div></section>
+<section class="panel gamepanel"><div class="panelhead"><div><h2>Current location</h2><small>Cast spells to change this place</small></div><button id="introBtn" class="sceneBtn" type="button" hidden>Prologue</button><button id="editSpell" class="sceneBtn" type="button">Edit spell ↓</button></div><div class="gamearea"><div class="stats"><span id="mapName">Forest Clearing</span><span id="counter">💎 0/0</span></div><section class="gateAnswerPanel" id="gateAnswerPanel" hidden aria-labelledby="answerTitle"><h3 id="answerTitle">🔐 The Listening Gate</h3><p id="answerContext">The spell is waiting for your answer.</p><p id="answerQuestion" class="gateQuestion">What is the secret word?</p><form id="answerForm" novalidate><label for="playerAnswer" id="answerLabel">Enter the secret word</label><input id="playerAnswer" aria-label="Your answer" type="text" inputmode="text" enterkeyhint="go" placeholder="Type your answer" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="gateActions"><button type="button" id="submitAnswer" class="btn primary">Unlock Gate →</button><button type="button" id="cancelAnswer" class="btn secondary">Cancel</button></div><output class="gateStatus" id="answerStatus" role="status" aria-live="polite"></output></form></section><section class="sensorPanel" id="sensorPanel" hidden><div class="sensorLine"><span id="facingLabel">Facing east</span><strong id="pathLabel">Ahead: clear</strong></div><output id="decisionTrace" role="status" aria-live="polite">When a decision runs, the chosen branch appears here.</output></section><div class="bossHud" id="bossHud" hidden><div><span id="heroHPLabel">Hero · 3/3</span><div class="bossHpTrack heroHp"><div id="heroHPBar" style="width:100%"></div></div></div><div><span id="bossHPLabel">Guardian · 3/3</span><div class="bossHpTrack"><div id="bossHPBar" style="width:100%"></div></div></div><div class="bossState danger" id="bossStatus"><b id="bossStatusTitle">Incoming attack</b><span id="bossStatusText"></span></div></div>
+<div class="mapframe"><canvas id="game" width="480" height="480" aria-label="RPG map with player, companions and interactive quest characters" title="Tap a character to talk"></canvas></div><div class="spriteLegend"><span>🧙 Hero &nbsp; 🦊 Lumi &nbsp; 💬 Quest NPC</span><span>Tap an NPC to talk</span></div><div class="characterCard" id="npcCard"><div class="portraitFrame"><canvas id="npcPortrait" width="72" height="72" aria-label="Quest character portrait"></canvas></div><div><div class="characterTop"><div><div class="charTitle" id="npcRole">YOUR GUIDE</div><strong id="npcName">Lumi the Fox</strong></div><button class="talkBtn" type="button" id="talkBtn">💬 Talk</button></div><div class="dialogueLine" id="npcDialogue" aria-live="polite">Welcome, adventurer!</div></div></div><div class="npcHelper">Characters change with each quest. Talking gives story and hints; Blockly commands still complete the mission.</div><div class="callout"><strong>📜 Quest feedback</strong><div id="feedback">Meet your guide, Lumi the fox. Build your first program!</div></div><section id="questCompleteActions" class="questCompleteActions" hidden aria-live="polite"><strong id="completeActionTitle">Quest cleared!</strong><p id="completeActionText"></p><div class="gateActions"><button type="button" class="btn primary" id="completeReturnBtn">Return to forest →</button><button type="button" class="btn secondary" id="completeRewardBtn">View reward</button></div></section><div><div class="console-heading">🐍 LIVE PYTHON PREVIEW</div><div class="mentor-note">Python syntax for comparison; the game executes the visual instructions.</div><pre class="codepreview" id="preview"># Drag blocks to begin...</pre></div><div style="font-size:11px;font-weight:850">📟 ADVENTURE LOG</div><div class="log" id="log">Ready for adventure.</div></div><div class="siteEffects"><strong>World impact</strong><span id="siteImpact"></span></div><div class="progresswrap"><div class="progresslabel"><span>Forest restoration</span><span id="pct">0%</span></div><div class="progress"><div id="progressBar" style="width:0%"></div></div></div></section></div><div class="footer">Python Quest v0.8.2 · 12 lessons + Guardian assessment · Progress saved on this device</div></div></div><div id="toast" class="toast" role="status"></div>
+<dialog id="storyDialog" class="narrativeModal"><div class="largeEmoji" id="narrEmoji">🌲</div><div class="eyebrow" id="narrChapter">PROLOGUE</div><h2 id="narrTitle">The Night the Forest Forgot</h2><p id="narrText"></p><div class="modalButtons"><button class="btn primary" id="closeNarr">Enter the forest →</button></div></dialog><dialog id="victoryDialog" class="narrativeModal"><div class="largeEmoji">✨</div><div class="eyebrow" id="victoryBonus">MISSION ACCOMPLISHED · +100 XP</div><h2 id="victoryTitle">Quest cleared</h2><p id="victoryText"></p><div class="worldChange"><canvas id="victoryWorld" width="192" height="144" aria-label="View of the restored world location"></canvas><small id="worldImpact"></small></div><div class="modalButtons"><button class="btn secondary" id="stayBtn">Keep exploring</button><button class="btn accent" id="victoryNextBtn">Next quest →</button></div></dialog>
+<script>
+(()=>{
+'use strict';
+const maps={
+straight:["########","#S...G.#","#......#","#......#","#......#","#......#","#......#","########"],
+bridge:["########","#S...G.#","#.###..#","#.###..#","#.###..#","#.###..#","#......#","########"],
+coins:["########","#S.C.G.#","#......#","#......#","#......#","#......#","#......#","########"],
+turn:["########","#S#....#","#.#.##.#","#...#G.#","###....#","#......#","#......#","########"],
+loops:["########","#SCCCCG#","#......#","#......#","#......#","#......#","#......#","########"],
+maze:["########","#S....##","#####.##","#.....##","#.######","#....CG#","#......#","########"],
+boss:["########","#S.C...#","###.#.##","#C..#..#","#.##.#.#","#...C.G#","#......#","########"]
+};
+const names=['The Awakening','Talking to Elders','The Coin Merchant','Name Your Companion','The Secret Gate','The Two Bridges','The Forest Guardian','The Crystal Switches','The Lantern Trail','The Endless Fog','The Treasure Collector','Tunnel of Doom','Guardian of Sequence'];
+const topics=['Sequence','Output','Arithmetic','Variables','Input','Conditions','If / else','Logic operators','Repeat loops','While loops','Counters','Tunnel of Doom','Boss assessment'];
+const story=[
+'Before sunrise, every path in Pytheria went still. Trees that once spoke in riddles now stand silent. Lumi finds you beside a broken lantern and whispers: “Our world has forgotten its instructions.”',
+'Elder Rowan remembers a time when the forest answered every greeting. Now even a simple hello vanishes into the leaves. Restore the first word spoken by the trees.',
+'Pip has three baskets of apples. Every basket contains four apples, but NULL has erased the total from his merchant ledger. He needs more than a guess; he needs a calculation.',
+'Lumi’s name has started to fade from the Book of Memory. Without names, even friends can forget one another. Give your companion a name the Source Code can remember.',
+'The archway ahead has a voice but no ears. Keeper Orin says it listens to the traveller’s answer. Ask for the password and prove that a program can receive information.',
+'Two bridges cross a dark stream. One is safe, the other is crumbling. Scout Tali has one rule: look before you leap. Let code make the decision.',
+'Bronn the Sentry has been marching in circles since the corruption. His orders never mention what to do when a wall appears. Teach the patrol a better choice.',
+'Mira has discovered that the Heart Tree needs two runes to glow at once. One truth is not enough. Combine conditions to wake the forgotten mechanism.',
+'Ember watches four lanterns wink out. Relighting them one by one would take too many instructions. A repeated spell could restore the whole trail.',
+'The forest mist no longer obeys the sunrise. Mist the Spirit asks you to keep travelling only until you reach the gate. The stopping rule matters.',
+'Dorrin has lost count of the Heart Tree crystals. Every crystal carries a memory. Restore his ledger so none are forgotten.',
+'The Tunnel of Doom is the last passage to the Heart Tree. Its walls are unforgiving, but the code you have learned can turn a maze into a path.',
+'The Heart Tree is imprisoned by the Guardian of NULL. It alternates between attacking and exposing its seals. Lumi whispers: “Observe, decide, and repeat. The forest needs your code.”'
+];
+const objectives=[
+'Move four tiles EAST to reach and relight the village beacon.',
+'Use Say to print “hello”. Rowan will regain his voice.',
+'Calculate 3 × 4 to tell Pip his total. The orchard stall needs 12 apples.',
+'Use Name Companion to store your fox’s name in a variable.',
+'Use Ask Secret Word, type “forest” when prompted, and unlock the Listening Gate.',
+'Use an IF block with a path check and reach the far side to repair the southern bridge.',
+'Use IF / ELSE with a real alternate action while navigating the blocked path.',
+'Use AND or OR inside an IF block and reach the rune circle.',
+'Light all four lanterns and reach the portal using a REPEAT loop.',
+'Use a WHILE or UNTIL loop and stop exactly at the portal.',
+'Set crystal_total to 0. Collect every crystal, increase the counter for each, then reach the exit.',
+'Collect the crystal, navigate Tunnel of Doom and reach its golden portal. Use a loop and condition.',
+'BOSS: initialize strike_count to 0. Use a loop and an If/Else to shield when the Guardian attacks and strike when exposed. Increase strike_count after each strike; break all three seals.'
+];
+const mapTypes=['straight','straight','straight','straight','straight','bridge','turn','straight','loops','loops','loops','maze','boss'];
+const questNPCs=[
+ {name:'Lumi the Fox',role:'FOREST COMPANION',kind:'fox',pos:[3,3],lines:['Psst! I found a gate in the forest. Connect movement blocks to reach it.','Four steps east will take you to the glowing portal.','Your code moves our hero. Try Run Spell when ready!'],win:'You did it! The forest is waking up.'},
+ {name:'Elder Rowan',role:'VILLAGE ELDER',kind:'elder',pos:[3,3],lines:['Ah, a new Code Adventurer! Could you greet me?','Use a Say block with the word hello, then walk to the portal.','Words can be instructions too. You just made the forest speak.'],win:'Hello to you too, brave adventurer!'},
+ {name:'Pip the Merchant',role:'FOREST TRADER',kind:'merchant',pos:[3,3],lines:['I have 3 baskets. Each one holds 4 apples. But how many in total?','Connect a Calculate block to a multiplication: 3 times 4.','Numbers are powerful when you teach the computer what to DO with them.'],win:'Twelve apples! My ledger remembers again. Thank you!'},
+ {name:'Lumi the Fox',role:'FAITHFUL COMPANION',kind:'fox',pos:[3,3],lines:['I still have no proper name in the Source Code.','Use the Name Companion block to store my name.','Variables are magical boxes that remember things!'],win:'I love my new name!'},
+ {name:'Keeper Orin',role:'GATE GUARDIAN',kind:'gatekeeper',pos:[3,3],lines:['The arch listens for a secret word, but I cannot type it for you.','Use the Ask Secret Word command; answer forest in the input window.','Even an ancient gate needs input to decide what to do.'],win:'The gate recognizes your answer. Enter!'},
+ {name:'Scout Tali',role:'FOREST SCOUT',kind:'scout',pos:[3,3],lines:['The path ahead is not always safe. Check first!','Use the path-ahead sensor with an If block.','Conditions help us decide when to move.'],win:'Good thinking. Always check your path.'},
+ {name:'Sentry Bronn',role:'FOREST SENTRY',kind:'sentry',pos:[3,4],lines:['I patrol these twists. You cannot walk through a wall.','Use an If/Else decision to choose movement or a turn.','Watch the map: not every road goes straight!'],win:'Well navigated. You outsmarted the patrol!'},
+ {name:'Mira the Sage',role:'RUNE SCHOLAR',kind:'sage',pos:[3,3],lines:['Two crystal conditions must agree to unlock this runestone.','Try an AND or OR expression inside a condition.','Logical operators combine questions into a smarter choice.'],win:'The runes glow with clear logic.'},
+ {name:'Ember',role:'LANTERN KEEPER',kind:'keeper',pos:[3,3],lines:['The lanterns have gone dark all along this trail.','Use a Repeat loop so you do not need endless move blocks.','Loops make long journeys shorter to code.'],win:'The lanterns are shining again!'},
+ {name:'Mist',role:'FOG SPIRIT',kind:'spirit',pos:[3,3],lines:['The mists stretch until you reach the portal.','Use a While/Until loop to travel until the exit.','A loop can stop when the world changes.'],win:'The fog has lifted. Well done!'},
+ {name:'Dorrin',role:'CRYSTAL MINER',kind:'miner',pos:[3,3],lines:['I need to know how many gems you found.','Set crystal_total to zero, then increase it once per crystal.','Variables remember values as things change.'],win:'Every gem accounted for. Brilliant!'},
+ {name:'Ivy the Cartographer',role:'MAZE GUIDE',kind:'scout',pos:[2,6],lines:['The maze remembers every wrong turn. Can you teach it a better pattern?','You need one crystal, a loop, a condition, and the golden exit.','Watch your direction after every turn. The right path is not always east.'],win:'You made it! The Heart Tree is close now.'},
+ {name:'Golem of NULL',role:'FOREST BOSS',kind:'guardian',pos:[6,4],lines:['WHO DISTURBS THE ANCIENT FOREST CORE?','Shield when I attack. Strike when I am exposed.','Track your successful strikes, and break all three seals!'],win:'MY CURSE IS BROKEN. THE FOREST HEART LIVES!'}
+];
+let npcLine=0,npcReaction='',npcPulse=0;
+function activeNPC(){return questNPCs[current]||questNPCs[0]}
+function setNPCDialogue(message){$('npcDialogue').textContent=message}
+function updateNPC(){const n=activeNPC();npcLine=0;npcReaction='';$('npcName').textContent=n.name;$('npcRole').textContent=n.role;setNPCDialogue(n.lines[0]);drawPortrait()}
+function talkNPC(){const n=activeNPC();npcLine=(npcLine+1)%n.lines.length;npcReaction='';setNPCDialogue(n.lines[npcLine]);log('💬 '+n.name+': '+n.lines[npcLine]);draw()}
+function npcSpeak(line){npcReaction=line;setNPCDialogue(line);draw()}
+function npcReact(type,value){if(type==='pq_say')npcSpeak(current===1?('Hello, adventurer! You said: '+String(value)):('I heard you say: '+String(value)));
+ if(type==='pq_calc')npcSpeak(current===2?(value===12?'That is 12 apples! The ledger lights up!':'Hmm… 3 baskets of 4 apples should make 12.'):('Your calculation equals '+value+'.'));
+ if(type==='pq_name')npcSpeak('A name! '+String(value)+' — I shall remember it.');
+ if(type==='pq_ask')npcSpeak(value==='forest'?'The forest recognizes that word!':'Hmm... the secret word is hidden in the trees.');
+ if(type==='pq_count')npcSpeak('Another count has been recorded!');
+}
+
+let current=0,workspace,gen,hero,world,crystals,steps=0,runner=false,used=new Set(), variableStore={},lastMath=null,lastInput='',said='',trace=[],pending=[],busy=false,offlineMode=false;
+const $=id=>document.getElementById(id),ctx=$('game').getContext('2d');
+if(typeof Blockly!=='undefined'){
+function def(name,colour,message0,args0,previous=true,next=true,output=null){Blockly.Blocks[name]={init:function(){this.jsonInit({message0,args0,colour,tooltip:name, ...(output?{output}:{previousStatement:previous?null:undefined,nextStatement:next?null:undefined})});}}}
+def('pq_move',130,'move forward',[]);def('pq_left',130,'turn left',[]);def('pq_right',130,'turn right',[]);def('pq_say',225,'say %1',[{type:'input_value',name:'TEXT',check:null}]);def('pq_calc',65,'calculate %1',[{type:'input_value',name:'VALUE'}]);def('pq_name',280,'name companion %1',[{type:'input_value',name:'NAME'}]);def('pq_ask',225,'ask question %1',[{type:'input_value',name:'WORD'}]);def('pq_count',65,'increase crystal_total by 1',[]);def('pq_safe',180,'path ahead is clear',[],false,false,'Boolean');def('pq_exit',180,'at portal',[],false,false,'Boolean');def('pq_has',180,'crystals collected = %1',[{type:'input_value',name:'NUMBER'}],false,false,'Boolean');
+def('pq_init_count',280,'set crystal_total to 0',[]);def('pq_boss_init',280,'set strike_count to 0',[]);def('pq_boss_increment',280,'increase strike_count by 1',[]);def('pq_strike',20,'strike Guardian',[]);def('pq_shield',20,'shield',[]);def('pq_guardian_danger',180,'Guardian is attacking',[],false,false,'Boolean');def('pq_guardian_alive',180,'Guardian is alive',[],false,false,'Boolean');
+Blockly.Blocks['pq_ifelse']={init:function(){
+ const choices=decisionChoices(current).map(([value,label])=>[label,value]);
+ this.jsonInit({message0:'IF %1',args0:[{type:'field_dropdown',name:'COND',options:choices}],message1:'THEN (true) %1',args1:[{type:'input_statement',name:'DO0'}],message2:'ELSE (false) %1',args2:[{type:'input_statement',name:'ELSE'}],previousStatement:null,nextStatement:null,colour:210,tooltip:'Check a condition, then execute exactly one branch.'});
+ }};
+ gen=new Blockly.Generator('QuestScript');gen.forBlock={};gen.INDENT='  ';gen.scrub_=function(block,code){let next=block.nextConnection&&block.nextConnection.targetBlock();return code+(next?gen.blockToCode(next):'')};gen.finish=code=>code;
+const out=(name,js,order=0)=>gen.forBlock[name]=function(b){return [js(b),order]};
+function val(b,n,fallback){let v=gen.valueToCode(b,n,0);return v||fallback}
+function blockCode(name,js){gen.forBlock[name]=b=>`await cmd(${JSON.stringify(name)}, ${js(b)});\n`}
+blockCode('pq_move',()=> 'null');blockCode('pq_left',()=> 'null');blockCode('pq_right',()=> 'null');blockCode('pq_say',b=>val(b,'TEXT','"Hello!"'));blockCode('pq_calc',b=>val(b,'VALUE','0'));blockCode('pq_name',b=>val(b,'NAME','"Lumi"'));blockCode('pq_ask',b=>val(b,'WORD','"forest"'));blockCode('pq_count',()=> 'null');for(const t of ['pq_init_count','pq_boss_init','pq_boss_increment','pq_strike','pq_shield'])blockCode(t,()=> 'null');
+out('pq_guardian_danger',()=> 'guardianDanger()');out('pq_guardian_alive',()=> 'guardianAlive()');out('logic_negate',b=>'!('+val(b,'BOOL','false')+')');
+ out('pq_safe',()=> 'pathSafe()');out('pq_exit',()=> 'atPortal()');out('pq_has',b=>`(crystalCount()===${val(b,'NUMBER','0')})`);
+for(const type of ['math_number','text','logic_boolean','logic_compare','logic_operation','math_arithmetic','variables_get']){
+ if(type==='math_number')out(type,b=>String(Number(b.getFieldValue('NUM'))));
+ if(type==='text')out(type,b=>JSON.stringify(b.getFieldValue('TEXT')));
+ if(type==='logic_boolean')out(type,b=>b.getFieldValue('BOOL')==='TRUE'?'true':'false');
+ if(type==='logic_compare')out(type,b=>`(${val(b,'A','0')} ${({'EQ':'===','NEQ':'!==','LT':'<','LTE':'<=','GT':'>','GTE':'>='})[b.getFieldValue('OP')]} ${val(b,'B','0')})`);
+ if(type==='logic_operation')out(type,b=>`(${val(b,'A','false')} ${b.getFieldValue('OP')==='AND'?'&&':'||'} ${val(b,'B','false')})`);
+ if(type==='math_arithmetic')out(type,b=>`(${val(b,'A','0')} ${({'ADD':'+','MINUS':'-','MULTIPLY':'*','DIVIDE':'/','POWER':'**'})[b.getFieldValue('OP')]} ${val(b,'B','0')})`);
+ if(type==='variables_get')out(type,b=>`getVar(${JSON.stringify(b.getFieldValue('VAR'))})`);
+}
+out('math_arithmetic',b=>`markMath(${val(b,'A','0')} ${({'ADD':'+','MINUS':'-','MULTIPLY':'*','DIVIDE':'/','POWER':'**'})[b.getFieldValue('OP')]} ${val(b,'B','0')})`);
+out('logic_operation',b=>`markLogic(${val(b,'A','false')} ${b.getFieldValue('OP')==='AND'?'&&':'||'} ${val(b,'B','false')})`);
+gen.forBlock.variables_set=b=>`setVar(${JSON.stringify(b.getFieldValue('VAR'))}, ${val(b,'VALUE','0')});\n`;
+gen.forBlock.controls_repeat_ext=b=>`markConcept('controls_repeat_ext');\nfor(let __r${b.id.replace(/[^a-zA-Z0-9]/g,'').slice(0,7)}=0;__r${b.id.replace(/[^a-zA-Z0-9]/g,'').slice(0,7)}<${val(b,'TIMES','0')};__r${b.id.replace(/[^a-zA-Z0-9]/g,'').slice(0,7)}++){await tick();\n${gen.statementToCode(b,'DO')}}\n`;
+gen.forBlock.controls_whileUntil=b=>`markConcept('controls_whileUntil');\nwhile(${b.getFieldValue('MODE')==='UNTIL'?'!':''}(${val(b,'BOOL','false')})){await tick();\n${gen.statementToCode(b,'DO')}}\n`;
+gen.forBlock.pq_ifelse=b=>compileDecision(b.getFieldValue('COND'),gen.statementToCode(b,'DO0'),gen.statementToCode(b,'ELSE'));
+gen.forBlock.controls_if=b=>{let s="markConcept('controls_if');\n"+(b.getInput('ELSE')?"markConcept('controls_if_else');\n":""),i=0;do{const cond=gen.valueToCode(b,'IF'+i,0);if(!cond)throw Error('Connect a condition to your IF block, or use the ready IF / ELSE block.');s+=`${i?'else ':''}if(${cond}){await tick();\n${gen.statementToCode(b,'DO'+i)}}\n`;i++}while(b.getInput('IF'+i));if(b.getInput('ELSE'))s+=`else{await tick();\n${gen.statementToCode(b,'ELSE')}}\n`;return s};
+}
+const cats=[{name:'Move',hue:'130',blocks:['pq_move','pq_left','pq_right']},{name:'Actions',hue:'225',blocks:['pq_say','pq_calc','pq_name','pq_ask','pq_init_count','pq_count']},{name:'Sensors',hue:'180',blocks:['pq_safe','pq_exit','pq_has']},{name:'Logic',hue:'210',blocks:['controls_if','pq_ifelse','logic_compare','logic_operation','logic_boolean','logic_negate']},{name:'Loops',hue:'120',blocks:['controls_repeat_ext','controls_whileUntil']},{name:'Math',hue:'65',blocks:['math_number','math_arithmetic']},{name:'Text',hue:'160',blocks:['text']},{name:'Variables',hue:'280',custom:'VARIABLE'},{name:'Battle',hue:'20',blocks:['pq_boss_init','pq_boss_increment','pq_strike','pq_shield','pq_guardian_danger','pq_guardian_alive']}];
+function toolbox(level){
+ const unlocked=level<3?['Move','Actions','Math','Text']:level<5?['Move','Actions','Math','Text','Variables']:level<8?['Move','Actions','Sensors','Logic','Math','Text','Variables']:cats.map(c=>c.name);
+ // Every text action contains an editable text shadow by default; students do not need to hunt for a separate text block.
+ const defaults={pq_say:['TEXT',learningMode==='challenge'?'':'hello'],pq_name:['NAME',learningMode==='challenge'?'':'Lumi'],pq_ask:['WORD','What is the secret word?']};
+ const entry=type=>{
+   const item={kind:'block',type};
+   if(defaults[type]){const [slot,msg]=defaults[type];item.inputs={[slot]:{shadow:{type:'text',fields:{TEXT:msg}}}}}
+   if(type==='pq_calc')item.inputs={VALUE:{shadow:{type:'math_arithmetic',fields:{OP:learningMode==='challenge'?'ADD':level===2?'MULTIPLY':'ADD'},inputs:{A:{shadow:{type:'math_number',fields:{NUM:learningMode==='challenge'?1:3}}},B:{shadow:{type:'math_number',fields:{NUM:learningMode==='challenge'?1:4}}}}}}};
+   if(type==='pq_has')item.inputs={NUMBER:{shadow:{type:'math_number',fields:{NUM:1}}}};
+   return item;
+ };
+ return {kind:'categoryToolbox',contents:cats.filter(c=>unlocked.includes(c.name)&&(c.name!=='Battle'||level===12)).map(c=>({kind:'category',name:c.name,colour:c.hue,...(c.custom?{custom:c.custom}:{contents:c.blocks.filter(t=>(!['pq_init_count','pq_count'].includes(t)||level>=10)&&(t!=='pq_ifelse'||level>=6)).map(entry)})}))};
+}
+
+// Offline fallback is a small visual command builder. When Blockly loads online,
+// the real Blockly editor above is used instead.
+let offlineProgram=[];
+const offlineBlocks=[
+ ['pq_move','→ Move forward','Move'],['pq_left','↶ Turn left','Move'],['pq_right','↷ Turn right','Move'],
+ ['pq_say','💬 Say message','Actions'],['pq_calc','🔢 Calculate','Actions'],
+ ['pq_name','🦊 Name companion','Actions'],['pq_ask','🔐 Ask question (input)','Actions'],
+ ['pq_init_count','📦 Set crystal_total to 0','Actions'],['pq_count','💎 Increase crystal_total by 1','Actions'],['pq_boss_init','📦 Set strike_count to 0','Battle'],['pq_boss_increment','✦ Increase strike_count by 1','Battle'],['pq_strike','⚔ Strike Guardian','Battle'],['pq_shield','🛡 Shield','Battle'],['variables_set','📦 Set a variable','Variables'],
+ ['controls_if','◇ IF (condition)','Logic'],['pq_ifelse','◇ IF / ELSE (two branches)','Logic'],['controls_repeat_ext','↻ Repeat N times','Loops'],
+ ['controls_whileUntil','⟳ While / until','Loops']
+];
+const arithmeticOperators={ADD:'+',MINUS:'-',MULTIPLY:'*',DIVIDE:'/'};
+function numberValue(s){
+ const raw=String(s).trim().replace(/\s/g,'').replace(',', '.');
+ if(!raw)throw new Error('Enter both numbers.');
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw))throw new Error('Use numbers such as 3, 4, or 2.5.');
+ const value=Number(raw);
+ if(!Number.isFinite(value))throw new Error('Enter a smaller number.');
+ return value;
+}
+function calculateResult(a,op,b){
+ const x=numberValue(a),y=numberValue(b);
+ if(!Object.hasOwn(arithmeticOperators,op))throw new Error('Choose a math operation.');
+ if(op==='DIVIDE'&&y===0)throw new Error('Cannot divide by zero.');
+ const val=op==='ADD'?x+y:op==='MINUS'?x-y:op==='MULTIPLY'?x*y:x/y;
+ if(!Number.isFinite(val))throw new Error('Result is too large.');
+ return val;
+}
+function arithmeticExpression(a,op,b){calculateResult(a,op,b);return `(${numberValue(a)} ${arithmeticOperators[op]} ${numberValue(b)})`; }
+const conditionOptions=[['pathSafe()','Path ahead is clear'],['!pathSafe()','Path ahead is blocked'],['!atPortal()','Not at portal'],['atPortal()','At portal'],['pathSafe() && !atPortal()','Path clear AND not at portal'],['pathSafe() || atPortal()','Path clear OR at portal'],['crystalCount() >= 1','At least 1 crystal collected'],['guardianDanger()','Guardian is attacking'],['guardianAlive()','Guardian is alive'],['!guardianAlive()','Guardian defeated']];
+function decisionChoices(level){if(level===12)return conditionOptions.filter(([v])=>/guardian/i.test(v));const basics=conditionOptions.filter(([v])=>!(/guardian/i.test(v))&&(!/[&|]/.test(v)||level>=7));return basics}
+function allowedDecision(cond){return conditionOptions.some(([v])=>v===cond)?cond:'pathSafe()'}
+function compileDecision(cond,yes,no){if(!yes.trim()||!no.trim())throw Error('Complete your IF / ELSE: add at least one action to BOTH THEN and ELSE.');const safe=allowedDecision(cond),expression=/[&|]/.test(safe)?'markLogic('+safe+')':safe;
+ return "markConcept('controls_if');\nmarkConcept('controls_if_else');\nif(decisionTest("+JSON.stringify(safe)+", "+expression+")){await tick();\n"+yes+"}else{await tick();\n"+no+"}\n"}
+function offlineBlank(type){return {id:'id'+Math.random().toString(36).slice(2),type, value:({'pq_say':learningMode==='challenge'?'':'hello','pq_name':learningMode==='challenge'?'':'Lumi','pq_ask':'What is the secret word?','variables_set':'0'})[type]||'', left:learningMode==='challenge'?1:3, right:learningMode==='challenge'?1:4, operator:learningMode==='challenge'?'ADD':'MULTIPLY', times:5, cond:type==='pq_ifelse'&&current===12?'guardianDanger()':'pathSafe()', mode:'UNTIL', children:[], otherwise:[]};}
+function allOfflineBlocks(blocks){let r=[];for(const b of blocks){r.push({type:b.type});if(b.type==='pq_calc')r.push({type:'math_arithmetic'},{type:'math_number'},{type:'math_number'});if(['controls_if','pq_ifelse'].includes(b.type)&&(b.cond.includes('&&')||b.cond.includes('||')))r.push({type:'logic_operation'});r.push(...allOfflineBlocks(b.children||[]),...allOfflineBlocks(b.otherwise||[]));}return r;}
+function offlineCompile(blocks,depth=0){let s='';const indent=' '.repeat(depth*2);for(const b of blocks){switch(b.type){
+case 'pq_move':case 'pq_left':case 'pq_right':case 'pq_count':case 'pq_init_count':case 'pq_boss_init':case 'pq_boss_increment':case 'pq_shield':case 'pq_strike':s+=`${indent}await cmd(${JSON.stringify(b.type)}, null);\n`;break;
+case 'pq_say':case 'pq_name':case 'pq_ask':s+=`${indent}await cmd(${JSON.stringify(b.type)}, ${JSON.stringify(b.value)});\n`;break;
+case 'pq_calc':s+=`${indent}await cmd("pq_calc", markMath(${arithmeticExpression(b.left,b.operator,b.right)}));\n`;break;
+case 'variables_set':s+=`${indent}setVar('count', ${Number(b.value)||0});\n`;break;
+case 'pq_ifelse':s+=compileDecision(b.cond,offlineCompile(b.children,depth+1),offlineCompile(b.otherwise,depth+1));break;
+case 'controls_if':s+=`${indent}markConcept("controls_if");\n${b.otherwise.length?indent+'markConcept("controls_if_else");\n':""}${indent}if(${b.cond.includes("&&")||b.cond.includes("||")?"markLogic("+b.cond+")":b.cond}){await tick();\n${offlineCompile(b.children,depth+1)}${indent}}`;if(b.otherwise.length)s+=`else{await tick();\n${offlineCompile(b.otherwise,depth+1)}${indent}}`;s+='\n';break;
+case 'controls_repeat_ext':{const ix=b.id.replace(/[^a-zA-Z0-9]/g,'').slice(0,8);s+=`${indent}markConcept("controls_repeat_ext");\n${indent}for(let r${ix}=0;r${ix}<${Math.max(0,Math.min(80,Number(b.times)||0))};r${ix}++){await tick();\n${offlineCompile(b.children,depth+1)}${indent}}\n`;break;}
+case 'controls_whileUntil':s+=`${indent}markConcept("controls_whileUntil");\n${indent}while(${b.mode==='UNTIL'?'!':''}(${b.cond})){await tick();\n${offlineCompile(b.children,depth+1)}${indent}}\n`;break;
+}}return s;}
+function offlinePreview(){if($('pythonFull'))updatePython();if(hasLoaded)saveCurrentWorkspace()}
+function renderOffline(){const root=$('blocklyDiv'),oldScroll=root.scrollTop||0;root.innerHTML='';root.classList.add('offlineEditor');const heading=document.createElement('div');heading.className='offlineHeading';heading.textContent='🧩 Visual Spell Builder · offline mode';root.appendChild(heading);
+const desc=document.createElement('div');desc.className='offlineDesc';desc.textContent='Add colored commands in order. Conditions and loops can contain other commands. Real Blockly loads automatically when online.';root.appendChild(desc);if(!offlineProgram.length){const empty=document.createElement('div');empty.className='offlineEmpty';empty.innerHTML='<div class="exampleBlock">▶ when your program starts</div><div class="exampleBlock one">→ move forward</div><div class="exampleBlock two">💬 say <em>hello</em></div><p>Choose a block below, tap <b>+ Add block</b>, and arrange your commands. On the live Blockly editor, drag blocks from the toolbox.</p>';root.appendChild(empty)}
+function insertUI(parent,arr){const line=document.createElement('div');line.className='offlineAdd';const sel=document.createElement('select');sel.setAttribute('aria-label','Choose code block');const unlocked=toolbox(current).contents.map(c=>c.name);for(const [type,title,cat] of offlineBlocks){if(!unlocked.includes(cat)||(['pq_init_count','pq_count'].includes(type)&&current<10)||(type==='pq_ifelse'&&current<6))continue;const opt=document.createElement('option');opt.value=type;opt.textContent=title;sel.appendChild(opt);}const add=document.createElement('button');add.textContent='+ Add block';add.type='button';add.onclick=()=>{arr.push(offlineBlank(sel.value));renderOffline()};line.append(sel,add);parent.append(line);}
+function renderArr(parent,arr){arr.forEach((b,i)=>{const row=document.createElement('div');row.className='offlineRow '+(b.type.startsWith('controls')||b.type==='pq_ifelse'?'offlineControl':'')+(b.type==='pq_ifelse'?' offlineDecision':'');const head=document.createElement('div');head.className='offlineRowHead';const label=document.createElement('strong');label.textContent=offlineBlocks.find(x=>x[0]===b.type)?.[1]||b.type;head.append(label);
+if(['pq_say','pq_name','pq_ask','variables_set'].includes(b.type)){const inp=document.createElement('input');inp.value=b.value;inp.setAttribute('aria-label',b.type+' value');inp.setAttribute('autocapitalize','none');inp.setAttribute('autocorrect','off');inp.style.fontSize='16px';inp.oninput=()=>{b.value=inp.value;offlinePreview()};head.append(inp)}
+if(b.type==='pq_calc'){
+ const inline=document.createElement('div');inline.className='mathinline';
+ const left=document.createElement('input');left.type='text';left.inputMode='decimal';left.value=b.left;left.setAttribute('aria-label','First number');left.oninput=()=>{b.left=left.value;offlinePreview()};
+ const op=document.createElement('select');op.setAttribute('aria-label','Math operator');for(const [name,symbol] of Object.entries(arithmeticOperators)){const option=document.createElement('option');option.value=name;option.textContent=symbol;option.selected=b.operator===name;op.append(option)}op.onchange=()=>{b.operator=op.value;offlinePreview()};
+ const right=document.createElement('input');right.type='text';right.inputMode='decimal';right.value=b.right;right.setAttribute('aria-label','Second number');right.oninput=()=>{b.right=right.value;offlinePreview()};
+ const result=document.createElement('output');try{result.textContent='= '+calculateResult(b.left,b.operator,b.right).toLocaleString('en-US',{maximumFractionDigits:8})}catch(err){result.textContent='Invalid';}
+ inline.append(left,op,right,result);head.append(inline);
+ }
+ if(b.type==='controls_repeat_ext'){const num=document.createElement('input');num.type='number';num.min='0';num.max='80';num.value=b.times;num.setAttribute('aria-label','Repeat times');num.oninput=()=>{b.times=num.value;offlinePreview()};head.append(num)}
+if(b.type==='controls_whileUntil'){const mode=document.createElement('select');mode.setAttribute('aria-label','Loop mode');for(const k of ['WHILE','UNTIL']){const option=document.createElement('option');option.value=k;option.textContent=k==='WHILE'?'While':'Until';option.selected=b.mode===k;mode.appendChild(option)}mode.onchange=()=>{b.mode=mode.value;offlinePreview()};head.append(mode)}
+if(['controls_if','controls_whileUntil','pq_ifelse'].includes(b.type)){const cond=document.createElement('select');cond.setAttribute('aria-label','Condition');for(const [v,label] of (b.type==='pq_ifelse'?decisionChoices(current):conditionOptions)){if(/guardian/i.test(v)&&current!==12)continue;const opt=document.createElement('option');opt.value=v;opt.textContent=label;opt.selected=b.cond===v;cond.append(opt)}cond.onchange=()=>{b.cond=cond.value;offlinePreview()};head.append(cond)}
+const up=document.createElement('button');up.textContent='↑';up.title='Move block up';up.disabled=i===0;up.onclick=()=>{[arr[i-1],arr[i]]=[arr[i],arr[i-1]];renderOffline()};const down=document.createElement('button');down.textContent='↓';down.title='Move block down';down.disabled=i===arr.length-1;down.onclick=()=>{[arr[i+1],arr[i]]=[arr[i],arr[i+1]];renderOffline()};const del=document.createElement('button');del.textContent='×';del.title='Remove block';del.onclick=()=>{arr.splice(i,1);renderOffline()};head.append(up,down,del);row.append(head);
+if(b.children){if(['controls_if','pq_ifelse','controls_repeat_ext','controls_whileUntil'].includes(b.type)){const isDecision=['controls_if','pq_ifelse'].includes(b.type),nest=document.createElement('div');nest.className='offlineNested'+(isDecision?' branchTrue':'');const caption=document.createElement('div');caption.className='offlineNestLabel';caption.textContent=isDecision?'THEN · if the condition is TRUE':'DO';nest.append(caption);if(isDecision)addBranchShortcuts(nest,b.children);renderArr(nest,b.children);row.append(nest);if(isDecision){const branch=document.createElement('div');branch.className='offlineNested branchFalse';const el=document.createElement('div');el.className='offlineNestLabel';el.textContent=b.type==='pq_ifelse'?'ELSE · if the condition is FALSE':'ELSE · if false (optional)';branch.append(el);addBranchShortcuts(branch,b.otherwise);renderArr(branch,b.otherwise);row.append(branch)}}}parent.append(row)});insertUI(parent,arr)}
+function addBranchShortcuts(parent,arr){const shortcuts=document.createElement('div');shortcuts.className='offlineBranchButtons';for(const [type,title] of branchActions(current)){const button=document.createElement('button');button.type='button';button.textContent='+ '+title;button.setAttribute('aria-label','Add '+title+' to this branch');button.onclick=()=>{arr.push(offlineBlank(type));renderOffline()};shortcuts.append(button)}parent.append(shortcuts)}
+renderArr(root,offlineProgram);root.scrollTop=oldScroll;offlinePreview();}
+function initOffline(){offlineMode=true;gen={workspaceToCode:()=>offlineCompile(offlineProgram)};workspace={updateToolbox:()=>{},clear:()=>{offlineProgram=[];renderOffline()},getAllBlocks:()=>allOfflineBlocks(offlineProgram),addChangeListener:()=>{}};
+$('status').textContent='Visual editor ready. Add a command and Run Spell.';bindControls();bindStoryUI();loadQuest(0);toast('Offline visual editor is ready — quests are playable!');}
+function normalizeAnswer(v){return String(v??'').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g,'').trim().toLowerCase()}
+function askPlayer(question){
+ return new Promise((resolve,reject)=>{
+  const panel=$('gateAnswerPanel'),form=$('answerForm'),input=$('playerAnswer'),submit=$('submitAnswer'),cancel=$('cancelAnswer'),status=$('answerStatus'),gate=current===4,isDemo=learningBusy;
+  const prompt=String(question||'What is the secret word?').trim();
+  $('answerTitle').textContent=gate?'🔐 The Listening Gate':'💬 Program input';
+  $('answerContext').textContent=isDemo?'DEMO ONLY — practise entering a value. To earn XP, cast your own spell with RUN CODE.':'Your program is paused at input(). Enter a value below to continue.';
+  $('answerQuestion').textContent=prompt;
+  $('answerLabel').textContent=gate?'Enter the secret word':'Enter your answer';
+  input.placeholder=gate?'Type the secret word':'Type an answer';input.value='';input.disabled=false;submit.disabled=false;cancel.disabled=false;
+  submit.textContent=gate?'Unlock Gate →':'Submit answer →';
+  status.textContent=gate?'Type the word, then tap Unlock Gate or press Go on your keyboard.':'Tap Submit or press Go on your keyboard.';
+  status.classList.remove('error');panel.hidden=false;let settled=false,autoTimer=null;
+  function cleanup(){if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}form.onsubmit=null;submit.onclick=null;cancel.onclick=null;input.onkeydown=null;input.oninput=null;input.onchange=null;input.oncompositionend=null;}
+  function finish(value){if(settled)return;settled=true;cleanup();input.disabled=true;submit.disabled=true;cancel.disabled=true;status.classList.remove('error');status.textContent=gate?'✓ Correct! The gate is opening…':'✓ Answer accepted.';try{input.blur()}catch(e){};updateFeedback(gate?'✓ Secret word accepted. The gate is opening!':'✓ Your answer was received.');setTimeout(()=>{panel.hidden=true;resolve(value)},180)}
+  function tryAnswer(event,auto=false){
+   event?.preventDefault?.();if(settled)return;const raw=input.value.trim(),word=normalizeAnswer(raw);
+   if(!word){if(!auto){status.classList.add('error');status.textContent='Enter an answer first.';input.focus()}return}
+   if(gate&&word!=='forest'){if(!auto){status.classList.add('error');status.textContent='The gate remains closed. Check the word and try again.';input.focus()}return}
+   finish(gate?word:raw);
+  }
+  function onInput(event){if(settled||event?.isComposing)return;if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}status.classList.remove('error');status.textContent=gate?'Tap Unlock Gate when you are ready.':'Tap Submit when you are ready.';if(gate&&normalizeAnswer(input.value)==='forest'){status.textContent='✓ Correct word detected…';autoTimer=setTimeout(()=>{autoTimer=null;tryAnswer(null,true)},220)}}
+  function onCancel(e){e?.preventDefault?.();if(settled)return;settled=true;cleanup();try{input.blur()}catch(err){}panel.hidden=true;reject(new Error('Input cancelled. Press RUN CODE to try again.'))}
+  form.onsubmit=e=>tryAnswer(e);submit.onclick=e=>tryAnswer(e);cancel.onclick=onCancel;
+  input.oninput=onInput;input.onchange=onInput;input.oncompositionend=onInput;
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!settled){e.preventDefault();tryAnswer(e)}else if(e.key==='Escape'){onCancel(e)}};
+  // The native text field is always visible in the game panel, even if dialogs are blocked.
+  updateFeedback(isDemo?'Demo paused: enter your answer in the input panel.':'Program paused: enter your answer in the input panel.');
+  setTimeout(()=>{if(settled)return;panel.scrollIntoView({behavior:'smooth',block:'center'});try{input.focus({preventScroll:true})}catch(e){try{input.focus()}catch(err){}}},50)
+ });
+}
+function countTiles(m,c){return m.join('').split('').filter(x=>x===c).length}function reset(){$('sensorPanel').hidden=![5,6,7,11].includes(current);$('decisionTrace').textContent='When an IF / ELSE runs, its chosen branch appears here.';$('gateAnswerPanel').hidden=true;$('questCompleteActions').hidden=true;if(current===12)resetBattle();$('bossHud').hidden=current!==12;document.body.classList.toggle('boss-active',current===12);const raw=maps[mapTypes[current]];world=raw.map(s=>s.split(''));let y=world.findIndex(r=>r.includes('S'));hero={x:world[y].indexOf('S'),y,dir:1};world[y][hero.x]='.';crystals=0;steps=0;used=new Set();variableStore={};lastMath=null;lastInput='';said='';trace=[];if(activeNPC())setNPCDialogue(activeNPC().lines[0]);draw();updateFeedback('New mission: use Blockly to change the world.');$('log').textContent='Ready for adventure.';$('status').textContent='Build the program in blocks and press RUN CODE.'}
+function tilePixel(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function makeSprite(c,kind,tx,ty,scale=3){
+ c.save();c.translate(tx,ty);c.scale(scale,scale);
+ const pix=(x,y,w,h,color)=>tilePixel(c,x,y,w,h,color);
+ const shadow='#1b271f',face='#eec6a0',eyes='#213832';
+ // 14 × 16 pixel sprites with individual silhouettes and palettes
+ if(kind==='fox'){
+  pix(0,9,4,3,'#a35628');pix(2,8,8,5,'#e48a3f');pix(3,5,9,7,'#d97b32');pix(2,2,3,6,'#d97b32');pix(10,2,3,6,'#d97b32');pix(3,3,2,4,'#f3c18a');pix(10,3,2,4,'#f3c18a');pix(3,9,9,4,'#ffe8ba');pix(4,7,2,2,eyes);pix(9,7,2,2,eyes);pix(7,10,2,1,eyes);pix(2,13,3,2,'#803b2c');pix(10,13,3,2,'#803b2c');pix(0,11,3,2,'#ffe8ba');
+ }else if(kind==='guardian'){
+  pix(2,0,9,4,'#596a78');pix(0,4,13,8,'#596a78');pix(2,12,4,4,'#485967');pix(9,12,4,4,'#485967');pix(0,6,3,7,'#84949d');pix(12,6,3,7,'#84949d');pix(4,4,7,6,'#93a1a7');pix(4,6,2,2,'#d65eff');pix(9,6,2,2,'#d65eff');pix(5,10,5,2,'#292a40');pix(1,2,2,3,'#a6b4b7');pix(11,2,2,3,'#a6b4b7');
+ }else if(kind==='spirit'){
+  c.globalAlpha=.88;pix(4,0,7,3,'#83e6eb');pix(2,3,11,9,'#6fc8d7');pix(0,7,14,5,'#89edf0');pix(3,12,3,3,'#3fb6c3');pix(9,12,3,4,'#5ad8d9');pix(4,6,2,2,eyes);pix(9,6,2,2,eyes);pix(7,9,2,1,'#dcf8fa');
+ }else{
+  const outfit={elder:'#756bb2',merchant:'#cb8839',gatekeeper:'#755ec0',scout:'#87aa68',sentry:'#a75653',sage:'#855fa9',keeper:'#339cad',miner:'#ab7c50'}[kind]||'#627ca4';
+  const hat={elder:'#bdc5db',merchant:'#b88b3c',gatekeeper:'#7777aa',scout:'#61804a',sentry:'#a7aaa6',sage:'#7650bc',keeper:'#e9a754',miner:'#d7ad4c'}[kind]||'#91a2a9';
+  pix(3,13,3,3,shadow);pix(9,13,3,3,shadow);pix(1,9,13,5,outfit);pix(3,6,9,8,outfit);pix(4,3,7,6,face);pix(4,6,2,1,eyes);pix(9,6,2,1,eyes);
+  pix(3,0,9,4,hat);pix(1,3,13,2,hat);
+  if(kind==='elder'){pix(5,8,6,5,'#ecf0e7');pix(6,4,3,1,'#d5e2ed');}
+  if(kind==='merchant'){pix(8,10,4,4,'#ffd56c');pix(10,9,4,4,'#c16a32');pix(1,2,4,2,'#f2d16c');}
+  if(kind==='gatekeeper'){pix(6,0,3,3,'#b6b9d3');pix(12,7,2,7,'#d0b16e');pix(13,5,1,7,'#d0b16e');}
+  if(kind==='scout'){pix(2,5,2,8,'#476e42');pix(12,6,2,8,'#a27a40');pix(12,5,2,1,'#f3e1ae');}
+  if(kind==='sentry'){pix(0,6,3,7,'#bbc3c9');pix(12,3,2,12,'#ddd1a6');pix(13,1,1,9,'#ddd1a6');}
+  if(kind==='sage'){pix(5,0,4,3,'#d09cf4');pix(0,4,14,2,'#e1bfec');pix(11,10,2,5,'#d7a1ef');}
+  if(kind==='keeper'){pix(0,10,3,3,'#f3cb74');pix(1,7,2,6,'#ffd96e');pix(1,5,1,3,'#fff2bb');}
+  if(kind==='miner'){pix(6,0,4,2,'#fff39a');pix(12,5,2,10,'#71695d');pix(10,4,4,3,'#ccd0ca');}
+ }
+ c.restore();
+}
+function drawPortrait(){const c=$('npcPortrait').getContext('2d'),n=activeNPC();c.clearRect(0,0,72,72);c.fillStyle='#244b39';c.fillRect(0,0,72,72);c.fillStyle='#3b7056';c.fillRect(0,54,72,18);makeSprite(c,n.kind,12,5,3.5);}
+function draw(){if(current===12){drawBoss();return}const c=ctx,sz=60;c.clearRect(0,0,480,480);
+ for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+  const t=world[y][x],px=x*sz,py=y*sz;
+  c.fillStyle=t==='#'?'#344d40':(x+y)%2?'#3c6a4c':'#467253';c.fillRect(px,py,sz,sz);c.strokeStyle='#25523a';c.strokeRect(px,py,sz,sz);
+  if(current===5&&x>=2&&x<=4&&y>=2&&y<=5&&t==='#'){c.fillStyle='#346d7d';c.fillRect(px,py,sz,sz);c.fillStyle='#65a1a3';c.fillRect(px+5,py+17,22,4);c.fillRect(px+28,py+38,20,3)}
+  else if(t==='#'){c.fillStyle='#597557';c.fillRect(px+3,py+4,54,12);c.fillRect(px+4,py+24,51,7);c.fillRect(px+3,py+46,54,7);c.fillStyle='#83a06e';c.fillRect(px+5,py+6,16,4);c.fillRect(px+24,py+46,22,3)}
+  else{ // little forest details that do not affect movement
+   if((x*11+y*7)%6===0){tilePixel(c,px+7,py+44,3,7,'#6ca960');tilePixel(c,px+12,py+41,2,7,'#87b766');}
+   if((x*7+y*3)%11===0){tilePixel(c,px+47,py+35,7,5,'#c75a57');tilePixel(c,px+49,py+40,2,5,'#f0deb8');}
+  }
+  if(t==='G'&&current>=0&&current<=4){drawSiteObject(c,px,py,current);}
+  else if(t==='G'){c.fillStyle='#d9ae54';c.fillRect(px+11,py+6,38,50);c.fillStyle='#f7d986';c.fillRect(px+17,py+10,26,42);c.fillStyle=npcPulse%2?'#965de6':'#764de0';c.fillRect(px+22,py+16,16,30)}
+  if(current===5&&y===1&&x>=2&&x<=4){rect(c,px,py+6,60,48,'#79522e');for(let k=0;k<60;k+=12){rect(c,px+k,py+9,10,42,'#c5975f');rect(c,px+k+2,py+12,7,4,'#deb782')}rect(c,px,py+6,60,4,'#d8b17d');rect(c,px,py+50,60,4,'#70492d')}
+  if(current===8&&maps.loops[y][x]==='C'&&t==='.') {rect(c,px+23,py+13,14,36,'#83613e');rect(c,px+12,py+5,36,37,'#f9d47c32');rect(c,px+20,py+13,20,22,'#dcab55');rect(c,px+24,py+17,12,15,'#fff19d');rect(c,px+27,py+9,6,13,'#fff4bd')}
+  if(t==='C'){
+   if(current===8){rect(c,px+23,py+13,14,36,'#83613e');rect(c,px+20,py+13,20,22,'#786d53');rect(c,px+24,py+17,12,15,'#474f46');}
+   else{c.fillStyle='#83f5f3';c.beginPath();c.moveTo(px+30,py+10);c.lineTo(px+46,py+27);c.lineTo(px+30,py+46);c.lineTo(px+14,py+27);c.closePath();c.fill();c.fillStyle='#d9ffff';c.fillRect(px+27,py+16,7,15)}
+  }
+  if(current===2 && (x===1||x===2) && y===5){c.fillStyle='#935e34';c.fillRect(px+10,py+23,41,29);c.fillStyle='#c39252';c.fillRect(px+12,py+26,37,6);c.fillStyle='#e5a744';for(let a=0;a<3;a++){c.beginPath();c.arc(px+18+a*13,py+31,6,0,Math.PI*2);c.fill();}c.fillStyle='#78955e';c.fillRect(px+17,py+22,7,4);}
+  if(current===9&&t==='.'&&(x+y)%3===0){c.fillStyle='#e6e9ed20';c.fillRect(px,py+20,sz,17);c.fillRect(px+11,py+13,sz-11,8);}
+ 
+ }
+ // Ambient creatures brighten the map without blocking any tile or changing logic.
+ for(const [tx,ty] of [[6,2],[1,5]]){if(world[ty]?.[tx]==='.'&&Math.abs(hero.x-tx)+Math.abs(hero.y-ty)>0){let px=tx*sz+43,py=ty*sz+39;tilePixel(c,px,py,9,8,'#b8d3a5');tilePixel(c,px+2,py-5,2,8,'#e2e2bd');tilePixel(c,px+7,py-5,2,8,'#e2e2bd');tilePixel(c,px+6,py+3,2,2,'#244b38');}}
+ const n=activeNPC(),px=n.pos[0]*sz,py=n.pos[1]*sz;
+ c.fillStyle='#0005';c.fillRect(px+10,py+47,42,7);makeSprite(c,n.kind,px+9,py+5+(npcPulse%2),3);
+ c.fillStyle='#f9e9aa';c.font='bold 22px system-ui';c.textAlign='center';c.fillText('💬',px+30,py-3);c.textAlign='left';
+ // Outline the interactive character tile, but never block walking through it.
+ c.strokeStyle='#efd77a';c.lineWidth=2;c.strokeRect(px+3,py+3,54,54);c.lineWidth=1;
+ // Hero plus the small fox companion following, except when Lumi is the quest NPC.
+ const hx=hero.x*sz,hy=hero.y*sz;c.fillStyle='#0006';c.beginPath();c.ellipse(hx+30,hy+49,18,7,0,0,Math.PI*2);c.fill();
+ c.fillStyle='#ffe0aa';c.fillRect(hx+18,hy+20,25,23);c.fillStyle='#7bc993';c.fillRect(hx+12,hy+8,35,18);c.fillRect(hx+20,hy+4,18,8);c.fillStyle='#183328';c.fillRect(hx+29,hy+24,5,5);c.fillStyle='#4a81c5';c.fillRect(hx+21,hy+42,9,11);c.fillRect(hx+34,hy+42,9,11);c.fillStyle='#fff';const dirs=[[30,14],[41,31],[30,43],[15,31]];c.fillRect(hx+dirs[hero.dir][0]-2,hy+dirs[hero.dir][1]-2,5,5);
+ if(n.kind!=='fox'){c.save();c.globalAlpha=.9;makeSprite(c,'fox',hx+3,hy+32,1.6);c.restore();}
+ $('counter').textContent=`💎 ${crystals}/${countTiles(maps[mapTypes[current]],'C')}`;updatePathSensor();
+}
+function updateFeedback(text){$('feedback').textContent=text}function log(s){trace.push(s);$('log').textContent=trace.slice(-9).join('\n');$('log').scrollTop=9999}function wait(t){return new Promise(r=>setTimeout(r,t))}function pathSafe(){const [dx,dy]=[[0,-1],[1,0],[0,1],[-1,0]][hero.dir];return world[hero.y+dy]?.[hero.x+dx]!=='#'&&!!world[hero.y+dy]?.[hero.x+dx]}function atPortal(){return world[hero.y]?.[hero.x]==='G'}function crystalCount(){return crystals}function getVar(id){return variableStore[id]??0}function setVar(id,v){variableStore[id]=v;used.add('variables_set')}async function tick(){if(++steps>240)throw Error('Spell exceeded 240 steps. Check for an endless loop.');await wait(85)}
+async function cmd(type,value){await tick();used.add(type);if(['pq_boss_init','pq_boss_increment','pq_shield','pq_strike'].includes(type)){if(current!==12)throw Error('Battle spells only work in the Guardian encounter.');bossCommand(type);return}if(type==='pq_init_count'){variableStore.counter=0;log('crystal_total = 0');return}if(type==='pq_move'){if(!pathSafe())throw Error('Ouch! You hit a wall. Try turning before moving.');const [dx,dy]=[[0,-1],[1,0],[0,1],[-1,0]][hero.dir];hero.x+=dx;hero.y+=dy;if(world[hero.y][hero.x]==='C'){crystals++;world[hero.y][hero.x]='.';log(`💎 Crystal ${crystals} collected!`)}draw();log('→ Step forward')}else if(type==='pq_left'||type==='pq_right'){hero.dir=(hero.dir+(type==='pq_right'?1:3))%4;draw();log(type==='pq_right'?'↻ Turn right':'↺ Turn left')}else if(type==='pq_say'){said=String(value);log('💬 '+said);npcReact(type,value)}else if(type==='pq_calc'){lastMath=value;log('🔢 Answer: '+value);npcReact(type,value)}else if(type==='pq_name'){variableStore.companion=String(value);log('🦊 Companion: '+value);npcReact(type,value)}else if(type==='pq_ask'){lastInput=await askPlayer(value);log('🔐 Secret word submitted.');npcReact(type,lastInput)}else if(type==='pq_count'){if(current===10&&!hasBlock('pq_init_count'))throw Error('Start crystal_total at zero before counting.');variableStore.counter=(variableStore.counter||0)+1;log('📊 Counter: '+variableStore.counter);npcReact(type,variableStore.counter)}}
+function hasBlock(type){return used.has(type)}function assess(){
+ const all=crystals===countTiles(maps[mapTypes[current]],'C'),has=t=>used.has(t),loop=has('controls_repeat_ext')||has('controls_whileUntil');
+ if(current===1)return has('pq_say')&&said.toLowerCase().trim()==='hello'?null:'Rowan needs to hear “hello”. Add a Say block and edit the text.';
+ if(current===2)return has('pq_calc')&&has('math_arithmetic')&&lastMath===12?null:'Pip needs the basket total: 3 × 4 = 12. Edit your calculation.';
+ if(current===3)return has('pq_name')&&variableStore.companion?.trim()?null:'Give your companion a name to store in a variable.';
+ if(current===4)return has('pq_ask')&&normalizeAnswer(lastInput)==='forest'?null:'The gate awaits the secret word. Ask for input and answer “forest”.';
+ if(current===12){if(battle.hp>0)return 'Three seals protect the Guardian. Shield attacks and strike when exposed.';if(!loop||!has('controls_if')||!has('controls_if_else'))return 'Use a loop with an If/Else for your battle strategy.';if(!has('pq_boss_init')||battle.count!==3)return 'Initialize strike_count and increase it after each successful strike (total 3).';if(battle.shields!==3)return 'Block all three attacks with your Shield strategy.';return null}
+ if(!atPortal())return 'The hero has not reached the glowing destination yet.';
+ const req={0:()=>true,5:()=>has('controls_if'),6:()=>has('controls_if_else'),7:()=>has('logic_operation')&&has('controls_if'),8:()=>has('controls_repeat_ext')&&all,9:()=>has('controls_whileUntil'),10:()=>has('pq_init_count')&&variableStore.counter===crystals&&all,11:()=>all&&has('controls_if')&&loop};
+ return req[current]?.()?null:current===10?'Collect every crystal and track the total correctly with crystal_total.':'Destination reached, but a required concept is missing. Check your quest objective.';
+}
+function trackBlocks(){used=new Set()}
+function markConcept(type){used.add(type)}
+function markMath(value){used.add("math_arithmetic");return value}
+function markLogic(value){used.add("logic_operation");return value}
+function decisionTest(cond,result){const ok=!!result,label=conditionOptions.find(([v])=>v===cond)?.[1]||cond;const message=label+': '+(ok?'TRUE → THEN':'FALSE → ELSE');log('◇ '+message);$('decisionTrace').textContent=message;return ok}
+function updatePathSensor(){if(!hero||![5,6,7,11].includes(current))return;const clear=pathSafe();$('facingLabel').textContent='Facing '+['north','east','south','west'][hero.dir];$('pathLabel').textContent='Ahead: '+(clear?'CLEAR':'BLOCKED');$('pathLabel').classList.toggle('clear',clear);$('pathLabel').classList.toggle('blocked',!clear)}
+async function run(){if(busy)return;busy=true;for(const id of ['runBtn','resetBtn','clearBtn','nextBtn'])$(id).disabled=true;reset();$('status').textContent='▶ Program running in the RPG simulator…';try{const code=gen.workspaceToCode(workspace);updatePython();trackBlocks();const execute=new Function('cmd','tick','pathSafe','atPortal','crystalCount','getVar','setVar','markConcept','markMath','markLogic','guardianAlive','guardianDanger','decisionTest','return (async()=>{'+code+'})()');await execute(cmd,tick,pathSafe,atPortal,crystalCount,getVar,setVar,markConcept,markMath,markLogic,guardianAlive,guardianDanger,decisionTest);let error=assess();if(error){updateFeedback('🧩 '+error);$('status').textContent='Try another approach. You can do it!'}else{const saved=completed(),firstClear=!saved.includes(current);if(firstClear){saved.push(current);localStorage.setItem('pq_v08_completed',JSON.stringify(saved));toast(current===12?'+500 XP 🏆 Guardian defeated!':'+100 XP ✨ Quest complete!')}else toast('✨ Quest completed again!');updateFeedback(current===12?'🏆 THE FOREST HEART IS RESTORED! You broke the Guardian of NULL’s three seals!':'🎉 Mission complete! The forest grows brighter.');$('status').textContent='Quest cleared. Continue to the next adventure!';if(learningMode==='challenge'&&challengeReady){let m=mastery();if(!m.includes(current)){m.push(current);localStorage.setItem('pq_v08_mastered',JSON.stringify(m))}}$('siteImpact').textContent='Restored: '+worldChanges[current];npcSpeak(activeNPC().win);renderList();syncStats();saveCurrentWorkspace();showVictory(firstClear)}}catch(e){updateFeedback('🐛 Debug your spell: '+e.message);log('⚠ '+e.message);$('status').textContent='A coding mistake occurred. Fix the blocks and retry.'}finally{busy=false;for(const id of ['runBtn','resetBtn','clearBtn','nextBtn'])$(id).disabled=false;draw()}}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function renderList(){let completed=JSON.parse(localStorage.getItem('pq_v08_completed')||'[]');$('questList').innerHTML=names.map((n,i)=>`<button class="quest ${i===current?'active':''} ${completed.includes(i)?'completed':''}" data-index="${i}"><span class="num">${completed.includes(i)?'✓':String(i+1).padStart(2,'0')}</span><span><div class="qname">${n}</div><div class="qlabel">${topics[i]}</div></span></button>`).join('');$('questList').querySelectorAll('button').forEach(b=>b.onclick=()=>loadQuest(+b.dataset.index))}
+function syncStats(){let n=JSON.parse(localStorage.getItem('pq_v08_completed')||'[]').length;$('done').textContent=n;$('xp').textContent=n*100+(JSON.parse(localStorage.getItem('pq_v08_completed')||'[]').includes(12)?400:0);$('pct').textContent=Math.round(n/13*100)+'%';$('progressBar').style.width=(n/13*100)+'%'}
+function loadQuest(i){if(busy)return;saveCurrentWorkspace();hasLoaded=false;current=i;learningMode='learn';challengeReady=false;$('missionflag').textContent=`QUEST ${String(i+1).padStart(2,'0')} · ${topics[i].toUpperCase()}`;$('title').textContent=names[i];$('storytext').textContent=story[i];$('objective').textContent='🎯 '+objectives[i];$('mapName').textContent=places[i][2];$('activeSite').textContent=places[i][2].toUpperCase()+' · SPELLBOOK';$('siteImpact').textContent=(completed().includes(i)?'Restored: ':'Goal: ')+worldChanges[i];workspace.clear();if(offlineMode){offlineProgram=[];renderOffline()}workspace.updateToolbox(toolbox(i));restoreWorkspace(i);hasLoaded=true;updatePython();updateNPC();reset();renderList();syncStats();syncTextTools();syncMathTools();syncDecisionTools();setLearning('learn');$('storyQuote').textContent=storyQuotes[i];$('storySpeaker').textContent=activeNPC().name.toUpperCase()+' · STORY';$('actLabel').textContent=actNames[Math.min(2,Math.floor(i/4))];if(!offlineMode&&!document.body.classList.contains('python-open'))Blockly.svgResize(workspace);$('nextBtn').textContent=i===12?'↩ Back to Quest 01':`Next quest ${String(i+2).padStart(2,'0')} →`;}
+/* This dedicated mobile input is a Blockly field editor, not a replacement for
+   the programming activity: applying the text updates the action block itself. */
+const textQuestDetails={
+  1:{type:'pq_say',label:'SAY',initial:'hello',title:'✍️ SAY SOMETHING TO ELDER ROWAN',help:'Type hello, then tap Apply to Say block. Your message will appear in the colored block. Press RUN CODE to restore Rowan’s voice.'},
+  3:{type:'pq_name',label:'NAME COMPANION',initial:'Lumi',title:'🦊 NAME YOUR COMPANION',help:'Give the fox a name, then tap Apply to Name block. Press RUN CODE to restore Lumi’s name.'},
+  4:{type:'pq_ask',label:'ASK SECRET WORD',initial:'What is the secret word?',title:'🔐 STEP 1 — ADD THE INPUT BLOCK',help:'Tap Add Input Block, then RUN CODE. Step 2: type forest into the gate answer panel in the game area. The input block asks a question; it does not contain the answer.'}
+};
+function syncTextTools(){
+ const panel=$('textTools'),info=textQuestDetails[current];panel.hidden=!info||(current===4&&learningMode==='challenge');panel.classList.toggle('gate-setup',current===4);$('textEntry').hidden=current===4;
+ $('textApplyStatus').textContent='';
+ if(!info)return;
+ $('textInputLabel').textContent=info.title;
+ $('textHelp').textContent=info.help;
+ $('applyTextBtn').textContent=current===4?'＋ Add Input Block':'Apply to '+info.label+' block';
+ let value=info.initial;
+ try{
+  if(offlineMode){const target=offlineProgram.find(b=>b.type===info.type);if(target)value=target.value;}
+  else{const target=workspace.getAllBlocks(false).find(b=>b.type===info.type);
+   const child=target?.getInputTargetBlock(({pq_say:'TEXT',pq_name:'NAME',pq_ask:'WORD'})[info.type]);
+   if(child?.getField('TEXT'))value=child.getFieldValue('TEXT');}
+ }catch(e){}
+ $('textEntry').value=String(value);
+}
+function applyText(){
+ const info=textQuestDetails[current];if(!info){toast('Open a quest that uses text first.');return;}
+ const msg=current===4?info.initial:$('textEntry').value.trim();
+ if(!msg){$('textApplyStatus').textContent='⚠ Type a message first.';$('textEntry').focus();return;}
+ let created=false;
+ if(offlineMode){
+  let target=offlineProgram.find(b=>b.type===info.type);
+  if(!target){target=offlineBlank(info.type);offlineProgram.unshift(target);created=true;}
+  target.value=msg;renderOffline();
+ }else{
+  const selected=Blockly.common?.getSelected?.();
+  const all=workspace.getAllBlocks(false);
+  let target=selected?.workspace===workspace&&selected.type===info.type?selected:all.find(b=>b.type===info.type);
+  if(!target){
+   target=workspace.newBlock(info.type);
+   target.initSvg();target.render();target.moveBy(90,90);
+   created=true;
+  }
+  const slot={pq_say:'TEXT',pq_name:'NAME',pq_ask:'WORD'}[info.type];
+  let child=target.getInputTargetBlock(slot);
+  if(child?.getField('TEXT'))child.setFieldValue(msg,'TEXT');
+  else{
+   const socket=target.getInput(slot);
+   if(child)child.unplug();
+   child=workspace.newBlock('text');child.setFieldValue(msg,'TEXT');
+   child.initSvg();child.render();socket.connection.connect(child.outputConnection);
+  }
+  target.render();
+  // If we inserted a new action, snap it to the front of the existing command
+  // chain, so the code executes in a meaningful sequence.
+  if(created){
+   try{
+    const head=workspace.getTopBlocks(true).find(b=>b!==target&&b.previousConnection&&b.previousConnection.targetConnection===null&&b.nextConnection);
+    if(head&&target.nextConnection&&!target.nextConnection.isConnected())target.nextConnection.connect(head.previousConnection);
+   }catch(e){/* unattached actions can still be dragged into the program */}
+  }
+  updatePython();
+ }
+ $('textApplyStatus').textContent=current===4?'✓ Input block ready. Tap RUN CODE and answer in the game panel.':'✓ '+info.label+' block updated: “'+msg+'”'+(created?' (added to workspace)':'');
+ toast(current===4?'✓ Input block ready. Press RUN CODE.':'✍️ Text saved in your Blockly block!');
+}
+function syncMathTools(){
+ const active=current===2;
+ $('mathTools').hidden=!active;
+ $('mathJump').hidden=!active;
+ $('mathApplyStatus').textContent='';
+ if(!active)return;
+ let a=3,b=4,op='MULTIPLY';
+ try{
+  if(offlineMode){const node=offlineProgram.find(v=>v.type==='pq_calc');if(node){a=node.left;b=node.right;op=node.operator;}}
+  else{
+   const target=workspace.getAllBlocks(false).find(v=>v.type==='pq_calc');
+   const arithmetic=target?.getInputTargetBlock('VALUE');
+   if(arithmetic?.type==='math_arithmetic'){
+    op=arithmetic.getFieldValue('OP');
+    a=arithmetic.getInputTargetBlock('A')?.getFieldValue('NUM')??3;
+    b=arithmetic.getInputTargetBlock('B')?.getFieldValue('NUM')??4;
+   }
+  }
+ }catch(e){/* Show the mission's default calculation if no block exists yet. */}
+ $('mathA').value=String(a);$('mathB').value=String(b);$('mathOp').value=op;
+ showMathPreview();
+}
+function showMathPreview(){
+ try{
+  const result=calculateResult($('mathA').value,$('mathOp').value,$('mathB').value);
+  const x=numberValue($('mathA').value),y=numberValue($('mathB').value);
+  $('mathResult').textContent=`${x} ${({'MULTIPLY':'×','DIVIDE':'÷','ADD':'+','MINUS':'−'})[$('mathOp').value]} ${y} = ${Number(result.toPrecision(12))}`;
+  $('mathResult').style.color='#dbf4db';$('applyMathBtn').disabled=false;return true;
+ }catch(e){
+  $('mathResult').textContent='⚠ '+e.message;$('mathResult').style.color='#ffc29c';
+  $('applyMathBtn').disabled=true;return false;
+ }
+}
+function applyMath(){
+ if(!showMathPreview()){toast('Please check both numbers.');return;}
+ const a=numberValue($('mathA').value),b=numberValue($('mathB').value),op=$('mathOp').value;
+ let created=false;
+ if(offlineMode){
+  let target=offlineProgram.find(block=>block.type==='pq_calc');
+  if(!target){target=offlineBlank('pq_calc');offlineProgram.unshift(target);created=true;}
+  target.left=a;target.right=b;target.operator=op;renderOffline();
+ }else{
+  const all=workspace.getAllBlocks(false);
+  const selected=Blockly.common?.getSelected?.();
+  let target=(selected?.type==='pq_calc'&&selected.workspace===workspace?selected:null)||
+      (selected?.type==='math_arithmetic'&&selected.getParent()?.type==='pq_calc'?selected.getParent():null)||
+      all.find(block=>block.type==='pq_calc');
+  if(!target){
+   target=workspace.newBlock('pq_calc');target.initSvg();target.render();target.moveBy(75,90);created=true;
+  }
+  let arithmetic=target.getInputTargetBlock('VALUE');
+  if(arithmetic?.type!=='math_arithmetic'){
+   if(arithmetic)arithmetic.unplug();
+   arithmetic=workspace.newBlock('math_arithmetic');arithmetic.initSvg();arithmetic.render();
+   target.getInput('VALUE').connection.connect(arithmetic.outputConnection);
+  }
+  arithmetic.setFieldValue(op,'OP');
+  function setNumber(slot,num){
+   let node=arithmetic.getInputTargetBlock(slot);
+   if(node?.type!=='math_number'){
+    if(node)node.unplug();node=workspace.newBlock('math_number');node.initSvg();node.render();
+    arithmetic.getInput(slot).connection.connect(node.outputConnection);
+   }
+   node.setFieldValue(num,'NUM');
+  }
+  setNumber('A',a);setNumber('B',b);
+  arithmetic.render();target.render();
+  if(created){
+   try{
+    const head=workspace.getTopBlocks(true).find(block=>block!==target&&block.previousConnection&&
+       !block.previousConnection.isConnected()&&block.nextConnection);
+    if(head&&target.nextConnection&&!target.nextConnection.isConnected()){
+     target.nextConnection.connect(head.previousConnection);
+    }
+   }catch(e){/* Manual drag remains possible if the blocks cannot be connected. */}
+  }
+  updatePython();saveCurrentWorkspace();
+ }
+ $('mathApplyStatus').textContent=`✓ ${Number(calculateResult(a,op,b).toPrecision(12))} saved in the Calculate block.${created?' New block added.':''} Now use RUN CODE.`;
+ toast('🔢 Math saved inside Blockly!');
+}
+function bindControls(){$('talkBtn').onclick=talkNPC;$('game').addEventListener('click',e=>{const box=$('game').getBoundingClientRect();const x=Math.floor((e.clientX-box.left)*480/box.width/60),y=Math.floor((e.clientY-box.top)*480/box.height/60);const n=activeNPC();if(x===n.pos[0]&&y===n.pos[1])talkNPC();else if(x===hero.x&&y===hero.y){npcSpeak('Your character moves when you cast your code spell.');}else{toast('Talk to NPCs for story clues; use Blockly commands to clear quests.')}});$('applyMathBtn').onclick=applyMath;$('mathJump').onclick=()=>{$('mathTools').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('mathA').focus({preventScroll:true}),200)};for(const id of ['mathA','mathB','mathOp']){$(id).addEventListener('input',showMathPreview);$(id).addEventListener('change',showMathPreview)}showMathPreview();$('applyTextBtn').onclick=applyText;$('textEntry').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyText()}});$('runBtn').onclick=()=>{if(window.innerWidth<=700&&current!==4)$('game').scrollIntoView({behavior:'smooth',block:'center'});run()};$('resetBtn').onclick=reset;$('clearBtn').onclick=()=>{workspace.clear();reset();syncDecisionTools()};$('nextBtn').onclick=()=>{if(busy)return;if(current===12){loadQuest(0);toast('Back to Quest 01!');return}loadQuest(current+1);toast('Quest '+String(current+1).padStart(2,'0')+' loaded!')};$('hintBtn').onclick=()=>toast(["Use four move-forward blocks to reach the portal.","Use a Say block with the text hello. No movement is required.","Open Edit math. Choose 3 × 4 and Apply, then cast your spell.","Use Name Companion to store a name of your choice.","Add the Ask Secret Word block, run your code and type forest when the gate asks you.","Put Move commands inside an If and cross when the path is clear.","Check each turn with If/Else; turn to get around the wall.","Use an If block with Path clear AND not at portal.","Put Move Forward inside a Repeat 5 loop.","While NOT at portal: move forward.","Set crystal_total to zero, increase it after collecting each of the four crystals, then reach the portal.","The tunnel needs a loop, a condition, a crystal, and the exit. Read the maze before running.","Use While Guardian is alive; If Guardian is attacking, shield; Else strike and increase strike_count. Initialize the count first."][current]);}
+
+const actNames=['ACT I · THE LOST VOICE','ACT II · THE BROKEN PATH','ACT III · THE HEART TREE'];
+const storyQuotes=[
+ 'Lumi: “They say the Heart Tree remembers every instruction. Will you help me find its voice?”',
+ 'Rowan: “A greeting is small, but it is the beginning of every friendship.”',
+ 'Pip: “Three baskets, four apples each. My ledger needs the rule, not a guess!”',
+ 'Lumi: “If the world forgets me, promise you will remember my name.”',
+ 'Orin: “A gate cannot know the answer until someone tells it.”',
+ 'Tali: “Brave adventurers check the bridge before they cross it.”',
+ 'Bronn: “When the old path closes, a new choice must begin.”',
+ 'Mira: “Two truths, one answer. Listen to the runes.”',
+ 'Ember: “Every little light matters. And there are four waiting.”',
+ 'Mist: “Even the longest fog has an ending.”',
+ 'Dorrin: “Memories are easy to lose. Count each one you find.”',
+ 'Ivy: “Do not fear a wrong turn; understand what caused it.”',
+ 'Lumi: “Whatever happens, I will remember the adventurer who taught a silent forest to speak.”'
+];
+const afterStories=[
+ 'The gate creaks open for the first time in years. Lumi’s tail glows faintly. A single instruction has changed the forest.',
+ 'Rowan smiles. “The forest has a voice again.” Somewhere high above, a bird begins to sing.',
+ 'Pip carefully writes 12 in his ledger. He gifts you a copper leaf: proof that numbers can help people.',
+ 'Lumi’s eyes shine. “You remembered me.” The Book of Memory turns one page on its own.',
+ 'The arch hears the answer and parts like leaves in sunlight. The way forward is no longer a secret.',
+ 'The safe bridge holds. Scout Tali salutes: “You saw the danger before taking a step.”',
+ 'Bronn stops marching in circles. For the first time, he chooses a different path.',
+ 'The two runes sing together. A pulse of light races through the roots beneath Pytheria.',
+ 'Five lanterns flare into gold. From the trees comes a distant, grateful whisper.',
+ 'At the portal, the fog folds away. The spirit bows and lets the sunlight in.',
+ 'Dorrin closes his ledger. “Nothing forgotten this time.” The crystals hum with old memories.',
+ 'Ivy marks a clear route on her map. Beyond the tunnel, a giant stone guardian turns its head.',
+ 'The Guardian kneels. Its three seals break, and the Heart Tree remembers its song. But across the horizon, the Clockwork Kingdom remains silent…'
+];
+function showNarrative(prologue=false){
+ const modal=$('storyDialog');if(prologue){$('narrEmoji').textContent='🌙';$('narrChapter').textContent='PROLOGUE · BEFORE YOUR FIRST LINE OF CODE';$('narrTitle').textContent='The Night the Forest Forgot';$('narrText').textContent='Last night, NULL stole the instructions that kept Pytheria alive. Bells stopped ringing. Lanterns forgot how to glow. Only a small fox named Lumi remembers the old stories. At dawn, Lumi finds you and places a glowing code scroll in your hands. “I cannot fix the forest alone,” she whispers. “Will you teach it how to work again?”';$('closeNarr').textContent='Begin the adventure →'}
+ else{$('narrEmoji').textContent=current===12?'🛡️':current>=8?'🌳':current>=4?'🌉':'🍃';$('narrChapter').textContent=actNames[Math.min(2,Math.floor(current/4))];$('narrTitle').textContent=names[current];$('narrText').textContent=story[current];$('closeNarr').textContent='Back to coding →'}
+ if(typeof modal.showModal==='function')modal.showModal();
+}
+function showVictory(firstClear=true){
+ $('victoryBonus').textContent=firstClear?(current===12?'WORLD CLEARED · +500 XP':'QUEST CLEARED · +100 XP'):'QUEST REPLAYED';$('victoryTitle').textContent=current===12?'The Heart Tree Awakens':names[current]+' · Cleared!';
+ $('victoryText').textContent=afterStories[current]+(firstClear?('  +'+(current===12?500:100)+' XP and a forest rune earned.'):'  Your spell still works.');
+ $('victoryNextBtn').textContent='Return to forest →';
+ drawHub();const p=places[current],vc=$('victoryWorld').getContext('2d'),sx=Math.max(0,Math.min(640-128,p[0]*32-48)),sy=Math.max(0,Math.min(416-96,p[1]*32-36));vc.imageSmoothingEnabled=false;vc.drawImage($('overworld'),sx,sy,128,96,0,0,192,144);$('worldImpact').textContent=worldChanges[current]+(mastery().includes(current)?' ★ Mastery earned.':'');
+ $('questCompleteActions').hidden=false;$('completeActionTitle').textContent=current===4?'✓ Gate unlocked!':'✓ Quest cleared!';$('completeActionText').textContent=worldChanges[current]+(firstClear?' +'+(current===12?500:100)+' XP earned.':' Quest replayed.');
+ if(current===4){setTimeout(()=>$('questCompleteActions').scrollIntoView({behavior:'smooth',block:'center'}),100)}
+ else {try{$('victoryDialog').showModal()}catch(e){$('questCompleteActions').scrollIntoView({behavior:'smooth',block:'center'})}}
+}
+function swapEditor(view){const showPy=view==='python';document.body.classList.toggle('python-open',showPy);$('blocksTab').setAttribute('aria-selected',String(!showPy));$('pythonTab').setAttribute('aria-selected',String(showPy));$('pythonEditorView').hidden=!showPy;if(!showPy&&!offlineMode&&workspace)requestAnimationFrame(()=>Blockly.svgResize(workspace));}
+const saveKey='pq_v08_workspace_cache';let workCache={};let hasLoaded=false;
+try{workCache=JSON.parse(localStorage.getItem(saveKey)||'{}')||{}}catch(e){workCache={}}
+function saveCurrentWorkspace(){if(!hasLoaded||!workspace)return;try{workCache[(offlineMode?"offline:":"blockly:")+current]=offlineMode?JSON.parse(JSON.stringify(offlineProgram)):Blockly.serialization.workspaces.save(workspace);localStorage.setItem(saveKey,JSON.stringify(workCache));}catch(e){}}
+function restoreWorkspace(i){try{const saved=workCache[(offlineMode?"offline:":"blockly:")+i];if(!saved)return;if(offlineMode){offlineProgram=JSON.parse(JSON.stringify(saved));renderOffline()}else{Blockly.serialization.workspaces.load(saved,workspace)}}catch(e){console.warn('Could not restore workspace',e)}}
+// Real Python translation, not JavaScript with renamed functions.
+function pythonValue(b,seen=0){if(!b||seen>30)return 'None';const f=n=>pythonValue(b.getInputTargetBlock(n),seen+1);const t=b.type;switch(t){
+ case 'text':return JSON.stringify(b.getFieldValue('TEXT'));
+ case 'math_number':return String(Number(b.getFieldValue('NUM')));
+ case 'math_arithmetic':return '('+f('A')+' '+({ADD:'+',MINUS:'-',MULTIPLY:'*',DIVIDE:'/',POWER:'**'}[b.getFieldValue('OP')]||'+')+' '+f('B')+')';
+ case 'logic_boolean':return b.getFieldValue('BOOL')==='TRUE'?'True':'False';
+ case 'logic_compare':return '('+f('A')+' '+({EQ:'==',NEQ:'!=',LT:'<',LTE:'<=',GT:'>',GTE:'>='}[b.getFieldValue('OP')]||'==')+' '+f('B')+')';
+ case 'logic_operation':return '('+f('A')+' '+(b.getFieldValue('OP')==='AND'?'and':'or')+' '+f('B')+')';
+ case 'variables_get':return 'v_'+String(b.getFieldValue('VAR')).replace(/[^a-zA-Z0-9_]/g,'_');
+ case 'pq_guardian_danger':return 'guardian_attacking()';case 'pq_guardian_alive':return 'guardian_alive()';case 'logic_negate':return 'not ('+f('BOOL')+')';case 'pq_safe':return 'path_ahead()';case 'pq_exit':return 'at_portal()';case 'pq_has':return '(crystal_count() == '+f('NUMBER')+')';
+ default:return 'None';}}
+function pyChain(block,level=0){let rows=[],seen=new Set();const pad=n=>'    '.repeat(n);let b=block,limit=0;while(b&&limit++<70&&!seen.has(b.id)){seen.add(b.id);const p=pad(level),v=n=>pythonValue(b.getInputTargetBlock(n));switch(b.type){
+ case 'pq_move':rows.push(p+'move_forward()');break;case 'pq_left':rows.push(p+'turn_left()');break;case 'pq_right':rows.push(p+'turn_right()');break;
+ case 'pq_say':rows.push(p+'print('+v('TEXT')+')');break;case 'pq_calc':rows.push(p+'print('+v('VALUE')+')');break;case 'pq_name':rows.push(p+'companion_name = '+v('NAME'));break;case 'pq_ask':rows.push(p+'secret = input('+v('WORD')+')');break;case 'pq_count':rows.push(p+'crystal_total += 1');break;case 'pq_init_count':rows.push(p+'crystal_total = 0');break;case 'pq_boss_init':rows.push(p+'strike_count = 0');break;case 'pq_boss_increment':rows.push(p+'strike_count += 1');break;case 'pq_shield':rows.push(p+'shield()');break;case 'pq_strike':rows.push(p+'strike()');break;
+ case 'variables_set':rows.push(p+'v_'+String(b.getFieldValue('VAR')).replace(/[^a-zA-Z0-9_]/g,'_')+' = '+v('VALUE'));break;
+ case 'controls_repeat_ext':rows.push(p+'for step in range('+v('TIMES')+'):');rows.push(pyChain(b.getInputTargetBlock('DO'),level+1)||pad(level+1)+'pass');break;
+ case 'controls_whileUntil':rows.push(p+'while '+(b.getFieldValue('MODE')==='UNTIL'?'not (':'(')+v('BOOL')+'):');rows.push(pyChain(b.getInputTargetBlock('DO'),level+1)||pad(level+1)+'pass');break;
+ case 'pq_ifelse':rows.push(p+'if '+offlineCond(b.getFieldValue('COND'))+':');rows.push(pyChain(b.getInputTargetBlock('DO0'),level+1)||pad(level+1)+'pass');rows.push(p+'else:');rows.push(pyChain(b.getInputTargetBlock('ELSE'),level+1)||pad(level+1)+'pass');break;
+ case 'controls_if':{let j=0;do{rows.push(p+(j?'elif ':'if ')+v('IF'+j)+':');rows.push(pyChain(b.getInputTargetBlock('DO'+j),level+1)||pad(level+1)+'pass');j++}while(b.getInput('IF'+j)&&j<12);if(b.getInput('ELSE')){rows.push(p+'else:');rows.push(pyChain(b.getInputTargetBlock('ELSE'),level+1)||pad(level+1)+'pass')}break;}
+ }b=b.getNextBlock()};return rows.filter(Boolean).join('\n')}
+function offlineCond(c){return String(c).replaceAll('!pathSafe()','not path_ahead()').replaceAll('!atPortal()','not at_portal()').replaceAll('pathSafe()','path_ahead()').replaceAll('atPortal()','at_portal()').replaceAll('crystalCount()','crystal_count()').replaceAll('!guardianAlive()','not guardian_alive()').replaceAll('guardianAlive()','guardian_alive()').replaceAll('guardianDanger()','guardian_attacking()').replaceAll('&&','and').replaceAll('||','or')}
+function offlinePy(list,lv=0){let r=[],p='    '.repeat(lv);for(const b of list){const a=String(b.left),x=String(b.right),op=arithmeticOperators[b.operator]||'+';switch(b.type){
+ case 'pq_move':r.push(p+'move_forward()');break;case 'pq_left':r.push(p+'turn_left()');break;case 'pq_right':r.push(p+'turn_right()');break;
+ case 'pq_say':r.push(p+'print('+JSON.stringify(b.value)+')');break;case 'pq_name':r.push(p+'companion_name = '+JSON.stringify(b.value));break;case 'pq_ask':r.push(p+'secret = input('+JSON.stringify(b.value)+')');break;case 'pq_calc':r.push(p+'print('+a+' '+op+' '+x+')');break;case 'pq_count':r.push(p+'crystal_total += 1');break;case 'pq_init_count':r.push(p+'crystal_total = 0');break;case 'pq_boss_init':r.push(p+'strike_count = 0');break;case 'pq_boss_increment':r.push(p+'strike_count += 1');break;case 'pq_shield':r.push(p+'shield()');break;case 'pq_strike':r.push(p+'strike()');break;
+ case 'variables_set':r.push(p+'count = '+(b.value||'0'));break;
+ case 'controls_repeat_ext':r.push(p+'for step in range('+b.times+'):');r.push(offlinePy(b.children,lv+1)||p+'    pass');break;
+ case 'controls_whileUntil':r.push(p+'while '+(b.mode==='UNTIL'?'not (':'(')+offlineCond(b.cond)+'):');r.push(offlinePy(b.children,lv+1)||p+'    pass');break;
+ case 'pq_ifelse':r.push(p+'if '+offlineCond(b.cond)+':');r.push(offlinePy(b.children,lv+1)||p+'    pass');r.push(p+'else:');r.push(offlinePy(b.otherwise,lv+1)||p+'    pass');break;
+ case 'controls_if':r.push(p+'if '+offlineCond(b.cond)+':');r.push(offlinePy(b.children,lv+1)||p+'    pass');if(b.otherwise?.length){r.push(p+'else:');r.push(offlinePy(b.otherwise,lv+1))}break;
+ }}return r.filter(Boolean).join('\n')}
+function updatePython(){try{let code='';if(offlineMode){code=offlinePy(offlineProgram)}else{const tops=workspace.getTopBlocks(true).filter(b=>b.previousConnection||b.nextConnection);code=tops.map(b=>pyChain(b)).filter(Boolean).join('\n\n')};const result=code||'# Drag a Blockly command to begin.\n# Your program will appear here.';$('preview').textContent=result;$('pythonFull').textContent=result;}catch(e){$('pythonFull').textContent='# Connect blocks to see Python.\n# '+e.message}}
+function bindStoryUI(){
+ $('sceneBtn').onclick=()=>showNarrative(false);$('introBtn').onclick=()=>showNarrative(true);$('closeNarr').onclick=()=>$('storyDialog').close();
+ $('blocksTab').onclick=()=>swapEditor('blocks');$('pythonTab').onclick=()=>{updatePython();swapEditor('python')};
+ $('stayBtn').onclick=()=>$('victoryDialog').close();$('victoryNextBtn').onclick=()=>{$('victoryDialog').close();loadQuest(current===12?0:current+1)};
+ window.addEventListener('pagehide',saveCurrentWorkspace);
+}
+
+// Game-first world: walking, discovery, quest dialogue, unlocks & rewards.
+const HC=$('overworld').getContext('2d'), TW=32, HW=20, HH=13;
+const places=[
+ [3,3,'Greenwood Village'],[5,4,'Elder’s Cottage'],[4,7,'Pip’s Orchard'],[2,9,'Memory Grove'],[7,9,'The Listening Gate'],[8,9,'River Crossing'],[13,8,'Sentry Outpost'],[15,10,'Rune Circle'],[17,8,'Lantern Trail'],[17,5,'Mistwood'],[14,3,'Crystal Ridge'],[11,3,'Tunnel Entrance'],[17,2,'Heart Tree']
+];
+const runeIcons=['✦','◈','◆','♥','⚿','⛨','↯','✧','☼','☁','♦','⟐','♛'];
+const levelNames=['Novice','Spell Apprentice','Rune Weaver','Forest Warden','Heart Guardian'];
+const rankCutoffs=[0,300,700,1100,1700];
+const hubKey='pq_v08_overworld';
+let hs={x:2,y:4,dir:1},route=[],walker=null,routeEnd=null,selectedPlace=0,hubPulse=0;try{let st=JSON.parse(localStorage.getItem(hubKey)||'null');if(st&&Number.isInteger(st.x)&&Number.isInteger(st.y))hs=st}catch(e){}
+const road=new Set(),trees=new Set(),water=new Set(),bridge=new Set();
+const key=(x,y)=>x+','+y;
+function markRoad(x,y){road.add(key(x,y))}
+function roadLine(a,b){let [x,y]=a,[tx,ty]=b;while(x!==tx){markRoad(x,y);x+=Math.sign(tx-x)}while(y!==ty){markRoad(x,y);y+=Math.sign(ty-y)}markRoad(x,y)}
+for(let i=0;i<places.length-1;i++)roadLine(places[i],places[i+1]);
+roadLine([2,4],places[0]);roadLine([3,3],[7,3]);roadLine([7,3],[11,3]);roadLine([11,3],[14,3]);roadLine([14,3],[17,2]);
+for(let y=1;y<HH-1;y++){water.add(key(9,y));water.add(key(10,y));if(y===3||y===9){bridge.add(key(9,y));bridge.add(key(10,y))}}
+for(let x=0;x<HW;x++){trees.add(key(x,0));trees.add(key(x,HH-1))}
+for(let y=0;y<HH;y++){trees.add(key(0,y));trees.add(key(HW-1,y))}
+for(const [x,y] of [[1,1],[2,1],[5,1],[6,1],[7,2],[8,1],[1,5],[1,6],[2,6],[6,6],[7,6],[8,7],[1,11],[4,11],[5,11],[7,11],[11,1],[12,1],[15,1],[18,1],[12,5],[14,5],[15,5],[18,4],[18,6],[11,7],[12,11],[13,11],[16,11],[18,11],[15,7],[16,4],[6,8]])if(!road.has(key(x,y)))trees.add(key(x,y));
+const occupied=(x,y)=>places.some(p=>p[0]===x&&p[1]===y);
+function bridgeOpen(x,y){const d=completed();return bridge.has(key(x,y))&&(y===9?d.includes(5):y===3?d.includes(11):false)}
+function walkable(x,y){const k=key(x,y);return x>=1&&y>=1&&x<HW-1&&y<HH-1&&!trees.has(k)&&(!(x===7&&y===9)||completed().includes(4))&&(!water.has(k)||bridgeOpen(x,y))}
+if(!walkable(hs.x,hs.y))hs={x:2,y:4,dir:1};
+function completed(){try{const a=JSON.parse(localStorage.getItem('pq_v08_completed')||'[]');return Array.isArray(a)?[...new Set(a.filter(i=>Number.isInteger(i)&&i>=0&&i<13))]:[]}catch(e){return []}}
+function available(){let c=completed();for(let i=0;i<13;i++)if(!c.includes(i))return i;return 13}
+function unlocked(i){return i<=available()||completed().includes(i)}
+function saveHub(){try{localStorage.setItem(hubKey,JSON.stringify(hs))}catch(e){}}
+function stopWalk(){if(walker)clearInterval(walker);walker=null;route=[];routeEnd=null}
+function nearest(){let near=-1,best=2;places.forEach((p,i)=>{let d=Math.abs(hs.x-p[0])+Math.abs(hs.y-p[1]);if(d<best){near=i;best=d}});return near}
+function stepHub(dir){if(document.body.classList.contains('trial-open')||$('npcDialog').open||$('journalDialog').open||$('storyDialog').open)return false;let dx=[0,1,0,-1][dir],dy=[-1,0,1,0][dir];hs.dir=dir;if(walkable(hs.x+dx,hs.y+dy)){hs.x+=dx;hs.y+=dy;saveHub();drawHub();updateNear();return true}drawHub();return false}
+function pathTo(tx,ty){if(!walkable(tx,ty))return null;let q=[[hs.x,hs.y,[]]],seen=new Set([key(hs.x,hs.y)]);while(q.length){let [x,y,p]=q.shift();if(x===tx&&y===ty)return p;for(let d=0;d<4;d++){const nx=x+[0,1,0,-1][d],ny=y+[-1,0,1,0][d],k=key(nx,ny);if(walkable(nx,ny)&&!seen.has(k)){seen.add(k);q.push([nx,ny,[...p,d]])}}}return null}
+function pathWalk(tx,ty,onFinish=null){stopWalk();let p=pathTo(tx,ty);if(!p){toast('That area is blocked. Try a path or bridge.');return}route=p;routeEnd={x:tx,y:ty};if(!route.length){routeEnd=null;if(onFinish)onFinish();drawHub();return}walker=setInterval(()=>{const dir=route.shift();if(typeof dir==='number'&&!stepHub(dir)){stopWalk();return}if(!route.length){clearInterval(walker);walker=null;routeEnd=null;drawHub();if(onFinish)onFinish()}},115);drawHub()}
+function approach(i){if(i<0||i>12)return;const [x,y]=places[i];if(Math.abs(hs.x-x)+Math.abs(hs.y-y)<=1){openNPC(i);return}let options=[[x-1,y],[x+1,y],[x,y-1],[x,y+1],[x,y]].map(p=>({p,route:pathTo(...p)})).filter(o=>o.route!==null).sort((a,b)=>a.route.length-b.route.length);if(!options.length){toast('There is no path there.');return}pathWalk(...options[0].p,()=>openNPC(i))}
+function rect(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function tileTree(c,x,y,variant=0){rect(c,x+13,y+19,6,12,'#704e34');rect(c,x+10,y+25,12,3,'#203b27');rect(c,x+3,y+10,26,14,'#183e2b');rect(c,x+7,y+4,18,10,'#214c32');rect(c,x+11,y+1,10,7,'#2a603c');rect(c,x+4,y+9,24,10,variant?'#376b43':'#2d603c');rect(c,x+9,y+5,15,9,'#48834e');rect(c,x+7,y+14,6,4,'#548c53');rect(c,x+18,y+9,7,3,'#629956')}
+function cabin(c,x,y,roof='#a9724b'){rect(c,x+1,y+14,30,16,'#6d543b');rect(c,x+4,y+15,25,14,'#c09b6b');rect(c,x+14,y+19,7,11,'#523d2e');rect(c,x+6,y+19,5,6,'#f4df9a');rect(c,x+23,y+19,4,5,'#f1d796');rect(c,x+2,y+9,28,8,roof);rect(c,x+5,y+5,22,6,roof);rect(c,x+10,y+1,12,6,roof);rect(c,x+7,y+7,17,2,'#edb78b');rect(c,x,y+16,32,2,'#57392f')}
+function stone(c,x,y){rect(c,x+6,y+20,22,7,'#556b61');rect(c,x+9,y+14,16,9,'#84928a');rect(c,x+12,y+13,10,4,'#b1b9a7')}
+function hubHero(c,x,y){rect(c,x+8,y+27,18,3,'#193426');rect(c,x+10,y+9,14,7,'#4fa37d');rect(c,x+13,y+4,10,7,'#8fd7a0');rect(c,x+11,y+13,15,9,'#e7b48a');rect(c,x+11,y+22,15,6,'#386b9c');rect(c,x+12,y+28,5,3,'#393c4a');rect(c,x+21,y+28,5,3,'#393c4a');const eye=hs.dir===3?13:hs.dir===1?23:18;rect(c,x+eye,y+17,3,3,'#263433');rect(c,x+7,y+20,4,7,'#fed88a')}
+function drawHub(){const c=HC;c.clearRect(0,0,640,416);const done=completed(),next=available();
+ for(let y=0;y<HH;y++)for(let x=0;x<HW;x++){let px=x*TW,py=y*TW,k=key(x,y);const seed=(x*73+y*47)%23;rect(c,px,py,32,32,seed%3===0?'#37654a':seed%3===1?'#3b6b4b':'#396848');if(seed%5===0){rect(c,px+4,py+26,2,5,'#5a8b53');rect(c,px+8,py+23,2,7,'#769d59')}if(seed%11===0){rect(c,px+25,py+22,3,4,'#debd79');rect(c,px+26,py+20,1,7,'#c9d38c')}
+  if(road.has(k)&&!water.has(k)){rect(c,px+2,py+2,28,28,'#a28356');rect(c,px,py+10,32,13,'#ad9060');rect(c,px+8,py,16,32,'#aa8c5f');rect(c,px+3,py+3,26,26,'#b69a6b');rect(c,px+5+(seed%12),py+6+(seed%17),4,2,'#94774d')}
+  if(water.has(k)){rect(c,px,py,32,32,'#30657b');rect(c,px,py+3,32,3,'#397d8c');rect(c,px+(seed%12),py+12+(hubPulse%4),12,2,'#64a4a2');rect(c,px+15,py+25,17,2,'#4b8e9b');if(bridgeOpen(x,y)){rect(c,px,py+4,32,24,'#6e4934');for(let xx=0;xx<32;xx+=8){rect(c,px+xx,py+5,7,22,'#ba8a55');rect(c,px+xx+1,py+7,5,2,'#d6ac71')}rect(c,px,py+4,32,3,'#eed0a0');rect(c,px,py+26,32,3,'#6a412c')}}
+ }
+ for(let y=0;y<HH;y++)for(let x=0;x<HW;x++)if(trees.has(key(x,y)))tileTree(c,x*32,y*32,(x+y)%2);
+ cabin(c,1*32,2*32,'#9d7145');cabin(c,5*32,2*32,'#98524e');cabin(c,3*32,6*32,'#a18846');cabin(c,12*32,7*32,'#5f7f94');
+ if(!occupied(6,10))stone(c,6*32,10*32);stone(c,13*32,2*32);stone(c,15*32,3*32);stone(c,16*32,9*32);
+ // Heart Tree
+ tileTree(c,18*32,2*32);rect(c,18*32+13,2*32+9,7,7,available()===13?'#ffd678':'#746e87');
+ drawRestoration(c,done);
+ if(routeEnd){let xx=routeEnd.x*32,yy=routeEnd.y*32;c.strokeStyle='#fae2a1';c.lineWidth=2;c.strokeRect(xx+3,yy+3,26,26);c.lineWidth=1}
+ for(let i=0;i<places.length;i++){let [x,y]=places[i],px=x*32,py=y*32;let clear=done.includes(i),active=i===next,locked=!unlocked(i);
+  rect(c,px+3,py+26,26,4,'#203b2b');c.save();if(locked)c.globalAlpha=.58;makeSprite(c,questNPCs[i].kind,px+5,py+3,1.45);c.restore();
+  if(clear){rect(c,px+2,py+21,3,7,'#669d68');rect(c,px,py+18,7,4,'#f7cf77');rect(c,px+26,py+20,3,7,'#669d68');rect(c,px+24,py+17,7,4,'#f7cf77')}
+  let col=clear?'#a2e2af':active?'#fada91':'#a4afa1';let dark=clear?'#28563a':active?'#6f522c':'#405046';if(active){c.strokeStyle='#f7d98a';c.lineWidth=hubPulse%2?2:1;c.strokeRect(px+1,py+1,30,30);c.lineWidth=1}
+  rect(c,px+8,py-7,16,12,dark);rect(c,px+9,py-6,14,10,col);c.font='bold 10px system-ui';c.textAlign='center';c.fillStyle='#243224';c.fillText(clear?'✓':locked?'·':String(i+1),px+16,py+2);c.textAlign='left';
+ }
+ // player is drawn last, prioritizing visibility above quest markers
+ hubHero(c,hs.x*32,hs.y*32);if(completed().includes(0)){makeSprite(c,'fox',hs.x*32-5,hs.y*32+16,.78)}
+}
+function paintPortrait(canvas,i){const c=canvas.getContext('2d');rect(c,0,0,72,72,'#294d38');rect(c,0,55,72,17,'#416c49');makeSprite(c,questNPCs[i].kind,12,5,3.5)}
+function updateNear(){const i=nearest();$('interact').disabled=i<0;$('interact').textContent=i<0?'Talk / interact':('Talk to '+questNPCs[i].name.split(' ')[0]);$('nearText').textContent=i<0?'Explore, adventurer.':('Nearby: '+questNPCs[i].name);$('areaTag').textContent=(i<0?(hs.x<9?'GREENWOOD VILLAGE':'EASTERN WOODS'):places[i][2].toUpperCase());$('zoneText').textContent=i<0?'Follow the paths to discover the forest.':places[i][2]+' · '+(completed().includes(i)?'Restored':unlocked(i)?'Quest available':'Quest locked')}
+function refreshHub(){const done=completed(),next=available(),cleared=next===13,xp=done.length*100+(done.includes(12)?400:0);$('hubQuestTitle').textContent=cleared?'The forest is restored!':names[next];$('hubNPC').textContent=cleared?'Heart Tree':questNPCs[next].name;$('hubLocation').textContent=cleared?'World 01 complete':places[next][2];$('hubQuestDesc').textContent=cleared?'The Heart Tree remembers. Revisit any character and replay your spells.':('Find '+questNPCs[next].name+' at '+places[next][2]+' to unlock your next code spell.');paintPortrait($('hubPortrait'),Math.min(12,next));$('findQuest').textContent=cleared?'Visit the Heart Tree':'Walk to quest →';$('findQuest').onclick=()=>approach(Math.min(12,next));$('hubProgressLabel').textContent=done.length+'/13';$('hubMastery').textContent=mastery().length+'/13';$('hubProgressBar').style.width=(done.length/13*100)+'%';$('hubXP').textContent=xp+' XP';
+ let rank=rankCutoffs.reduce((r,n,i)=>xp>=n?i:r,0);$('hubRank').textContent=levelNames[rank];$('hubNextRank').textContent=rank===4?'Maximum rank':'Next rank: '+rankCutoffs[rank+1]+' XP';$('inventory').innerHTML=runeIcons.map((r,i)=>'<div class="rune '+(done.includes(i)?'on':'')+'" title="'+(done.includes(i)?names[i]+' rune':'Locked rune')+'">'+(done.includes(i)?r:'·')+'</div>').join('');$('inventoryText').textContent=done.length?('You recovered '+done.length+' of 13 forest runes.'):'Restore the forest to earn your first rune.';
+ syncStats();updateNear();drawHub();
+}
+function openNPC(i){if(document.body.classList.contains('trial-open'))return;stopWalk();selectedPlace=i;const d=completed(),allow=unlocked(i);paintPortrait($('dialogPortrait'),i);$('questDialogLocation').textContent=places[i][2];$('questDialogPerson').textContent=questNPCs[i].name;$('questDialogTitle').textContent=names[i];$('questDialogStory').textContent=d.includes(i)?questNPCs[i].win:allow?story[i]:'“The next part of the path is still sealed. First, find '+questNPCs[available()].name+'.”';$('questDialogObjective').textContent=allow?objectives[i]:'Complete the earlier quest to unlock this place.';$('acceptQuest').textContent=d.includes(i)?'Replay quest →':'Accept quest →';$('acceptQuest').disabled=!allow;$('closeNPC').textContent=allow?'Not yet':'Keep exploring';$('npcDialog').showModal()}
+function enterTrial(i){if(!unlocked(i)||busy)return;stopWalk();if($('npcDialog').open)$('npcDialog').close();if($('journalDialog').open)$('journalDialog').close();document.body.classList.add('trial-open');$('arenaName').textContent=names[i];swapEditor('blocks');loadQuest(i);window.scrollTo(0,0);if(!offlineMode)requestAnimationFrame(()=>Blockly.svgResize(workspace))}
+function returnToHub(){if(busy)return;saveCurrentWorkspace();document.body.classList.remove('trial-open');refreshHub();window.scrollTo(0,0)}
+function showJournal(){stopWalk();const n=available(),d=completed();const container=$('journalEntries');container.innerHTML='';names.forEach((title,i)=>{const el=document.createElement('div');el.className='journalEntry'+(!unlocked(i)?' locked':'');const sign=document.createElement('strong');sign.textContent=d.includes(i)?'✓':String(i+1).padStart(2,'0');let info=document.createElement('div'),heading=document.createElement('strong'),sub=document.createElement('small');heading.textContent=title+(mastery().includes(i)?' ★':'');sub.textContent=places[i][2]+' · '+topics[i];info.append(heading,sub);let button=document.createElement('button');button.className='gameButton';button.textContent=d.includes(i)?'Replay':i===n?'Find':'Locked';button.disabled=!unlocked(i);button.onclick=()=>{$('journalDialog').close();if(document.body.classList.contains('trial-open'))returnToHub();approach(i)};el.append(sign,info,button);container.append(el)});$('journalDialog').showModal()}
+function initHub(){refreshHub();$('overworld').addEventListener('click',e=>{const bounds=e.currentTarget.getBoundingClientRect();const x=Math.floor((e.clientX-bounds.left)*HW/bounds.width),y=Math.floor((e.clientY-bounds.top)*HH/bounds.height);const i=places.findIndex(p=>p[0]===x&&p[1]===y);if(i>=0)approach(i);else pathWalk(x,y)});for(const button of document.querySelectorAll('.dPad button'))button.onclick=()=>{stopWalk();stepHub(Number(button.dataset.dir))};
+ document.addEventListener('keydown',e=>{if(document.body.classList.contains('trial-open')||document.querySelector('dialog[open]')||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;const d={ArrowUp:0,w:0,ArrowRight:1,d:1,ArrowDown:2,s:2,ArrowLeft:3,a:3}[e.key];if(d!==undefined){e.preventDefault();stopWalk();stepHub(d)}if(e.key==='Enter'||e.key===' '){if(document.activeElement?.tagName==='BUTTON')return;e.preventDefault();let i=nearest();if(i>=0)openNPC(i)}});
+ $('interact').onclick=()=>{let i=nearest();if(i>=0)openNPC(i)};$('acceptQuest').onclick=()=>enterTrial(selectedPlace);$('closeNPC').onclick=()=>$('npcDialog').close();$('journalBtn').onclick=showJournal;$('topJournal').onclick=showJournal;$('closeJournal').onclick=()=>$('journalDialog').close();$('returnHub').onclick=returnToHub;$('completeReturnBtn').onclick=()=>{if(!busy)returnToHub()};$('completeRewardBtn').onclick=()=>{if(!busy){try{$('victoryDialog').showModal()}catch(e){toast('Quest cleared. Your reward is saved.')}}};$('jumpEditor').onclick=()=>$('editorAnchor').scrollIntoView({behavior:'smooth',block:'start'});$('editSpell').onclick=()=>$('editorAnchor').scrollIntoView({behavior:'smooth',block:'start'});
+ // Rewards return the player to the overworld, not directly to a menu of tests.
+ $('victoryNextBtn').onclick=()=>{$('victoryDialog').close();returnToHub()};$('stayBtn').onclick=()=>$('victoryDialog').close();
+ setInterval(()=>{if(!document.body.classList.contains('trial-open')){hubPulse++;drawHub()}},550);
+}
+
+// Final assessment: a deterministic, code-controlled turn-based boss encounter.
+let battle={hp:3,heroHp:3,round:0,count:null,shields:0,last:'The Guardian raises its stone fists.',flash:'idle'};
+function resetBattle(){battle={hp:3,heroHp:3,round:0,count:null,shields:0,last:'The Guardian is preparing an attack.',flash:'idle'}}
+function guardianAlive(){return battle.hp>0&&battle.heroHp>0}
+function guardianDanger(){return guardianAlive()&&battle.round%2===0}
+function bossCommand(type){
+ if(type==='pq_boss_init'){battle.count=0;log('strike_count = 0');drawBoss();return}
+ if(type==='pq_boss_increment'){if(battle.count===null)throw Error('Initialize strike_count to 0 before incrementing.');battle.count++;log('strike_count = '+battle.count);drawBoss();return}
+ if(!guardianAlive()){log('The encounter has ended.');return}
+ const danger=guardianDanger();
+ if(type==='pq_shield'){if(danger){battle.shields++;battle.last='Shield blocked the Guardian’s attack!';battle.flash='shield';log('🛡 Shield successful')}else{battle.last='The Guardian was exposed. You missed a strike.';battle.flash='miss';log('Missed opening')}}
+ if(type==='pq_strike'){if(danger){battle.heroHp--;battle.last='Your strike met a counterattack!';battle.flash='hurt';log('⚠ Hero lost one heart')}else{battle.hp--;battle.last='A code strike broke a magical seal!';battle.flash='strike';log('✦ Guardian lost one seal')}}
+ battle.round++;drawBoss();if(battle.heroHp<=0)throw Error('The Guardian defeated you. Shield when it is preparing an attack.');
+}
+function drawBoss(){
+ const c=ctx;rect(c,0,0,480,480,'#172d29');rect(c,0,250,480,230,'#2d4e3e');
+ // Tree silhouettes, mossy stones and an ancient rune circle.
+ for(let i=0;i<10;i++){let x=i*51-8;rect(c,x+13,35,13,260,'#203930');rect(c,x,25,39,40,'#274a39');rect(c,x-9,45,55,33,'#315440')}
+ for(let x=0;x<480;x+=40)for(let y=280;y<480;y+=32){if((x*3+y)%7===0){rect(c,x+8,y+12,19,4,'#41684a');rect(c,x+15,y+8,7,6,'#5d8156')}}
+ c.beginPath();c.ellipse(240,351,214,90,0,0,Math.PI*2);c.fillStyle='#3b564d';c.fill();c.strokeStyle='#9d9f72';c.lineWidth=4;c.stroke();c.lineWidth=1;
+ c.beginPath();c.ellipse(240,351,177,72,0,0,Math.PI*2);c.strokeStyle=battle.hp===0?'#ffd78c':'#708d71';c.lineWidth=3;c.stroke();c.lineWidth=1;
+ for(let i=0;i<6;i++){const a=i*Math.PI/3;rect(c,240+169*Math.cos(a)-5,351+67*Math.sin(a)-5,10,10,battle.hp===0?'#ffe1a1':'#b5c17e')}
+ rect(c,60,363,94,9,'#20392d');rect(c,304,373,109,11,'#20392d');
+ c.save();c.translate(65,255);c.scale(3.3,3.3);hubHero(c,0,0);c.restore();
+ if(battle.hp>0){makeSprite(c,'guardian',288,236,7);if(guardianDanger()){rect(c,325,215,31,9,'#ffbb7d');rect(c,334,200,12,21,'#f89c70');c.font='bold 21px system-ui';c.textAlign='center';c.fillStyle='#ffdfaa';c.fillText('!',340,211);c.textAlign='left'}else{rect(c,320,216,42,10,'#a9e0b0');rect(c,333,210,16,21,'#c9f4af')}}
+ else{rect(c,310,343,95,18,'#708d78');rect(c,326,327,64,15,'#a5b2a1');for(let i=0;i<3;i++)rect(c,325+i*25,315,10,10,'#f5d98e')}
+ if(battle.flash==='shield'){c.strokeStyle='#b8e6ef';c.lineWidth=6;c.beginPath();c.ellipse(119,315,53,61,0,0,Math.PI*2);c.stroke();c.lineWidth=1}
+ if(battle.flash==='strike'){for(let i=0;i<5;i++){let a=220+i*17;rect(c,a,298+(i%2)*5,14,6,'#ffe19d')}rect(c,332,291,20,25,'#fff2cb')}
+ if(battle.flash==='hurt'){rect(c,52,263,18,18,'#ff967f');rect(c,65,249,7,7,'#ff967f')}
+ c.font='bold 15px system-ui';c.fillStyle='#f2e8bb';c.textAlign='center';c.fillText('ADVENTURER',112,395);c.fillText(battle.hp?'GUARDIAN OF NULL':'CURSE BROKEN',345,395);c.textAlign='left';
+ const danger=guardianDanger(),alive=guardianAlive();$('bossStatus').classList.toggle('danger',danger);$('bossStatusTitle').textContent=!alive?(battle.hp===0?'Guardian defeated':'Adventurer defeated'):danger?'⚠ Incoming attack':'✦ Guardian exposed';$('bossStatusText').textContent=battle.last;$('heroHPLabel').textContent='Hero · '+battle.heroHp+'/3';$('bossHPLabel').textContent='Guardian · '+battle.hp+'/3';$('heroHPBar').style.width=(battle.heroHp/3*100)+'%';$('bossHPBar').style.width=(battle.hp/3*100)+'%';$('counter').textContent='Strike count: '+(battle.count===null?'unset':battle.count)+' / 3';
+}
+// Learning scaffold: demonstration, incomplete starter and independent mastery.
+let learningMode='learn',challengeReady=false,learningBusy=false;
+const worldChanges=[
+ 'The village beacon lights up and welcomes adventurers.',
+ 'Rowan regains his voice; a villager returns to Greenwood.',
+ 'Pip’s orchard stalls refill with apples.',
+ 'Lumi remembers her name and follows the hero.',
+ 'The Listening Gate opens and lets travellers through.',
+ 'The southern river bridge is repaired. You can now explore the eastern forest.',
+ 'Bronn returns to his watchtower and the path becomes safer.',
+ 'The Rune Circle lights up.',
+ 'Four lanterns along the trail ignite.',
+ 'Mist recedes from the eastern woods.',
+ 'Collected crystals illuminate Crystal Ridge.',
+ 'The north bridge opens after the tunnel is cleared.',
+ 'The Guardian is defeated; the Heart Tree glows and the forest is restored.'
+];
+const guides=[
+ ['Sequence','Commands run from top to bottom.','move_forward()\nmove_forward()','Add one forward block for each tile. Stop when you reach the beacon.'],
+ ['Output','print() sends a message to the game world.','print("Good morning!")','Add a Say block. Edit its text so Rowan hears “hello”.'],
+ ['Arithmetic','Python uses * for multiplication.','print(2 * 3)','Choose multiplication and set both numbers to match Pip’s baskets.'],
+ ['Variables','A variable is a named box that remembers a value.','companion_name = "Star"','Use the Name Companion block to store a name you invent.'],
+ ['Input','input() pauses your program and waits for an answer. The demo does not unlock the saved gate.','secret = input("What is the word?")','Add the Ask Question block, press RUN CODE, then enter “forest” in the game panel.'],
+ ['Conditions','An if statement runs its body only when its condition is true.','if path_ahead():\n    move_forward()','Add an If with Path ahead is clear. Put movement inside, and cross the approach.'],
+ ['If / else','When the condition is false, ELSE runs instead of THEN. Use the ready IF / ELSE block: select a condition and an action for each branch.','if path_ahead():\n    move_forward()\nelse:\n    turn_right()','Use the Build IF / ELSE panel or choose the ready block in Logic. Fill THEN and ELSE, then navigate to Bronn’s exit.'],
+ ['Logic','and means both checks must be true. or means one is enough.','if path_ahead() and not at_portal():\n    move_forward()','Use the AND or OR condition inside If. Then reach the rune.'],
+ ['Repeat loop','A for loop repeats an action a specific number of times.','for step in range(2):\n    move_forward()','Count the steps to the portal; set Repeat to that number and place Move inside.'],
+ ['While loop','A while loop checks a condition before each repetition.','while not at_portal():\n    move_forward()','Choose Until “At portal” (or While “Not at portal”) and add Move inside.'],
+ ['Counter','A counter starts at zero and increases when something happens.','crystal_total = 0\ncrystal_total += 1','Set crystal_total to zero. Collect the four crystals and add 1 for each one.'],
+ ['Debugging','Loops shorten repeated moves. If checks help prevent collisions.','if path_ahead():\n    move_forward()','Read the maze carefully. Collect the crystal and reach the portal with a loop and an If.'],
+ ['Boss strategy','Read the Guardian’s state before every turn. Shield during an attack; strike when exposed.','if guardian_attacking():\n    shield()\nelse:\n    strike()\n    strike_count += 1','Set strike_count to 0. Repeat or While around an If/Else. Shield against an attack, strike when exposed, and increase the count after each successful strike.']
+];
+function mastery(){try{const a=JSON.parse(localStorage.getItem('pq_v08_mastered')||'[]');return Array.isArray(a)?a.filter(i=>Number.isInteger(i)&&i>=0&&i<=12):[]}catch(e){return []}}
+function setLearning(mode){if(busy||learningBusy)return;learningMode=mode;['learn','practice','challenge'].forEach(k=>$(k+'Mode').setAttribute('aria-selected',String(k===mode)));const [title,explain,example,practice]=guides[current];$('learnTitle').textContent=mode==='challenge'?'Independent challenge':mode==='practice'?'Build with guidance':title;
+ $('learnInstruction').textContent=mode==='challenge'?'Create your own program with no starter or hints. Clear the quest to earn a mastery star.':mode==='practice'?practice:explain;
+ $('learnCode').hidden=mode!=='learn';$('learnCode').textContent=example;
+ $('hintBtn').hidden=mode==='challenge';if(current===4)$('textTools').hidden=mode==='challenge';$('learnAction').textContent=mode==='learn'?'▶ Watch demo':mode==='practice'?'Load starter blocks':challengeReady?'Restart challenge':'Start blank challenge';
+ $('learnProgress').textContent=mode==='challenge'?(challengeReady?'Challenge started. Your successful spell will earn a mastery star.':'Start blank to qualify for a mastery star.'):mode==='practice'?'Loading a starter replaces the current workspace. You can edit and add blocks.':'The demo will not award XP or change your saved world.';
+ if(mode!=='challenge')challengeReady=false;
+}
+function starter(i){
+ const b=(type,fields={})=>Object.assign(offlineBlank(type),fields);
+ switch(i){
+ case 0:return [b('pq_move')];
+ case 1:return [b('pq_say',{value:'Good morning'})];
+ case 2:return [b('pq_calc',{left:2,right:3,operator:'ADD'})];
+ case 3:return [b('pq_name',{value:''})];
+ case 4:return [b('pq_ask',{value:'What is the secret word?'})];
+ case 5:return [b('controls_if',{cond:'pathSafe()',children:[]})];
+ case 6:return [b('pq_ifelse',{cond:'pathSafe()',children:[],otherwise:[]})];
+ case 7:return [b('controls_if',{cond:'pathSafe() && !atPortal()',children:[]})];
+ case 8:return [b('controls_repeat_ext',{times:2,children:[]})];
+ case 9:return [b('controls_whileUntil',{mode:'UNTIL',cond:'atPortal()',children:[]})];
+ case 10:return [b('pq_init_count')];
+ case 11:return [b('controls_if',{cond:'pathSafe()',children:[]})];
+ case 12:return [b('pq_boss_init'),b('controls_whileUntil',{mode:'WHILE',cond:'guardianAlive()',children:[]})];
+ }
+ return [];
+}
+function encodeCondition(cond){
+ if(cond==='pathSafe()')return {type:'pq_safe'};
+ if(cond==='atPortal()')return {type:'pq_exit'};
+ if(cond==='guardianAlive()')return {type:'pq_guardian_alive'};
+ if(cond==='guardianDanger()')return {type:'pq_guardian_danger'};
+ if(cond==='pathSafe() && !atPortal()')return {type:'logic_operation',fields:{OP:'AND'},inputs:{A:{block:{type:'pq_safe'}},B:{block:{type:'logic_negate',inputs:{BOOL:{block:{type:'pq_exit'}}}}}}}; // guided starter leaves second check to student
+ return {type:'logic_boolean',fields:{BOOL:'TRUE'}};
+}
+function blockState(list){
+ let first=null,prev=null;const num=NUM=>({type:'math_number',fields:{NUM}}),txt=TEXT=>({type:'text',fields:{TEXT}});
+ for(const b of list){const state={type:b.type};switch(b.type){
+  case 'pq_say':case 'pq_name':case 'pq_ask':state.inputs={[{pq_say:'TEXT',pq_name:'NAME',pq_ask:'WORD'}[b.type]]:{shadow:txt(b.value)}};break;
+  case 'pq_calc':state.inputs={VALUE:{block:{type:'math_arithmetic',fields:{OP:b.operator},inputs:{A:{shadow:num(b.left)},B:{shadow:num(b.right)}}}}};break;
+  case 'controls_repeat_ext':state.inputs={TIMES:{shadow:num(b.times)}};if(b.children.length)state.inputs.DO={block:blockState(b.children)};break;
+  case 'controls_whileUntil':state.fields={MODE:b.mode};state.inputs={BOOL:{block:encodeCondition(b.cond)}};if(b.children.length)state.inputs.DO={block:blockState(b.children)};break;
+  case 'pq_ifelse':state.fields={COND:b.cond};state.inputs={};if(b.children.length)state.inputs.DO0={block:blockState(b.children)};if(b.otherwise.length)state.inputs.ELSE={block:blockState(b.otherwise)};break;
+  case 'controls_if':state.inputs={IF0:{block:encodeCondition(b.cond)}};if(b.showElse||b.otherwise.length)state.extraState={hasElse:true};if(b.children.length)state.inputs.DO0={block:blockState(b.children)};if(b.otherwise.length)state.inputs.ELSE={block:blockState(b.otherwise)};break;
+ }
+ if(prev)prev.next={block:state};else first=state;prev=state;
+ }return first;
+}
+function loadStarter(){if(busy)return;challengeReady=false;const blocks=starter(current);if(offlineMode){offlineProgram=blocks;renderOffline()}else{workspace.clear();const first=blockState(blocks);if(first){first.x=50;first.y=50;Blockly.serialization.workspaces.load({blocks:{languageVersion:0,blocks:[first]}},workspace)}}updatePython();saveCurrentWorkspace();syncTextTools();syncMathTools();$('learnProgress').textContent='Starter loaded. Complete the missing instructions, then cast the spell.'}
+function blankChallenge(){if(busy)return;workspace.clear();challengeReady=true;if(!offlineMode)workspace.updateToolbox(toolbox(current));syncTextTools();syncMathTools();if(textQuestDetails[current])$('textEntry').value='';if(current===2){$('mathA').value='';$('mathB').value='';$('mathOp').value='ADD';showMathPreview()}updatePython();saveCurrentWorkspace();setLearning('challenge');$('learnProgress').textContent='Blank challenge started. Solve it independently.'}
+async function demo(){if(busy||learningBusy)return;if(window.innerWidth<=700)$('game').scrollIntoView({behavior:'smooth',block:'center'});learningBusy=true;busy=true;for(const id of ['runBtn','resetBtn','clearBtn','learnAction','returnHub'])$(id).disabled=true;reset();$('status').textContent='Watch the example spell. It does not change saved progress.';try{
+ switch(current){
+ case 0:await cmd('pq_move',null);await cmd('pq_move',null);break;
+ case 1:await cmd('pq_say','Good morning!');break;
+ case 2:await cmd('pq_calc',2*3);break;
+ case 3:await cmd('pq_name','Star');break;
+ case 4:await cmd('pq_ask','What is the secret word?');break;
+ case 5:if(pathSafe())await cmd('pq_move',null);break;
+ case 6:if(pathSafe())await cmd('pq_move',null);else await cmd('pq_right',null);break;
+ case 7:if(pathSafe()&&!atPortal())await cmd('pq_move',null);break;
+ case 8:for(let i=0;i<2;i++)await cmd('pq_move',null);break;
+ case 9:while(!atPortal()&&pathSafe())await cmd('pq_move',null);break;
+ case 10:await cmd('pq_init_count',null);await cmd('pq_move',null);await cmd('pq_count',null);break;
+ case 11:if(pathSafe())await cmd('pq_move',null);break;
+ case 12:await cmd('pq_boss_init',null);if(guardianDanger())await cmd('pq_shield',null);if(!guardianDanger()){await cmd('pq_strike',null);await cmd('pq_boss_increment',null)}break;
+ }
+ updateFeedback('Example complete. The demo does not earn XP or restore the world. Build your own spell when ready.');$('learnProgress').textContent='Demo finished. Try Practice or Challenge.';
+ }catch(e){updateFeedback('Demo stopped: '+e.message)}finally{busy=false;learningBusy=false;for(const id of ['runBtn','resetBtn','clearBtn','learnAction','returnHub'])$(id).disabled=false;$('status').textContent='Ready to try your own program.';draw()}}
+function branchActions(level){return level===12?[['pq_shield','Shield'],['pq_strike','Strike'],['pq_boss_increment','Count +1']]:[['pq_move','Move forward'],['pq_left','Turn left'],['pq_right','Turn right']]}
+function fillChoice(select,choices,empty){select.innerHTML='';if(empty){const opt=document.createElement('option');opt.value='';opt.textContent=empty;select.append(opt)}for(const [v,label] of choices){const opt=document.createElement('option');opt.value=v;opt.textContent=label;select.append(opt)}select.value=empty?'':choices[0]?.[0]||''}
+function updateDecisionBuilder(){const condition=$('decisionCondition').value,yes=$('decisionThen').value,no=$('decisionElse').value,actions=branchActions(current);const ready=decisionChoices(current).some(([v])=>v===condition)&&actions.some(([v])=>v===yes)&&actions.some(([v])=>v===no);$('addDecisionBtn').disabled=!ready||busy;$('decisionStatus').textContent=ready?'Ready to add your decision: true → '+actions.find(([v])=>v===yes)[1]+'; false → '+actions.find(([v])=>v===no)[1]+'.':'Select one action for THEN and one for ELSE.';return ready}
+function syncDecisionTools(){const active=current===6;$('decisionTools').hidden=!active;if(!active)return;fillChoice($('decisionCondition'),decisionChoices(current));fillChoice($('decisionThen'),branchActions(current),'Choose action');fillChoice($('decisionElse'),branchActions(current),'Choose action');updateDecisionBuilder()}
+function appendMainCommand(type,details={}){
+ if(current!==6||busy||!['pq_ifelse','pq_move','pq_left','pq_right'].includes(type))return false;
+ if(offlineMode){const block=offlineBlank(type);if(type==='pq_ifelse'){block.cond=details.cond;block.children=[offlineBlank(details.yes)];block.otherwise=[offlineBlank(details.no)]}offlineProgram.push(block);renderOffline();$('blocklyDiv').scrollTop=$('blocklyDiv').scrollHeight}
+ else {const roots=workspace.getTopBlocks(true).filter(b=>b.previousConnection),created=[];const make=(t)=>{const block=workspace.newBlock(t);created.push(block);block.initSvg();block.render();return block};let block;
+ try{block=make(type);if(type==='pq_ifelse'){block.setFieldValue(details.cond,'COND');const yes=make(details.yes),no=make(details.no);block.getInput('DO0').connection.connect(yes.previousConnection);block.getInput('ELSE').connection.connect(no.previousConnection)}let tail=roots[roots.length-1];while(tail?.getNextBlock())tail=tail.getNextBlock();if(tail?.nextConnection&&!tail.nextConnection.isConnected())tail.nextConnection.connect(block.previousConnection);else block.moveBy(65,65);block.render();Blockly.svgResize(workspace)}
+ catch(e){for(const b of created){try{if(!b.isDisposed?.()&&!b.getParent())b.dispose(false)}catch(err){}}$('decisionStatus').textContent='Could not insert the block. Try again or switch to Tap editor.';return false}}
+ updatePython();saveCurrentWorkspace();return true
+}
+function addDecision(){if(current!==6||busy||!updateDecisionBuilder())return;const c=$('decisionCondition').value,y=$('decisionThen').value,n=$('decisionElse').value;if(!appendMainCommand('pq_ifelse',{cond:c,yes:y,no:n}))return;$('decisionStatus').textContent='✓ IF / ELSE added. Tap movement buttons below to continue, or press RUN CODE to test.';toast('◇ IF / ELSE added!')}
+function quickMovement(type){if(!appendMainCommand(type))return;const label=branchActions(current).find(([v])=>v===type)?.[1]||type;$('decisionStatus').textContent='✓ '+label+' added to the end of your spell.'}
+function removeLastMain(){if(current!==6||busy)return;if(offlineMode){if(!offlineProgram.length){$('decisionStatus').textContent='There are no commands to remove.';return}offlineProgram.pop();renderOffline()}else{const roots=workspace.getTopBlocks(true).filter(b=>b.previousConnection);let tail=roots[roots.length-1];while(tail?.getNextBlock())tail=tail.getNextBlock();if(!tail){$('decisionStatus').textContent='There are no commands to remove.';return}tail.dispose(false);Blockly.svgResize(workspace)}updatePython();saveCurrentWorkspace();$('decisionStatus').textContent='Last command removed.'}
+function initLearning(){for(const id of ['decisionCondition','decisionThen','decisionElse'])$(id).onchange=updateDecisionBuilder;$('addDecisionBtn').onclick=addDecision;$('quickMoveForward').onclick=()=>quickMovement('pq_move');$('quickTurnLeft').onclick=()=>quickMovement('pq_left');$('quickTurnRight').onclick=()=>quickMovement('pq_right');$('undoDecisionCommand').onclick=removeLastMain;for(const m of ['learn','practice','challenge'])$(m+'Mode').onclick=()=>{if(busy)return;setLearning(m);if(!offlineMode)workspace.updateToolbox(toolbox(current))};$('learnAction').onclick=()=>learningMode==='learn'?demo():learningMode==='practice'?loadStarter():blankChallenge()}
+
+function drawSiteObject(c,x,y,i){
+ const activated=i===0?atPortal():i===1?said.trim().toLowerCase()==='hello':i===2?lastMath===12:i===3?!!variableStore.companion?.trim():normalizeAnswer(lastInput)==='forest';
+ if(activated){c.fillStyle='#e2d99b38';c.fillRect(x+2,y+2,56,56)}
+ if(i===0){rect(c,x+11,y+31,38,22,'#7e9273');rect(c,x+18,y+19,24,16,'#a8a98b');rect(c,x+23,y+7,14,15,activated?'#ffe08c':'#546f67');if(activated){rect(c,x+12,y+5,36,22,'#ffdd8f44');rect(c,x+26,y+10,8,9,'#fff6c4')}}
+ if(i===1){rect(c,x+9,y+6,42,45,'#836946');rect(c,x+13,y+10,34,35,'#caaa74');rect(c,x+22,y+18,16,19,activated?'#fce19b':'#686b61');rect(c,x+25,y+37,10,4,activated?'#ffecc1':'#3f5049');if(activated){rect(c,x+16,y+15,4,3,'#fff3bd');rect(c,x+42,y+15,4,3,'#fff3bd')}}
+ if(i===2){rect(c,x+5,y+20,50,30,'#775335');rect(c,x+6,y+19,48,8,'#cb9e63');for(let b=0;b<3;b++){rect(c,x+7+b*16,y+31,13,14,'#a97848');if(activated)for(let a=0;a<4;a++){rect(c,x+8+b*16+(a%2)*6,y+25+Math.floor(a/2)*5,5,5,'#ec9749')}}}
+ if(i===3){rect(c,x+9,y+11,42,41,'#7a654a');rect(c,x+13,y+13,16,29,'#eee0b2');rect(c,x+31,y+13,16,29,'#e0c79a');rect(c,x+29,y+14,2,32,'#75583f');if(activated){rect(c,x+16,y+19,12,2,'#6c9367');rect(c,x+16,y+25,10,2,'#6c9367');rect(c,x+34,y+19,10,2,'#6c9367');rect(c,x+34,y+25,8,2,'#6c9367')}}
+ if(i===4){rect(c,x+6,y+7,9,49,'#a1a184');rect(c,x+45,y+7,9,49,'#a1a184');rect(c,x+10,y+4,40,10,'#babb93');if(!activated){for(let z=18;z<45;z+=8)rect(c,x+z,y+12,4,40,'#515e59');rect(c,x+16,y+26,29,5,'#53635b')}else{rect(c,x+16,y+13,28,39,'#9fe19a33');rect(c,x+23,y+10,14,5,'#f8e1a0')}}
+ c.font='bold 10px system-ui';c.fillStyle=activated?'#fff4bd':'#d3d4b3';c.textAlign='center';c.fillText(activated?'RESTORED':'DORMANT',x+30,y+59);c.textAlign='left'
+}
+function drawRestoration(c,d){
+ const has=i=>d.includes(i),col=has(12)?'#f7e59c':'#dfbc6e';
+ // Darkness gradually lifts from the forest; restored lamps and landmarks remain bright.
+ if(d.length<13){c.fillStyle='rgba(12,25,32,'+(0.26*(1-d.length/13)).toFixed(2)+')';c.fillRect(0,0,640,416)}
+ function lamp(x,y,on){let a=x*32,b=y*32;rect(c,a+13,b+9,5,21,'#735b3e');rect(c,a+10,b+7,11,9,on?'#ffd276':'#6a6b60');if(on){rect(c,a+5,b+3,21,18,'#fbd67e29');rect(c,a+13,b+8,5,4,'#fff1ab')}}
+ lamp(3,2,has(0));lamp(6,4,has(1));lamp(4,10,has(3));
+ if(has(1)){makeSprite(c,'elder',6*32+5,3*32+5,1.05);rect(c,6*32+15,3*32-2,4,6,'#f6edb0')}
+ // Merchant market stall: each of three baskets visibly gains four apples.
+ let x=4*32,y=6*32;rect(c,x+2,y+12,27,17,'#7d5539');rect(c,x+2,y+10,27,6,'#ba8e55');
+ for(let b=0;b<3;b++){rect(c,x+3+b*9,y+17,8,9,'#a47443');if(has(2))for(let j=0;j<4;j++)rect(c,x+4+b*9+(j%2)*3,y+15+Math.floor(j/2)*3,3,3,'#e99b50')}
+ // A physical gate changes from barred to open.
+ x=7*32;y=9*32;rect(c,x-2,y-5,6,33,'#a28f74');rect(c,x+28,y-5,6,33,'#a28f74');rect(c,x-1,y-8,34,5,'#c5b28e');
+ if(!has(4)){for(let i=4;i<28;i+=7)rect(c,x+i,y-1,3,25,'#596459');rect(c,x+3,y+10,25,3,'#6c6b57')}else{rect(c,x+13,y-6,10,4,'#f6d783')}
+ // Broken ends are visible before repairs; walkability uses the same repair state.
+ for(let yy of [3,9])if(!bridgeOpen(9,yy)){rect(c,9*32,yy*32+6,10,22,'#99774b');rect(c,10*32+23,yy*32+6,9,22,'#99774b');rect(c,9*32+7,yy*32+10,7,3,'#d8a96a');rect(c,10*32+19,yy*32+21,8,3,'#d8a96a')}
+ // Restored outpost and rune circle
+ if(has(6)){lamp(13,7,true);makeSprite(c,'scout',13*32+5,7*32+8,1)}
+ x=15*32;y=10*32;c.beginPath();c.ellipse(x+16,y+18,25,13,0,0,Math.PI*2);c.strokeStyle=has(7)?'#e7c783':'#526958';c.lineWidth=3;c.stroke();c.lineWidth=1;
+ for(let i=0;i<4;i++)rect(c,x-7+i*15,y+20+(i%2)*5,6,5,has(7)?'#9bdca4':'#4f6757');
+ for(const [a,b] of [[16,9],[17,7],[17,6],[18,8]])lamp(a,b,has(8));
+ if(!has(9)){for(let i=0;i<5;i++){rect(c,(15+i%3)*32+(i*9%13),(4+i%3)*32+8,25,9,'#d7e2d22a')}}else{lamp(17,4,true)}
+ for(const [a,b] of [[13,3],[14,4],[15,3],[14,2]]){rect(c,a*32+12,b*32+22,8,6,'#607d74');rect(c,a*32+14,b*32+13,5,12,has(10)?'#a3f2d0':'#6a8c88');if(has(10))rect(c,a*32+10,b*32+10,13,20,'#70dfac20')}
+ // Heart Tree landmark with the final magical state.
+ x=18*32;y=2*32;if(has(12)){rect(c,x+1,y-10,32,37,'#e7dc8b36');rect(c,x+7,y-1,20,19,'#efde843b');for(let i=0;i<5;i++)rect(c,x+4+i*5,y+3+(i%2)*7,4,4,col);rect(c,x+13,y+10,7,9,'#fff5b7')}
+}
+
+function init(){if(typeof Blockly==='undefined'||localStorage.getItem('pq_v08_editor')==='tap'){initOffline();return}workspace=Blockly.inject('blocklyDiv',{toolbox:toolbox(0),trashcan:true,scrollbars:true,zoom:{controls:true,wheel:true,startScale:.85,minScale:.45,maxScale:1.5},grid:{spacing:20,length:2,colour:'#d0d9cf',snap:true}});workspace.addChangeListener(e=>{if(e.type===Blockly.Events.UI)return;try{updatePython();if(hasLoaded)saveCurrentWorkspace()}catch(err){$('preview').textContent='# Connect blocks to preview your spell'}});bindControls();bindStoryUI();loadQuest(0);window.addEventListener('resize',()=>Blockly.svgResize(workspace))}
+init();
+document.body.classList.remove('trial-open');
+initHub();initLearning();$('editorSwitch').textContent=typeof Blockly==='undefined'?'Tap editor · offline':offlineMode?'Switch to Blockly':'Switch to Tap editor';$('editorSwitch').disabled=typeof Blockly==='undefined';$('editorSwitch').onclick=()=>{if(busy||typeof Blockly==='undefined')return;saveCurrentWorkspace();localStorage.setItem('pq_v08_editor',offlineMode?'blockly':'tap');window.location.reload()};
+if(!localStorage.getItem('pq_v08_intro_seen')){setTimeout(()=>{try{showNarrative(true);localStorage.setItem('pq_v08_intro_seen','yes')}catch(e){}},450)}
+setInterval(()=>{if(!busy&&world&&hero){npcPulse++;draw()}},650);
+})();
+</script></body></html>
