@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Python Quest v0.8.2 — A World Saved by Code</title>
+<title>Python Quest v0.8.3 — A World Saved by Code</title>
 <script src="https://unpkg.com/blockly@11.2.2/blockly.min.js"></script>
 <style>
 :root{--bg:#101b19;--panel:#192a26;--line:#355548;--cream:#f5edcf;--muted:#a5bcae;--mint:#86e0a3;--gold:#ffd47e;--red:#ff958b}
@@ -192,11 +192,55 @@ body:not(.trial-open) #trialLayer{display:none}body.trial-open #hubLayer{display
 .offlineBranchButtons{display:flex;flex-wrap:wrap;gap:5px;padding:6px 0 2px}.offlineBranchButtons button{color:#243a2f;background:#f9fff5;border:1px solid #98b59b;font-weight:850;font-size:11px;min-height:36px;border-radius:7px;padding:6px 9px;touch-action:manipulation}
 .offlineBranchButtons button:active{background:#cceac5}.offlineRow .offlineAdd select{font-size:14px}.offlineRow.offlineDecision .offlineRowHead select{max-width:none;flex:1 1 100%;min-height:40px;font-size:15px}
 @media(max-width:700px){.decisionTools{padding:10px;gap:7px}.decisionTools select{font-size:16px}.decisionTools .decisionBtn{min-height:48px}.offlineNested{margin-left:7px;padding-left:5px}.offlineBranchButtons button{min-height:38px}.offlineRowHead button{min-width:28px;min-height:32px}}
+
+/* v0.8.3 — First Adventure: a simple welcome and a guided first mission. */
+body.welcome-open{overflow:hidden}
+body.welcome-open .app{visibility:hidden}
+#pqWelcome[hidden],#firstGuide[hidden]{display:none!important}
+#pqWelcome{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 80% 25%,#254b3b 0%,#142822 45%,#0c1917 88%);overflow:auto;color:#f6ebce;display:flex;align-items:center;min-height:0;overscroll-behavior:contain}
+.pqWelcomeInner{width:min(1180px,100%);margin:auto;padding:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(28px,5vw,64px);align-items:center}
+.pqWelcomeCopy{min-width:0}
+.pqWelcomeBrand{display:flex;gap:10px;align-items:center;font:800 12px/1.35 ui-monospace,monospace;letter-spacing:1.1px;color:#c1d6b6;margin-bottom:clamp(16px,4vw,36px)}
+.pqWelcomeRune{width:34px;height:34px;display:grid;place-items:center;border:2px solid #e5bb69;background:#273f2e;color:#ffe2a0;box-shadow:3px 3px 0 #0a1714;font-size:22px;flex:none}
+.pqWelcome h1{font-size:clamp(45px,6.4vw,88px);font-weight:950;letter-spacing:-.065em;line-height:.97;margin:0 0 13px;overflow-wrap:normal}
+.pqWelcome h1 span{display:block;color:#ffd18b}
+.pqWelcomeTag{font-size:clamp(16px,2.2vw,23px);color:#d6e6ce;margin:0 0 22px;font-weight:700;line-height:1.3}
+.pqWelcomeStory{color:#c2d6c5;font-size:clamp(15px,1.7vw,18px);line-height:1.65;margin:0 0 26px;max-width:490px}
+#startAdventure{appearance:none;border:2px solid #f9d58a;background:#f4ca77;color:#25291d;border-radius:10px;min-height:56px;padding:15px 23px;font-weight:950;font-size:16px;box-shadow:0 4px 0 #785d36,0 10px 26px #060d0b60;display:inline-flex;gap:14px;align-items:center;justify-content:center;text-align:center}
+#startAdventure:hover{background:#ffe6aa}#startAdventure:active{transform:translateY(2px);box-shadow:0 2px 0 #785d36}
+#startAdventure:disabled{opacity:.7;cursor:wait}.pqWelcomeMeta{font-size:12px;color:#b4c9b8;margin:16px 0 0;line-height:1.6}
+.pqWelcomeArt{margin:0;padding:10px;border:1px solid #55735c;border-radius:15px;background:#182c25;box-shadow:0 18px 50px #06140e80;min-width:0;overflow:hidden}
+.pqWelcomeArt canvas#welcomeMap{width:100%;height:auto;display:block;image-rendering:pixelated;border-radius:8px;background:#284a37}
+.pqArtCaption{display:flex;align-items:center;gap:12px;padding:12px 5px 4px;text-align:left}
+.pqArtCaption canvas{width:48px;height:48px;flex:none;border:1px solid #7c986d;border-radius:8px;image-rendering:pixelated;background:#284a37}
+.pqArtCaption strong{display:block;color:#f6d697;font-size:13px}.pqArtCaption small{display:block;color:#b9cdb8;font-size:12px;line-height:1.4}
+#firstGuide{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;background:#314c35;border-bottom:1px solid #7d9760;min-width:0}
+#firstGuide .firstGuideCopy{min-width:0}
+#firstGuideTitle{margin:0 0 3px;font-size:16px;color:#fff0c5;line-height:1.25}
+#firstGuideText{margin:0;font-size:13px;color:#e0edd7;line-height:1.45}
+#firstGuideAction{background:#f5cb7e;color:#25291d;min-height:47px;border:1px solid #fbe3a7;border-radius:8px;font-weight:900;padding:10px 14px;white-space:normal;flex:none}
+#firstGuideAction:disabled{opacity:.72;cursor:wait}
+#firstGuideAction:focus-visible{outline:3px solid #fff0c5;outline-offset:3px}
+.dPad.guide-highlight button{border-color:#edd38a}
+@media(max-width:760px){#pqWelcome{align-items:flex-start}.pqWelcomeInner{grid-template-columns:1fr;gap:22px;max-width:530px;padding:22px 18px 26px}.pqWelcomeBrand{margin-bottom:15px;font-size:11px}.pqWelcome h1{font-size:clamp(43px,10vw,64px);margin-bottom:8px}.pqWelcomeTag{font-size:17px;margin-bottom:14px}.pqWelcomeStory{font-size:15px;margin-bottom:17px}#startAdventure{display:flex;width:100%;min-height:54px;font-size:16px}.pqWelcomeMeta{margin-top:10px}.pqWelcomeArt{padding:7px}.pqWelcomeArt canvas#welcomeMap{max-height:200px;object-fit:cover;object-position:center}.pqArtCaption{padding:8px 4px 2px}.pqArtCaption canvas{width:37px;height:37px}.pqArtCaption small{font-size:11px}#firstGuide{align-items:stretch;flex-direction:column;padding:10px 12px;gap:8px}#firstGuideAction{width:100%;min-height:44px}#firstGuideTitle{font-size:15px}#firstGuideText{font-size:12px}}
+@media(max-height:660px) and (min-width:761px){.pqWelcomeInner{padding-top:22px;padding-bottom:22px}.pqWelcomeBrand{margin-bottom:18px}.pqWelcome h1{font-size:clamp(40px,5.5vw,68px)}}
+@media(prefers-reduced-motion:reduce){#startAdventure{transition:none}}
 </style></head>
-<body class="trial-open"><div class="app"><header class="top"><div><div class="eyebrow">PYTHERIA • WORLD 01</div><div class="brand">PYTHON <span>QUEST</span></div><div class="world">A world saved by code</div></div><div class="topstat"><div class="pill">✦ <b id="xp">0</b> XP &nbsp;·&nbsp; <span id="done">0</span>/13 quests</div><button id="topJournal" type="button">Journal</button></div></header><section id="hubLayer" aria-label="Explore Pytheria">
+<body class="trial-open welcome-open"><section id="pqWelcome" class="pqWelcome" aria-labelledby="welcomeTitle" tabindex="-1"><div class="pqWelcomeInner">
+<div class="pqWelcomeCopy">
+<div class="pqWelcomeBrand"><span class="pqWelcomeRune" aria-hidden="true">✦</span> PYTHERIA · WORLD 01</div>
+<h1 id="welcomeTitle">PYTHON <span>QUEST</span></h1>
+<p class="pqWelcomeTag">A World Saved by Code</p>
+<p class="pqWelcomeStory">A mysterious force has stolen the forest’s instructions. Help Lumi the fox restore its magic by solving puzzles with code. Your adventure begins with one simple command.</p>
+<button id="startAdventure" type="button" disabled><span id="startAdventureLabel">Begin your adventure</span><span aria-hidden="true">→</span></button>
+<p class="pqWelcomeMeta">Ages 7–12 · No coding experience required<br>12 learning quests + a guardian assessment</p>
+</div>
+<figure class="pqWelcomeArt"><canvas id="welcomeMap" width="640" height="416" role="img" aria-label="Pixel-art map of the Whispering Forest"></canvas><figcaption class="pqArtCaption"><canvas id="welcomeLumi" width="72" height="72" aria-hidden="true"></canvas><div><strong>Meet Lumi, your guide</strong><small>Explore the forest, discover its secrets, and change the world with code.</small></div></figcaption></figure>
+</div></section><div class="app" inert aria-hidden="true"><header class="top"><div><div class="eyebrow">PYTHERIA • WORLD 01</div><div class="brand">PYTHON <span>QUEST</span></div><div class="world">A world saved by code</div></div><div class="topstat"><div class="pill">✦ <b id="xp">0</b> XP &nbsp;·&nbsp; <span id="done">0</span>/13 quests</div><button id="topJournal" type="button">Journal</button></div></header><section id="hubLayer" aria-label="Explore Pytheria">
   <div class="hubShell">
     <div class="worldFrame">
       <div class="mapHeader"><div><h1>The Whispering Forest</h1><p id="zoneText">Explore the village and meet Lumi.</p></div><div class="mapTag" id="areaTag">GREENWOOD VILLAGE</div></div>
+      <section id="firstGuide" hidden aria-labelledby="firstGuideTitle"><div class="firstGuideCopy" role="status" aria-live="polite"><h2 id="firstGuideTitle">Your first mission: meet Lumi</h2><p id="firstGuideText">Try moving with the arrows, or tap a path on the map. Need help? Let Lumi guide you.</p></div><button type="button" id="firstGuideAction">Guide me to Lumi →</button></section>
       <div class="worldCanvasWrap"><canvas class="worldCanvas" id="overworld" width="640" height="416" aria-label="Explorable forest map. Tap a location to walk or use the direction buttons." tabindex="0"></canvas></div>
       <div class="worldControls">
         <div class="controlHint"><strong id="nearText">Your adventure begins here.</strong>Tap a destination or use the arrow keys and controls. Find the glowing quest marker.</div>
@@ -230,7 +274,7 @@ body:not(.trial-open) #trialLayer{display:none}body.trial-open #hubLayer{display
 <output id="textApplyStatus" class="text-success" role="status" aria-live="polite"></output>
 </div><div class="mathtools" id="mathTools" hidden><div class="mathheading">🔢 MATH INPUT — build a calculation</div><label for="mathA">First number<input type="text" inputmode="decimal" pattern="[-+]?[0-9]*[.,]?[0-9]+" autocomplete="off" id="mathA" value="3" aria-describedby="mathResult"></label><label for="mathOp">Operator<select id="mathOp" aria-label="Math operator"><option value="ADD">+ Add</option><option value="MINUS">− Subtract</option><option value="MULTIPLY" selected>× Multiply</option><option value="DIVIDE">÷ Divide</option></select></label><label for="mathB">Second number<input type="text" inputmode="decimal" pattern="[-+]?[0-9]*[.,]?[0-9]+" autocomplete="off" id="mathB" value="4"></label><output class="mathresult" id="mathResult" aria-live="polite">3 × 4 = 12</output><button type="button" class="btn accent" id="applyMathBtn">✓ Apply to Blockly</button><output id="mathApplyStatus" class="math-apply-status" role="status" aria-live="polite"></output><small>Quest 3: enter <b>3</b>, choose <b>× Multiply</b>, and enter <b>4</b>. Tap Apply, then press RUN CODE. Numbers are saved inside real Blockly blocks.</small></div><div class="actions"><button class="btn primary" id="runBtn">▶ RUN CODE</button><button class="btn secondary" id="resetBtn">↺ Reset world</button><button class="btn secondary" id="clearBtn">⌫ Clear blocks</button><button class="btn accent" id="nextBtn">Next quest →</button></div><div class="status" id="status">Connect blocks, then RUN CODE. On mobile, use Edit math or text helper to edit your blocks.</div></section>
 <section class="panel gamepanel"><div class="panelhead"><div><h2>Current location</h2><small>Cast spells to change this place</small></div><button id="introBtn" class="sceneBtn" type="button" hidden>Prologue</button><button id="editSpell" class="sceneBtn" type="button">Edit spell ↓</button></div><div class="gamearea"><div class="stats"><span id="mapName">Forest Clearing</span><span id="counter">💎 0/0</span></div><section class="gateAnswerPanel" id="gateAnswerPanel" hidden aria-labelledby="answerTitle"><h3 id="answerTitle">🔐 The Listening Gate</h3><p id="answerContext">The spell is waiting for your answer.</p><p id="answerQuestion" class="gateQuestion">What is the secret word?</p><form id="answerForm" novalidate><label for="playerAnswer" id="answerLabel">Enter the secret word</label><input id="playerAnswer" aria-label="Your answer" type="text" inputmode="text" enterkeyhint="go" placeholder="Type your answer" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="gateActions"><button type="button" id="submitAnswer" class="btn primary">Unlock Gate →</button><button type="button" id="cancelAnswer" class="btn secondary">Cancel</button></div><output class="gateStatus" id="answerStatus" role="status" aria-live="polite"></output></form></section><section class="sensorPanel" id="sensorPanel" hidden><div class="sensorLine"><span id="facingLabel">Facing east</span><strong id="pathLabel">Ahead: clear</strong></div><output id="decisionTrace" role="status" aria-live="polite">When a decision runs, the chosen branch appears here.</output></section><div class="bossHud" id="bossHud" hidden><div><span id="heroHPLabel">Hero · 3/3</span><div class="bossHpTrack heroHp"><div id="heroHPBar" style="width:100%"></div></div></div><div><span id="bossHPLabel">Guardian · 3/3</span><div class="bossHpTrack"><div id="bossHPBar" style="width:100%"></div></div></div><div class="bossState danger" id="bossStatus"><b id="bossStatusTitle">Incoming attack</b><span id="bossStatusText"></span></div></div>
-<div class="mapframe"><canvas id="game" width="480" height="480" aria-label="RPG map with player, companions and interactive quest characters" title="Tap a character to talk"></canvas></div><div class="spriteLegend"><span>🧙 Hero &nbsp; 🦊 Lumi &nbsp; 💬 Quest NPC</span><span>Tap an NPC to talk</span></div><div class="characterCard" id="npcCard"><div class="portraitFrame"><canvas id="npcPortrait" width="72" height="72" aria-label="Quest character portrait"></canvas></div><div><div class="characterTop"><div><div class="charTitle" id="npcRole">YOUR GUIDE</div><strong id="npcName">Lumi the Fox</strong></div><button class="talkBtn" type="button" id="talkBtn">💬 Talk</button></div><div class="dialogueLine" id="npcDialogue" aria-live="polite">Welcome, adventurer!</div></div></div><div class="npcHelper">Characters change with each quest. Talking gives story and hints; Blockly commands still complete the mission.</div><div class="callout"><strong>📜 Quest feedback</strong><div id="feedback">Meet your guide, Lumi the fox. Build your first program!</div></div><section id="questCompleteActions" class="questCompleteActions" hidden aria-live="polite"><strong id="completeActionTitle">Quest cleared!</strong><p id="completeActionText"></p><div class="gateActions"><button type="button" class="btn primary" id="completeReturnBtn">Return to forest →</button><button type="button" class="btn secondary" id="completeRewardBtn">View reward</button></div></section><div><div class="console-heading">🐍 LIVE PYTHON PREVIEW</div><div class="mentor-note">Python syntax for comparison; the game executes the visual instructions.</div><pre class="codepreview" id="preview"># Drag blocks to begin...</pre></div><div style="font-size:11px;font-weight:850">📟 ADVENTURE LOG</div><div class="log" id="log">Ready for adventure.</div></div><div class="siteEffects"><strong>World impact</strong><span id="siteImpact"></span></div><div class="progresswrap"><div class="progresslabel"><span>Forest restoration</span><span id="pct">0%</span></div><div class="progress"><div id="progressBar" style="width:0%"></div></div></div></section></div><div class="footer">Python Quest v0.8.2 · 12 lessons + Guardian assessment · Progress saved on this device</div></div></div><div id="toast" class="toast" role="status"></div>
+<div class="mapframe"><canvas id="game" width="480" height="480" aria-label="RPG map with player, companions and interactive quest characters" title="Tap a character to talk"></canvas></div><div class="spriteLegend"><span>🧙 Hero &nbsp; 🦊 Lumi &nbsp; 💬 Quest NPC</span><span>Tap an NPC to talk</span></div><div class="characterCard" id="npcCard"><div class="portraitFrame"><canvas id="npcPortrait" width="72" height="72" aria-label="Quest character portrait"></canvas></div><div><div class="characterTop"><div><div class="charTitle" id="npcRole">YOUR GUIDE</div><strong id="npcName">Lumi the Fox</strong></div><button class="talkBtn" type="button" id="talkBtn">💬 Talk</button></div><div class="dialogueLine" id="npcDialogue" aria-live="polite">Welcome, adventurer!</div></div></div><div class="npcHelper">Characters change with each quest. Talking gives story and hints; Blockly commands still complete the mission.</div><div class="callout"><strong>📜 Quest feedback</strong><div id="feedback">Meet your guide, Lumi the fox. Build your first program!</div></div><section id="questCompleteActions" class="questCompleteActions" hidden aria-live="polite"><strong id="completeActionTitle">Quest cleared!</strong><p id="completeActionText"></p><div class="gateActions"><button type="button" class="btn primary" id="completeReturnBtn">Return to forest →</button><button type="button" class="btn secondary" id="completeRewardBtn">View reward</button></div></section><div><div class="console-heading">🐍 LIVE PYTHON PREVIEW</div><div class="mentor-note">Python syntax for comparison; the game executes the visual instructions.</div><pre class="codepreview" id="preview"># Drag blocks to begin...</pre></div><div style="font-size:11px;font-weight:850">📟 ADVENTURE LOG</div><div class="log" id="log">Ready for adventure.</div></div><div class="siteEffects"><strong>World impact</strong><span id="siteImpact"></span></div><div class="progresswrap"><div class="progresslabel"><span>Forest restoration</span><span id="pct">0%</span></div><div class="progress"><div id="progressBar" style="width:0%"></div></div></div></section></div><div class="footer">Python Quest v0.8.3 · 12 lessons + Guardian assessment · Progress saved on this device</div></div></div><div id="toast" class="toast" role="status"></div>
 <dialog id="storyDialog" class="narrativeModal"><div class="largeEmoji" id="narrEmoji">🌲</div><div class="eyebrow" id="narrChapter">PROLOGUE</div><h2 id="narrTitle">The Night the Forest Forgot</h2><p id="narrText"></p><div class="modalButtons"><button class="btn primary" id="closeNarr">Enter the forest →</button></div></dialog><dialog id="victoryDialog" class="narrativeModal"><div class="largeEmoji">✨</div><div class="eyebrow" id="victoryBonus">MISSION ACCOMPLISHED · +100 XP</div><h2 id="victoryTitle">Quest cleared</h2><p id="victoryText"></p><div class="worldChange"><canvas id="victoryWorld" width="192" height="144" aria-label="View of the restored world location"></canvas><small id="worldImpact"></small></div><div class="modalButtons"><button class="btn secondary" id="stayBtn">Keep exploring</button><button class="btn accent" id="victoryNextBtn">Next quest →</button></div></dialog>
 <script>
 (()=>{
@@ -808,7 +852,7 @@ function unlocked(i){return i<=available()||completed().includes(i)}
 function saveHub(){try{localStorage.setItem(hubKey,JSON.stringify(hs))}catch(e){}}
 function stopWalk(){if(walker)clearInterval(walker);walker=null;route=[];routeEnd=null}
 function nearest(){let near=-1,best=2;places.forEach((p,i)=>{let d=Math.abs(hs.x-p[0])+Math.abs(hs.y-p[1]);if(d<best){near=i;best=d}});return near}
-function stepHub(dir){if(document.body.classList.contains('trial-open')||$('npcDialog').open||$('journalDialog').open||$('storyDialog').open)return false;let dx=[0,1,0,-1][dir],dy=[-1,0,1,0][dir];hs.dir=dir;if(walkable(hs.x+dx,hs.y+dy)){hs.x+=dx;hs.y+=dy;saveHub();drawHub();updateNear();return true}drawHub();return false}
+function stepHub(dir){if(document.body.classList.contains('welcome-open')||document.body.classList.contains('trial-open')||$('npcDialog').open||$('journalDialog').open||$('storyDialog').open)return false;let dx=[0,1,0,-1][dir],dy=[-1,0,1,0][dir];hs.dir=dir;if(walkable(hs.x+dx,hs.y+dy)){hs.x+=dx;hs.y+=dy;saveHub();drawHub();updateNear();onFirstGuideMove();return true}drawHub();return false}
 function pathTo(tx,ty){if(!walkable(tx,ty))return null;let q=[[hs.x,hs.y,[]]],seen=new Set([key(hs.x,hs.y)]);while(q.length){let [x,y,p]=q.shift();if(x===tx&&y===ty)return p;for(let d=0;d<4;d++){const nx=x+[0,1,0,-1][d],ny=y+[-1,0,1,0][d],k=key(nx,ny);if(walkable(nx,ny)&&!seen.has(k)){seen.add(k);q.push([nx,ny,[...p,d]])}}}return null}
 function pathWalk(tx,ty,onFinish=null){stopWalk();let p=pathTo(tx,ty);if(!p){toast('That area is blocked. Try a path or bridge.');return}route=p;routeEnd={x:tx,y:ty};if(!route.length){routeEnd=null;if(onFinish)onFinish();drawHub();return}walker=setInterval(()=>{const dir=route.shift();if(typeof dir==='number'&&!stepHub(dir)){stopWalk();return}if(!route.length){clearInterval(walker);walker=null;routeEnd=null;drawHub();if(onFinish)onFinish()}},115);drawHub()}
 function approach(i){if(i<0||i>12)return;const [x,y]=places[i];if(Math.abs(hs.x-x)+Math.abs(hs.y-y)<=1){openNPC(i);return}let options=[[x-1,y],[x+1,y],[x,y-1],[x,y+1],[x,y]].map(p=>({p,route:pathTo(...p)})).filter(o=>o.route!==null).sort((a,b)=>a.route.length-b.route.length);if(!options.length){toast('There is no path there.');return}pathWalk(...options[0].p,()=>openNPC(i))}
@@ -844,12 +888,12 @@ function refreshHub(){const done=completed(),next=available(),cleared=next===13,
  let rank=rankCutoffs.reduce((r,n,i)=>xp>=n?i:r,0);$('hubRank').textContent=levelNames[rank];$('hubNextRank').textContent=rank===4?'Maximum rank':'Next rank: '+rankCutoffs[rank+1]+' XP';$('inventory').innerHTML=runeIcons.map((r,i)=>'<div class="rune '+(done.includes(i)?'on':'')+'" title="'+(done.includes(i)?names[i]+' rune':'Locked rune')+'">'+(done.includes(i)?r:'·')+'</div>').join('');$('inventoryText').textContent=done.length?('You recovered '+done.length+' of 13 forest runes.'):'Restore the forest to earn your first rune.';
  syncStats();updateNear();drawHub();
 }
-function openNPC(i){if(document.body.classList.contains('trial-open'))return;stopWalk();selectedPlace=i;const d=completed(),allow=unlocked(i);paintPortrait($('dialogPortrait'),i);$('questDialogLocation').textContent=places[i][2];$('questDialogPerson').textContent=questNPCs[i].name;$('questDialogTitle').textContent=names[i];$('questDialogStory').textContent=d.includes(i)?questNPCs[i].win:allow?story[i]:'“The next part of the path is still sealed. First, find '+questNPCs[available()].name+'.”';$('questDialogObjective').textContent=allow?objectives[i]:'Complete the earlier quest to unlock this place.';$('acceptQuest').textContent=d.includes(i)?'Replay quest →':'Accept quest →';$('acceptQuest').disabled=!allow;$('closeNPC').textContent=allow?'Not yet':'Keep exploring';$('npcDialog').showModal()}
-function enterTrial(i){if(!unlocked(i)||busy)return;stopWalk();if($('npcDialog').open)$('npcDialog').close();if($('journalDialog').open)$('journalDialog').close();document.body.classList.add('trial-open');$('arenaName').textContent=names[i];swapEditor('blocks');loadQuest(i);window.scrollTo(0,0);if(!offlineMode)requestAnimationFrame(()=>Blockly.svgResize(workspace))}
+function openNPC(i){if(document.body.classList.contains('trial-open'))return;stopWalk();selectedPlace=i;const d=completed(),allow=unlocked(i);paintPortrait($('dialogPortrait'),i);$('questDialogLocation').textContent=places[i][2];$('questDialogPerson').textContent=questNPCs[i].name;$('questDialogTitle').textContent=names[i];$('questDialogStory').textContent=d.includes(i)?questNPCs[i].win:allow?story[i]:'“The next part of the path is still sealed. First, find '+questNPCs[available()].name+'.”';$('questDialogObjective').textContent=allow?objectives[i]:'Complete the earlier quest to unlock this place.';$('acceptQuest').textContent=d.includes(i)?'Replay quest →':i===0&&firstGuideActive?'Start quest 1 →':'Accept quest →';$('acceptQuest').disabled=!allow;$('closeNPC').textContent=allow?'Not yet':'Keep exploring';$('npcDialog').showModal()}
+function enterTrial(i){if(!unlocked(i)||busy)return;if(i===0)finishFirstGuide();stopWalk();if($('npcDialog').open)$('npcDialog').close();if($('journalDialog').open)$('journalDialog').close();document.body.classList.add('trial-open');$('arenaName').textContent=names[i];swapEditor('blocks');loadQuest(i);window.scrollTo(0,0);if(!offlineMode)requestAnimationFrame(()=>Blockly.svgResize(workspace))}
 function returnToHub(){if(busy)return;saveCurrentWorkspace();document.body.classList.remove('trial-open');refreshHub();window.scrollTo(0,0)}
 function showJournal(){stopWalk();const n=available(),d=completed();const container=$('journalEntries');container.innerHTML='';names.forEach((title,i)=>{const el=document.createElement('div');el.className='journalEntry'+(!unlocked(i)?' locked':'');const sign=document.createElement('strong');sign.textContent=d.includes(i)?'✓':String(i+1).padStart(2,'0');let info=document.createElement('div'),heading=document.createElement('strong'),sub=document.createElement('small');heading.textContent=title+(mastery().includes(i)?' ★':'');sub.textContent=places[i][2]+' · '+topics[i];info.append(heading,sub);let button=document.createElement('button');button.className='gameButton';button.textContent=d.includes(i)?'Replay':i===n?'Find':'Locked';button.disabled=!unlocked(i);button.onclick=()=>{$('journalDialog').close();if(document.body.classList.contains('trial-open'))returnToHub();approach(i)};el.append(sign,info,button);container.append(el)});$('journalDialog').showModal()}
 function initHub(){refreshHub();$('overworld').addEventListener('click',e=>{const bounds=e.currentTarget.getBoundingClientRect();const x=Math.floor((e.clientX-bounds.left)*HW/bounds.width),y=Math.floor((e.clientY-bounds.top)*HH/bounds.height);const i=places.findIndex(p=>p[0]===x&&p[1]===y);if(i>=0)approach(i);else pathWalk(x,y)});for(const button of document.querySelectorAll('.dPad button'))button.onclick=()=>{stopWalk();stepHub(Number(button.dataset.dir))};
- document.addEventListener('keydown',e=>{if(document.body.classList.contains('trial-open')||document.querySelector('dialog[open]')||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;const d={ArrowUp:0,w:0,ArrowRight:1,d:1,ArrowDown:2,s:2,ArrowLeft:3,a:3}[e.key];if(d!==undefined){e.preventDefault();stopWalk();stepHub(d)}if(e.key==='Enter'||e.key===' '){if(document.activeElement?.tagName==='BUTTON')return;e.preventDefault();let i=nearest();if(i>=0)openNPC(i)}});
+ document.addEventListener('keydown',e=>{if(document.body.classList.contains('welcome-open')||document.body.classList.contains('trial-open')||document.querySelector('dialog[open]')||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;const d={ArrowUp:0,w:0,ArrowRight:1,d:1,ArrowDown:2,s:2,ArrowLeft:3,a:3}[e.key];if(d!==undefined){e.preventDefault();stopWalk();stepHub(d)}if(e.key==='Enter'||e.key===' '){if(document.activeElement?.tagName==='BUTTON')return;e.preventDefault();let i=nearest();if(i>=0)openNPC(i)}});
  $('interact').onclick=()=>{let i=nearest();if(i>=0)openNPC(i)};$('acceptQuest').onclick=()=>enterTrial(selectedPlace);$('closeNPC').onclick=()=>$('npcDialog').close();$('journalBtn').onclick=showJournal;$('topJournal').onclick=showJournal;$('closeJournal').onclick=()=>$('journalDialog').close();$('returnHub').onclick=returnToHub;$('completeReturnBtn').onclick=()=>{if(!busy)returnToHub()};$('completeRewardBtn').onclick=()=>{if(!busy){try{$('victoryDialog').showModal()}catch(e){toast('Quest cleared. Your reward is saved.')}}};$('jumpEditor').onclick=()=>$('editorAnchor').scrollIntoView({behavior:'smooth',block:'start'});$('editSpell').onclick=()=>$('editorAnchor').scrollIntoView({behavior:'smooth',block:'start'});
  // Rewards return the player to the overworld, not directly to a menu of tests.
  $('victoryNextBtn').onclick=()=>{$('victoryDialog').close();returnToHub()};$('stayBtn').onclick=()=>$('victoryDialog').close();
@@ -1041,11 +1085,66 @@ function drawRestoration(c,d){
  x=18*32;y=2*32;if(has(12)){rect(c,x+1,y-10,32,37,'#e7dc8b36');rect(c,x+7,y-1,20,19,'#efde843b');for(let i=0;i<5;i++)rect(c,x+4+i*5,y+3+(i%2)*7,4,4,col);rect(c,x+13,y+10,7,9,'#fff5b7')}
 }
 
+
+// First-run experience. Keep all pq_v08 progress/workspace storage keys intact.
+const firstGuideKey='pq_v083_first_guide_done';
+let firstGuideActive=false, firstGuideMoved=false, firstGuideWalking=false, startRequested=false;
+function savedFlag(k){try{return localStorage.getItem(k)==='yes'}catch(e){return false}}
+function rememberFlag(k){try{localStorage.setItem(k,'yes')}catch(e){}}
+function updateGuideUI(){
+ const guide=$('firstGuide'),action=$('firstGuideAction');
+ guide.hidden=!firstGuideActive;
+ document.querySelector('.dPad')?.classList.toggle('guide-highlight',firstGuideActive&&!firstGuideMoved);
+ if(!firstGuideActive)return;
+ $('firstGuideTitle').textContent=firstGuideMoved?'Great! Now meet Lumi.':'Your first mission: meet Lumi';
+ $('firstGuideText').textContent=firstGuideMoved?'Follow the glowing quest marker, or use the button for a guided walk. Talk to Lumi to begin Quest 1.':'Try moving with the arrow buttons, arrow keys, or by tapping a path. You can also take a guided walk straight to Lumi.';
+ action.textContent=firstGuideMoved?'Walk to Lumi →':'Guide me to Lumi →';
+ action.disabled=false; // allow a guided walk to be restarted if a manual move stops it
+}
+function startFirstGuide(){
+ if(completed().includes(0)||savedFlag(firstGuideKey))return;
+ firstGuideActive=true;firstGuideMoved=false;firstGuideWalking=false;updateGuideUI();
+}
+function onFirstGuideMove(){
+ if(!firstGuideActive||firstGuideMoved)return;
+ firstGuideMoved=true;updateGuideUI();
+}
+function finishFirstGuide(){
+ firstGuideActive=false;firstGuideWalking=false;rememberFlag(firstGuideKey);updateGuideUI();
+}
+function guideWalk(){
+ if(!firstGuideActive)return;
+ firstGuideMoved=true;firstGuideWalking=true;updateGuideUI();
+ approach(0);
+}
+function initWelcome(){
+ const app=document.querySelector('.app');
+ const welcome=$('pqWelcome'),button=$('startAdventure'),label=$('startAdventureLabel');
+ // Reuse the game's own artwork; no separate network assets or video are required.
+ $('welcomeMap').getContext('2d').drawImage($('overworld'),0,0);
+ paintPortrait($('welcomeLumi'),0);
+ const isReturning=completed().length>0||savedFlag('pq_v08_intro_seen')||savedFlag(firstGuideKey);
+ label.textContent=isReturning?'Continue your adventure':'Begin your adventure';
+ button.disabled=false;
+ $('firstGuideAction').addEventListener('click',guideWalk);
+ $('npcDialog').addEventListener('close',()=>{if(firstGuideActive){firstGuideWalking=false;updateGuideUI()}});
+ // Clear the walking message when manual controls interrupt the guided route.
+ for(const el of document.querySelectorAll('.dPad button, #overworld'))el.addEventListener('click',()=>{if(firstGuideActive&&firstGuideWalking&&!walker){firstGuideWalking=false;updateGuideUI()}});
+ $('storyDialog').addEventListener('close',()=>{if(startRequested){startRequested=false;rememberFlag('pq_v08_intro_seen');startFirstGuide();if(firstGuideActive)$('firstGuideAction').focus({preventScroll:true});else $('findQuest').focus({preventScroll:true})}});
+ button.addEventListener('click',()=>{
+   if(welcome.hidden)return;
+   welcome.hidden=true;document.body.classList.remove('welcome-open');
+   app.inert=false;app.removeAttribute('aria-hidden');window.scrollTo(0,0);
+   if(!savedFlag('pq_v08_intro_seen')&&completed().length===0){startRequested=true;try{showNarrative(true)}catch(e){startRequested=false;rememberFlag('pq_v08_intro_seen');startFirstGuide()}}
+   else{startFirstGuide();if(firstGuideActive)$('firstGuideAction').focus({preventScroll:true});else $('findQuest').focus({preventScroll:true})}
+ });
+}
+
 function init(){if(typeof Blockly==='undefined'||localStorage.getItem('pq_v08_editor')==='tap'){initOffline();return}workspace=Blockly.inject('blocklyDiv',{toolbox:toolbox(0),trashcan:true,scrollbars:true,zoom:{controls:true,wheel:true,startScale:.85,minScale:.45,maxScale:1.5},grid:{spacing:20,length:2,colour:'#d0d9cf',snap:true}});workspace.addChangeListener(e=>{if(e.type===Blockly.Events.UI)return;try{updatePython();if(hasLoaded)saveCurrentWorkspace()}catch(err){$('preview').textContent='# Connect blocks to preview your spell'}});bindControls();bindStoryUI();loadQuest(0);window.addEventListener('resize',()=>Blockly.svgResize(workspace))}
 init();
 document.body.classList.remove('trial-open');
 initHub();initLearning();$('editorSwitch').textContent=typeof Blockly==='undefined'?'Tap editor · offline':offlineMode?'Switch to Blockly':'Switch to Tap editor';$('editorSwitch').disabled=typeof Blockly==='undefined';$('editorSwitch').onclick=()=>{if(busy||typeof Blockly==='undefined')return;saveCurrentWorkspace();localStorage.setItem('pq_v08_editor',offlineMode?'blockly':'tap');window.location.reload()};
-if(!localStorage.getItem('pq_v08_intro_seen')){setTimeout(()=>{try{showNarrative(true);localStorage.setItem('pq_v08_intro_seen','yes')}catch(e){}},450)}
+initWelcome();
 setInterval(()=>{if(!busy&&world&&hero){npcPulse++;draw()}},650);
 })();
 </script></body></html>
