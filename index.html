@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Python Quest v0.8.3 — A World Saved by Code</title>
+<title>Python Quest v0.8.5 — A World Saved by Code</title>
 <script src="https://unpkg.com/blockly@11.2.2/blockly.min.js"></script>
 <style>
 :root{--bg:#101b19;--panel:#192a26;--line:#355548;--cream:#f5edcf;--muted:#a5bcae;--mint:#86e0a3;--gold:#ffd47e;--red:#ff958b}
@@ -225,6 +225,47 @@ body.welcome-open .app{visibility:hidden}
 @media(max-width:760px){#pqWelcome{align-items:flex-start}.pqWelcomeInner{grid-template-columns:1fr;gap:22px;max-width:530px;padding:22px 18px 26px}.pqWelcomeBrand{margin-bottom:15px;font-size:11px}.pqWelcome h1{font-size:clamp(43px,10vw,64px);margin-bottom:8px}.pqWelcomeTag{font-size:17px;margin-bottom:14px}.pqWelcomeStory{font-size:15px;margin-bottom:17px}#startAdventure{display:flex;width:100%;min-height:54px;font-size:16px}.pqWelcomeMeta{margin-top:10px}.pqWelcomeArt{padding:7px}.pqWelcomeArt canvas#welcomeMap{max-height:200px;object-fit:cover;object-position:center}.pqArtCaption{padding:8px 4px 2px}.pqArtCaption canvas{width:37px;height:37px}.pqArtCaption small{font-size:11px}#firstGuide{align-items:stretch;flex-direction:column;padding:10px 12px;gap:8px}#firstGuideAction{width:100%;min-height:44px}#firstGuideTitle{font-size:15px}#firstGuideText{font-size:12px}}
 @media(max-height:660px) and (min-width:761px){.pqWelcomeInner{padding-top:22px;padding-bottom:22px}.pqWelcomeBrand{margin-bottom:18px}.pqWelcome h1{font-size:clamp(40px,5.5vw,68px)}}
 @media(prefers-reduced-motion:reduce){#startAdventure{transition:none}}
+
+/* v0.8.4 — Onboarding & Clarity: mobile-friendly, accessible native FAQ. */
+#pqWelcome{display:block;overflow-y:auto;overflow-x:hidden}
+.pqWelcomeInner{margin:0 auto}
+.pqFaqLink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;color:#ffdc9a;font-size:14px;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.pqFaqLink:hover{color:#fff1cb}
+.pqFaqLink:focus-visible,.pqFaq summary:focus-visible{outline:3px solid #f4ca77;outline-offset:3px;border-radius:8px}
+.pqFaq{grid-column:1/-1;justify-self:center;width:100%;max-width:790px;min-width:0;border-top:1px solid #55735c;padding-top:clamp(20px,3vw,36px);scroll-margin-top:20px}
+.pqFaq h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.025em;line-height:1.2;color:#f6ebce;margin:0 0 18px}
+.pqFaq details{background:#1a3029;border:1px solid #45634f;border-radius:10px;margin:0 0 9px;overflow:visible}
+.pqFaq details[open]{background:#233b31;border-color:#799268}
+.pqFaq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;cursor:pointer;padding:13px 16px;color:#f6ebce;font-weight:800;font-size:15px;line-height:1.4;list-style:none;touch-action:manipulation}
+.pqFaq summary::-webkit-details-marker{display:none}
+.pqFaq summary::after{content:'';display:block;width:8px;height:8px;flex:none;border:solid #f4ca77;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:3px;margin-bottom:4px}
+.pqFaq details[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}
+.pqFaq details p{color:#c7dbc9;font-size:15px;line-height:1.65;margin:0;padding:0 16px 15px;overflow-wrap:anywhere}
+@media(max-width:760px){.pqFaq{padding-top:20px}.pqFaq h2{font-size:25px;margin-bottom:14px}.pqFaq summary{min-height:52px;padding:13px 14px}.pqFaq details p{padding:0 14px 14px}.pqFaqLink{margin-top:4px}}
+
+/* v0.8.5: three independent, responsive FAQ demonstrations. */
+.pqDemo{margin:0 14px 14px;border:1px solid #62806a;border-radius:10px;background:#142721;color:#f6ebce;overflow:hidden}
+.pqDemoVisual{padding:8px;background:#12241f}
+.pqDemo canvas{display:block;max-width:100%;width:100%;height:auto;image-rendering:pixelated;border-radius:6px;margin:0 auto}
+#faqExploreCanvas,#faqRunCanvas{max-width:480px}
+.pqDemoBottom{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #395744}
+.pqDemoStatus{flex:1;min-width:130px;color:#e9e7ce;font-size:13px;line-height:1.45;font-weight:750}
+.pqDemoButton{padding:8px 12px;min-height:44px;color:#f7dda0;border:1px solid #789268;border-radius:7px;background:#263f30;font-weight:800;font-size:12px;cursor:pointer;white-space:normal}
+.pqDemoButton:hover{background:#395743}
+.pqDemoCaption{border-top:1px solid #395744;color:#bdcfbc;font-size:12px;padding:7px 12px;line-height:1.45}
+.pqDemoGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.pqDemoCode,.pqDemoBlocks{min-width:0;background:#192e26;border:1px solid #47614f;border-radius:7px;padding:8px}
+.pqDemoLabel{font-size:12px;color:#cedec7;font-weight:800;padding-bottom:6px}
+.pqDemoBlock,.pqDemoLine{min-height:30px;margin:4px 0;display:flex;align-items:center;padding:5px 7px;font-size:12px;line-height:1.2;border-radius:5px;overflow-wrap:anywhere;opacity:.72}
+.pqDemoBlock{border:1px dashed #5d7965;color:#bbcebb;background:#14261f}
+.pqDemoBlock.demoAdded{opacity:1;background:#9bcaa4;border:1px solid #b3dcb8;color:#143423;font-weight:750}
+.pqDemoLine{font:clamp(10px,2.9vw,13px)/1.4 ui-monospace,monospace;color:#cbdcca;background:#10221c;white-space:normal;word-break:break-all}
+.pqDemoLine.demoAdded{color:#f4d795;opacity:1}
+.pqDemoSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:7px auto 0;max-width:480px}
+.pqDemoSteps span{background:#223b30;color:#b6c9b6;padding:6px 3px;border-radius:5px;text-align:center;font-weight:800;font-size:12px;border:1px solid #47634e}
+.pqDemoSteps .demoDone{color:#1e3424;background:#b8d9a9;border-color:#c7e4b5}
+@media(max-width:380px){.pqDemo{margin:0 10px 12px}.pqDemoBottom{padding:8px}.pqDemoGrid{gap:5px}.pqDemoCode,.pqDemoBlocks{padding:5px}.pqDemoBlock,.pqDemoLine{padding:5px 3px}.pqDemoButton{min-width:100%;}.pqDemoStatus{min-width:0}}
+
 </style></head>
 <body class="trial-open welcome-open"><section id="pqWelcome" class="pqWelcome" aria-labelledby="welcomeTitle" tabindex="-1"><div class="pqWelcomeInner">
 <div class="pqWelcomeCopy">
@@ -234,8 +275,32 @@ body.welcome-open .app{visibility:hidden}
 <p class="pqWelcomeStory">A mysterious force has stolen the forest’s instructions. Help Lumi the fox restore its magic by solving puzzles with code. Your adventure begins with one simple command.</p>
 <button id="startAdventure" type="button" disabled><span id="startAdventureLabel">Begin your adventure</span><span aria-hidden="true">→</span></button>
 <p class="pqWelcomeMeta">Ages 7–12 · No coding experience required<br>12 learning quests + a guardian assessment</p>
+<a class="pqFaqLink" href="#welcomeFaq">Questions? Read the FAQ <span aria-hidden="true">↓</span></a>
 </div>
 <figure class="pqWelcomeArt"><canvas id="welcomeMap" width="640" height="416" role="img" aria-label="Pixel-art map of the Whispering Forest"></canvas><figcaption class="pqArtCaption"><canvas id="welcomeLumi" width="72" height="72" aria-hidden="true"></canvas><div><strong>Meet Lumi, your guide</strong><small>Explore the forest, discover its secrets, and change the world with code.</small></div></figcaption></figure>
+
+<section class="pqFaq" aria-labelledby="welcomeFaqTitle" id="welcomeFaq" tabindex="-1">
+  <h2 id="welcomeFaqTitle">Frequently asked questions</h2>
+  <details name="pq-faq" open><summary>What is Python Quest?</summary><p>A story-driven educational RPG where you explore Pytheria and learn programming by solving 12 learning quests and a final guardian assessment. It is designed for young learners aged 7–12 and is also suitable for beginners.</p></details>
+  <details name="pq-faq"><summary>Do I need coding experience?</summary><p>No. Start with simple instructions, then progress through Learn, Practice and Challenge modes at your own pace.</p></details>
+  <details name="pq-faq" id="faqBlocks"><summary>Do I need to type Python code?</summary><p>No. Build programs with visual coding blocks or the Tap editor, then switch to View Python to see the corresponding code. This beta simulates game actions; it is not a full Python interpreter.</p><figure class="pqDemo">
+  <div class="pqDemoVisual"><div class="pqDemoGrid"><div class="pqDemoBlocks"><div class="pqDemoLabel">Visual blocks</div><div class="pqDemoBlock" id="faqBlock1">Add a block</div><div class="pqDemoBlock" id="faqBlock2">Add a block</div><div class="pqDemoBlock" id="faqBlock3">Add a block</div><div class="pqDemoBlock" id="faqBlock4">Add a block</div></div><div class="pqDemoCode"><div class="pqDemoLabel">Python preview</div><code class="pqDemoLine" id="faqLine1">·</code><code class="pqDemoLine" id="faqLine2">·</code><code class="pqDemoLine" id="faqLine3">·</code><code class="pqDemoLine" id="faqLine4">·</code></div></div></div>
+  <div class="pqDemoBottom"><span class="pqDemoStatus" id="faqBlocksStatus">Build your program one command at a time</span><button class="pqDemoButton" id="faqBlocksReplay" type="button">Play example</button></div>
+  <figcaption class="pqDemoCaption">Each visual command corresponds to a line of Python-style code.</figcaption>
+</figure></details>
+  <details name="pq-faq" id="faqExplore"><summary>How do I play?</summary><p>Select Begin your adventure, follow the guide to Lumi, accept your first quest, and use code to solve challenges. Explore using the on-screen arrows, keyboard or map taps.</p><figure class="pqDemo">
+  <div class="pqDemoVisual"><canvas id="faqExploreCanvas" width="320" height="128" role="img" aria-label="Preview of the adventurer following a path toward Lumi in Greenwood Village"></canvas></div>
+  <div class="pqDemoBottom"><span class="pqDemoStatus" id="faqExploreStatus">Explore Greenwood Village</span><button class="pqDemoButton" id="faqExploreReplay" type="button">Play example</button></div>
+  <figcaption class="pqDemoCaption">Example: move around the village and talk to Lumi to accept the first quest.</figcaption>
+</figure></details>
+  <details name="pq-faq" id="faqRun"><summary>What happens when I run my code?</summary><p>Your instructions control the hero. In Quest 1, four Move forward commands reach the village beacon and light it. Clearing a quest earns XP and changes the game world.</p><figure class="pqDemo">
+  <div class="pqDemoVisual"><canvas id="faqRunCanvas" width="300" height="120" role="img" aria-label="Example of four forward commands moving the adventurer to the village beacon"></canvas><div class="pqDemoSteps" aria-label="Four example commands"><span id="faqStep1">1</span><span id="faqStep2">2</span><span id="faqStep3">3</span><span id="faqStep4">4</span></div></div>
+  <div class="pqDemoBottom"><span class="pqDemoStatus" id="faqRunStatus">Run code · 4 Move forward commands</span><button class="pqDemoButton" id="faqRunReplay" type="button">Play example</button></div>
+  <figcaption class="pqDemoCaption">Illustration only. Real quest rewards are earned during gameplay, not here.</figcaption>
+</figure></details>
+  <details name="pq-faq"><summary>Can I play on my phone?</summary><p>Yes. Python Quest is designed for modern mobile and desktop browsers, with touch-friendly controls. It is still in beta, so some devices may behave differently.</p></details>
+  <details name="pq-faq"><summary>Will my progress be saved?</summary><p>Yes. Quest progress is saved in your current browser on this device. No account is needed. Clearing browser data, using a different device or changing the website address may reset your progress; there is no cloud sync.</p></details>
+</section>
 </div></section><div class="app" inert aria-hidden="true"><header class="top"><div><div class="eyebrow">PYTHERIA • WORLD 01</div><div class="brand">PYTHON <span>QUEST</span></div><div class="world">A world saved by code</div></div><div class="topstat"><div class="pill">✦ <b id="xp">0</b> XP &nbsp;·&nbsp; <span id="done">0</span>/13 quests</div><button id="topJournal" type="button">Journal</button></div></header><section id="hubLayer" aria-label="Explore Pytheria">
   <div class="hubShell">
     <div class="worldFrame">
@@ -274,7 +339,7 @@ body.welcome-open .app{visibility:hidden}
 <output id="textApplyStatus" class="text-success" role="status" aria-live="polite"></output>
 </div><div class="mathtools" id="mathTools" hidden><div class="mathheading">🔢 MATH INPUT — build a calculation</div><label for="mathA">First number<input type="text" inputmode="decimal" pattern="[-+]?[0-9]*[.,]?[0-9]+" autocomplete="off" id="mathA" value="3" aria-describedby="mathResult"></label><label for="mathOp">Operator<select id="mathOp" aria-label="Math operator"><option value="ADD">+ Add</option><option value="MINUS">− Subtract</option><option value="MULTIPLY" selected>× Multiply</option><option value="DIVIDE">÷ Divide</option></select></label><label for="mathB">Second number<input type="text" inputmode="decimal" pattern="[-+]?[0-9]*[.,]?[0-9]+" autocomplete="off" id="mathB" value="4"></label><output class="mathresult" id="mathResult" aria-live="polite">3 × 4 = 12</output><button type="button" class="btn accent" id="applyMathBtn">✓ Apply to Blockly</button><output id="mathApplyStatus" class="math-apply-status" role="status" aria-live="polite"></output><small>Quest 3: enter <b>3</b>, choose <b>× Multiply</b>, and enter <b>4</b>. Tap Apply, then press RUN CODE. Numbers are saved inside real Blockly blocks.</small></div><div class="actions"><button class="btn primary" id="runBtn">▶ RUN CODE</button><button class="btn secondary" id="resetBtn">↺ Reset world</button><button class="btn secondary" id="clearBtn">⌫ Clear blocks</button><button class="btn accent" id="nextBtn">Next quest →</button></div><div class="status" id="status">Connect blocks, then RUN CODE. On mobile, use Edit math or text helper to edit your blocks.</div></section>
 <section class="panel gamepanel"><div class="panelhead"><div><h2>Current location</h2><small>Cast spells to change this place</small></div><button id="introBtn" class="sceneBtn" type="button" hidden>Prologue</button><button id="editSpell" class="sceneBtn" type="button">Edit spell ↓</button></div><div class="gamearea"><div class="stats"><span id="mapName">Forest Clearing</span><span id="counter">💎 0/0</span></div><section class="gateAnswerPanel" id="gateAnswerPanel" hidden aria-labelledby="answerTitle"><h3 id="answerTitle">🔐 The Listening Gate</h3><p id="answerContext">The spell is waiting for your answer.</p><p id="answerQuestion" class="gateQuestion">What is the secret word?</p><form id="answerForm" novalidate><label for="playerAnswer" id="answerLabel">Enter the secret word</label><input id="playerAnswer" aria-label="Your answer" type="text" inputmode="text" enterkeyhint="go" placeholder="Type your answer" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="gateActions"><button type="button" id="submitAnswer" class="btn primary">Unlock Gate →</button><button type="button" id="cancelAnswer" class="btn secondary">Cancel</button></div><output class="gateStatus" id="answerStatus" role="status" aria-live="polite"></output></form></section><section class="sensorPanel" id="sensorPanel" hidden><div class="sensorLine"><span id="facingLabel">Facing east</span><strong id="pathLabel">Ahead: clear</strong></div><output id="decisionTrace" role="status" aria-live="polite">When a decision runs, the chosen branch appears here.</output></section><div class="bossHud" id="bossHud" hidden><div><span id="heroHPLabel">Hero · 3/3</span><div class="bossHpTrack heroHp"><div id="heroHPBar" style="width:100%"></div></div></div><div><span id="bossHPLabel">Guardian · 3/3</span><div class="bossHpTrack"><div id="bossHPBar" style="width:100%"></div></div></div><div class="bossState danger" id="bossStatus"><b id="bossStatusTitle">Incoming attack</b><span id="bossStatusText"></span></div></div>
-<div class="mapframe"><canvas id="game" width="480" height="480" aria-label="RPG map with player, companions and interactive quest characters" title="Tap a character to talk"></canvas></div><div class="spriteLegend"><span>🧙 Hero &nbsp; 🦊 Lumi &nbsp; 💬 Quest NPC</span><span>Tap an NPC to talk</span></div><div class="characterCard" id="npcCard"><div class="portraitFrame"><canvas id="npcPortrait" width="72" height="72" aria-label="Quest character portrait"></canvas></div><div><div class="characterTop"><div><div class="charTitle" id="npcRole">YOUR GUIDE</div><strong id="npcName">Lumi the Fox</strong></div><button class="talkBtn" type="button" id="talkBtn">💬 Talk</button></div><div class="dialogueLine" id="npcDialogue" aria-live="polite">Welcome, adventurer!</div></div></div><div class="npcHelper">Characters change with each quest. Talking gives story and hints; Blockly commands still complete the mission.</div><div class="callout"><strong>📜 Quest feedback</strong><div id="feedback">Meet your guide, Lumi the fox. Build your first program!</div></div><section id="questCompleteActions" class="questCompleteActions" hidden aria-live="polite"><strong id="completeActionTitle">Quest cleared!</strong><p id="completeActionText"></p><div class="gateActions"><button type="button" class="btn primary" id="completeReturnBtn">Return to forest →</button><button type="button" class="btn secondary" id="completeRewardBtn">View reward</button></div></section><div><div class="console-heading">🐍 LIVE PYTHON PREVIEW</div><div class="mentor-note">Python syntax for comparison; the game executes the visual instructions.</div><pre class="codepreview" id="preview"># Drag blocks to begin...</pre></div><div style="font-size:11px;font-weight:850">📟 ADVENTURE LOG</div><div class="log" id="log">Ready for adventure.</div></div><div class="siteEffects"><strong>World impact</strong><span id="siteImpact"></span></div><div class="progresswrap"><div class="progresslabel"><span>Forest restoration</span><span id="pct">0%</span></div><div class="progress"><div id="progressBar" style="width:0%"></div></div></div></section></div><div class="footer">Python Quest v0.8.3 · 12 lessons + Guardian assessment · Progress saved on this device</div></div></div><div id="toast" class="toast" role="status"></div>
+<div class="mapframe"><canvas id="game" width="480" height="480" aria-label="RPG map with player, companions and interactive quest characters" title="Tap a character to talk"></canvas></div><div class="spriteLegend"><span>🧙 Hero &nbsp; 🦊 Lumi &nbsp; 💬 Quest NPC</span><span>Tap an NPC to talk</span></div><div class="characterCard" id="npcCard"><div class="portraitFrame"><canvas id="npcPortrait" width="72" height="72" aria-label="Quest character portrait"></canvas></div><div><div class="characterTop"><div><div class="charTitle" id="npcRole">YOUR GUIDE</div><strong id="npcName">Lumi the Fox</strong></div><button class="talkBtn" type="button" id="talkBtn">💬 Talk</button></div><div class="dialogueLine" id="npcDialogue" aria-live="polite">Welcome, adventurer!</div></div></div><div class="npcHelper">Characters change with each quest. Talking gives story and hints; Blockly commands still complete the mission.</div><div class="callout"><strong>📜 Quest feedback</strong><div id="feedback">Meet your guide, Lumi the fox. Build your first program!</div></div><section id="questCompleteActions" class="questCompleteActions" hidden aria-live="polite"><strong id="completeActionTitle">Quest cleared!</strong><p id="completeActionText"></p><div class="gateActions"><button type="button" class="btn primary" id="completeReturnBtn">Return to forest →</button><button type="button" class="btn secondary" id="completeRewardBtn">View reward</button></div></section><div><div class="console-heading">🐍 LIVE PYTHON PREVIEW</div><div class="mentor-note">Python syntax for comparison; the game executes the visual instructions.</div><pre class="codepreview" id="preview"># Drag blocks to begin...</pre></div><div style="font-size:11px;font-weight:850">📟 ADVENTURE LOG</div><div class="log" id="log">Ready for adventure.</div></div><div class="siteEffects"><strong>World impact</strong><span id="siteImpact"></span></div><div class="progresswrap"><div class="progresslabel"><span>Forest restoration</span><span id="pct">0%</span></div><div class="progress"><div id="progressBar" style="width:0%"></div></div></div></section></div><div class="footer">Python Quest v0.8.5 · 12 lessons + Guardian assessment · Progress saved on this device</div></div></div><div id="toast" class="toast" role="status"></div>
 <dialog id="storyDialog" class="narrativeModal"><div class="largeEmoji" id="narrEmoji">🌲</div><div class="eyebrow" id="narrChapter">PROLOGUE</div><h2 id="narrTitle">The Night the Forest Forgot</h2><p id="narrText"></p><div class="modalButtons"><button class="btn primary" id="closeNarr">Enter the forest →</button></div></dialog><dialog id="victoryDialog" class="narrativeModal"><div class="largeEmoji">✨</div><div class="eyebrow" id="victoryBonus">MISSION ACCOMPLISHED · +100 XP</div><h2 id="victoryTitle">Quest cleared</h2><p id="victoryText"></p><div class="worldChange"><canvas id="victoryWorld" width="192" height="144" aria-label="View of the restored world location"></canvas><small id="worldImpact"></small></div><div class="modalButtons"><button class="btn secondary" id="stayBtn">Keep exploring</button><button class="btn accent" id="victoryNextBtn">Next quest →</button></div></dialog>
 <script>
 (()=>{
@@ -860,7 +925,7 @@ function rect(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function tileTree(c,x,y,variant=0){rect(c,x+13,y+19,6,12,'#704e34');rect(c,x+10,y+25,12,3,'#203b27');rect(c,x+3,y+10,26,14,'#183e2b');rect(c,x+7,y+4,18,10,'#214c32');rect(c,x+11,y+1,10,7,'#2a603c');rect(c,x+4,y+9,24,10,variant?'#376b43':'#2d603c');rect(c,x+9,y+5,15,9,'#48834e');rect(c,x+7,y+14,6,4,'#548c53');rect(c,x+18,y+9,7,3,'#629956')}
 function cabin(c,x,y,roof='#a9724b'){rect(c,x+1,y+14,30,16,'#6d543b');rect(c,x+4,y+15,25,14,'#c09b6b');rect(c,x+14,y+19,7,11,'#523d2e');rect(c,x+6,y+19,5,6,'#f4df9a');rect(c,x+23,y+19,4,5,'#f1d796');rect(c,x+2,y+9,28,8,roof);rect(c,x+5,y+5,22,6,roof);rect(c,x+10,y+1,12,6,roof);rect(c,x+7,y+7,17,2,'#edb78b');rect(c,x,y+16,32,2,'#57392f')}
 function stone(c,x,y){rect(c,x+6,y+20,22,7,'#556b61');rect(c,x+9,y+14,16,9,'#84928a');rect(c,x+12,y+13,10,4,'#b1b9a7')}
-function hubHero(c,x,y){rect(c,x+8,y+27,18,3,'#193426');rect(c,x+10,y+9,14,7,'#4fa37d');rect(c,x+13,y+4,10,7,'#8fd7a0');rect(c,x+11,y+13,15,9,'#e7b48a');rect(c,x+11,y+22,15,6,'#386b9c');rect(c,x+12,y+28,5,3,'#393c4a');rect(c,x+21,y+28,5,3,'#393c4a');const eye=hs.dir===3?13:hs.dir===1?23:18;rect(c,x+eye,y+17,3,3,'#263433');rect(c,x+7,y+20,4,7,'#fed88a')}
+function hubHero(c,x,y,dir=hs.dir){rect(c,x+8,y+27,18,3,'#193426');rect(c,x+10,y+9,14,7,'#4fa37d');rect(c,x+13,y+4,10,7,'#8fd7a0');rect(c,x+11,y+13,15,9,'#e7b48a');rect(c,x+11,y+22,15,6,'#386b9c');rect(c,x+12,y+28,5,3,'#393c4a');rect(c,x+21,y+28,5,3,'#393c4a');const eye=dir===3?13:dir===1?23:18;rect(c,x+eye,y+17,3,3,'#263433');rect(c,x+7,y+20,4,7,'#fed88a')}
 function drawHub(){const c=HC;c.clearRect(0,0,640,416);const done=completed(),next=available();
  for(let y=0;y<HH;y++)for(let x=0;x<HW;x++){let px=x*TW,py=y*TW,k=key(x,y);const seed=(x*73+y*47)%23;rect(c,px,py,32,32,seed%3===0?'#37654a':seed%3===1?'#3b6b4b':'#396848');if(seed%5===0){rect(c,px+4,py+26,2,5,'#5a8b53');rect(c,px+8,py+23,2,7,'#769d59')}if(seed%11===0){rect(c,px+25,py+22,3,4,'#debd79');rect(c,px+26,py+20,1,7,'#c9d38c')}
   if(road.has(k)&&!water.has(k)){rect(c,px+2,py+2,28,28,'#a28356');rect(c,px,py+10,32,13,'#ad9060');rect(c,px+8,py,16,32,'#aa8c5f');rect(c,px+3,py+3,26,26,'#b69a6b');rect(c,px+5+(seed%12),py+6+(seed%17),4,2,'#94774d')}
@@ -1140,11 +1205,120 @@ function initWelcome(){
  });
 }
 
+// v0.8.5 FAQ illustrations. Independent demo state: never calls a gameplay action,
+// quest validation, award, save, or localStorage. Frames reuse the original pixel artwork.
+function initFaqDemos(){
+ const welcome=$('pqWelcome');
+ const reduced=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+ const reduce=()=>!!reduced?.matches;
+ const defs=[
+  {id:'faqExplore',last:5,delay:700,draw:drawExploreDemo},
+  {id:'faqBlocks',last:4,delay:740,draw:drawBlocksDemo},
+  {id:'faqRun',last:5,delay:740,draw:drawRunDemo}
+ ];
+ const demos=defs.map(d=>({...d,detail:$(d.id),frame:0,timer:null,opened:false,button:$(d.id+'Replay')}));
+ function stop(d){if(d.timer!==null){clearInterval(d.timer);d.timer=null}}
+ function paint(d){
+  d.draw(d.frame);
+  d.button.textContent=reduce()?(d.frame===d.last?'Restart example':'Next step'):(d.timer!==null?'Pause example':d.frame===d.last?'Replay example':d.frame===0?'Play example':'Resume example');
+ }
+ function visible(d){return !welcome.hidden&&d.detail.open&&!document.hidden}
+ function play(d,restart=false){
+  stop(d);if(!visible(d))return;
+  if(restart)d.frame=0;
+  if(!reduce()&&d.frame<d.last){
+   d.timer=setInterval(()=>{
+    if(!visible(d)){stop(d);paint(d);return}
+    d.frame=Math.min(d.last,d.frame+1);
+    if(d.frame>=d.last)stop(d);
+    paint(d);
+   },d.delay);
+  }
+  paint(d);
+ }
+ for(const d of demos){
+  d.detail.addEventListener('toggle',()=>{
+   if(!d.detail.open){d.opened=false;stop(d);return}
+   if(!d.opened){d.opened=true;play(d,true)}
+  });
+  d.button.addEventListener('click',()=>{
+   if(!visible(d))return;
+   if(reduce()){d.frame=d.frame===d.last?0:d.frame+1;paint(d)}
+   else if(d.timer!==null){stop(d);paint(d)}
+   else play(d,d.frame===d.last)
+  });
+  // Draw a still even before the section is opened. No timer starts for closed questions.
+  paint(d);
+  if(d.detail.open){d.opened=true;play(d,true)}
+ }
+ $('startAdventure').addEventListener('click',()=>demos.forEach(stop));
+ document.addEventListener('visibilitychange',()=>{
+  for(const d of demos){
+   if(document.hidden){stop(d);paint(d)}
+   // Don't resume a paused example without an explicit click.
+  }
+ });
+ if(reduced?.addEventListener)reduced.addEventListener('change',()=>{for(const d of demos){stop(d);paint(d)}});
+}
+function faqDemoCanvas(id){const canvas=$(id),c=canvas.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,canvas.width,canvas.height);return c}
+function drawExploreDemo(frame){
+ const c=faqDemoCanvas('faqExploreCanvas');
+ // A compact demonstration of the village, built with the original tile, cabin,
+ // fox and hero sprite functions. Use a dedicated canvas, not the player's overworld.
+ for(let y=0;y<4;y++)for(let x=0;x<10;x++){
+  const px=x*32,py=y*32;rect(c,px,py,32,32,(x*3+y)%3===0?'#37654a':(x+y)%2?'#3b6b4b':'#396848');
+  if(y===2){rect(c,px,py+5,32,25,'#ad9060');rect(c,px+2,py+8,28,19,'#b69a6b');rect(c,px+5+(x%4)*3,py+17,4,2,'#94774d')}
+  else if((x+y)%3===0){rect(c,px+8,py+26,3,5,'#779b56');rect(c,px+10,py+28,5,3,'#6f9352')}
+ }
+ for(const x of [0,2,4,7,9])tileTree(c,x*32,0,x%2);
+ for(const x of [0,3,6,9])tileTree(c,x*32,96,x%2);
+ cabin(c,5*32,28,'#9d7145');cabin(c,8*32,28,'#98524e');
+ // Draw the quest marker and Lumi ahead of the travelling hero.
+ rect(c,7*32+3,90,26,4,'#203b2b');
+ makeSprite(c,'fox',7*32+5,67,1.45);
+ c.strokeStyle='#f7d98a';c.lineWidth=1;c.strokeRect(7*32+1,65,30,30);
+ rect(c,7*32+8,56,16,12,'#6f522c');rect(c,7*32+9,57,14,10,'#fada91');
+ c.font='bold 10px system-ui';c.textAlign='center';c.fillStyle='#243224';c.fillText('1',7*32+16,65);c.textAlign='left';
+ const x=[1,2,3,4,5,6][frame];hubHero(c,x*32,64,1);
+ const statuses=['Explore Greenwood Village','Follow the path toward the quest marker','Move with the arrows or tap the map','Keep walking toward Lumi','Lumi is nearby','Talk to Lumi · Accept Quest 01'];
+ $('faqExploreStatus').textContent=statuses[frame];
+}
+function drawBlocksDemo(frame){
+ for(let i=1;i<=4;i++){
+  const active=i<=frame,block=$('faqBlock'+i),line=$('faqLine'+i);
+  block.classList.toggle('demoAdded',active);line.classList.toggle('demoAdded',active);
+  block.textContent=active?'Move forward':'Add a block';
+  line.textContent=active?'move_forward()':'·';
+ }
+ $('faqBlocksStatus').textContent=frame===0?'Build your program one command at a time':frame===4?'4 blocks → 4 Python commands':frame+' of 4 commands added';
+}
+function drawRunDemo(frame){
+ const c=faqDemoCanvas('faqRunCanvas'),step=Math.min(frame,4),clear=frame===5;
+ // Quest 01: five consecutive path positions. Four moves east reach the beacon.
+ for(let x=0;x<5;x++){
+  const px=x*60;
+  rect(c,px,0,60,120,(x%2?'#3c6a4c':'#467253'));
+  rect(c,px+1,32,58,60,'#477253');c.strokeStyle='#25523a';c.strokeRect(px,32,60,60);
+  if(x%2===0){rect(c,px+7,102,3,7,'#6ca960');rect(c,px+12,99,2,7,'#87b766')}
+ }
+ tileTree(c,2,0);tileTree(c,266,0);tileTree(c,116,0,1);
+ // The original village-beacon pixel geometry; illuminate only in this preview's final frame.
+ const px=240,py=32;
+ if(clear)rect(c,px+2,py+2,56,56,'#e2d99b38');
+ rect(c,px+11,py+31,38,22,'#7e9273');rect(c,px+18,py+19,24,16,'#a8a98b');rect(c,px+23,py+7,14,15,clear?'#ffe08c':'#546f67');
+ if(clear){rect(c,px+12,py+5,36,22,'#ffdd8f44');rect(c,px+26,py+10,8,9,'#fff6c4')}
+ // Original overworld hero sprite, scaled for the challenge preview.
+ c.save();c.translate(step*60+7,clear?72:40);c.scale(1.35,1.35);hubHero(c,0,0,1);c.restore();
+ for(let i=1;i<=4;i++)$('faqStep'+i).classList.toggle('demoDone',i<=step);
+ $('faqRunStatus').textContent=clear?'Quest cleared! · +100 XP (example)':frame===0?'Run code · 4 Move forward commands':'Executing command '+step+' of 4';
+}
+
 function init(){if(typeof Blockly==='undefined'||localStorage.getItem('pq_v08_editor')==='tap'){initOffline();return}workspace=Blockly.inject('blocklyDiv',{toolbox:toolbox(0),trashcan:true,scrollbars:true,zoom:{controls:true,wheel:true,startScale:.85,minScale:.45,maxScale:1.5},grid:{spacing:20,length:2,colour:'#d0d9cf',snap:true}});workspace.addChangeListener(e=>{if(e.type===Blockly.Events.UI)return;try{updatePython();if(hasLoaded)saveCurrentWorkspace()}catch(err){$('preview').textContent='# Connect blocks to preview your spell'}});bindControls();bindStoryUI();loadQuest(0);window.addEventListener('resize',()=>Blockly.svgResize(workspace))}
 init();
 document.body.classList.remove('trial-open');
 initHub();initLearning();$('editorSwitch').textContent=typeof Blockly==='undefined'?'Tap editor · offline':offlineMode?'Switch to Blockly':'Switch to Tap editor';$('editorSwitch').disabled=typeof Blockly==='undefined';$('editorSwitch').onclick=()=>{if(busy||typeof Blockly==='undefined')return;saveCurrentWorkspace();localStorage.setItem('pq_v08_editor',offlineMode?'blockly':'tap');window.location.reload()};
 initWelcome();
+initFaqDemos();
 setInterval(()=>{if(!busy&&world&&hero){npcPulse++;draw()}},650);
 })();
 </script></body></html>
